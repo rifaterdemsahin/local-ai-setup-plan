@@ -1,5 +1,5 @@
 {
- "current": "draft-v1",
+ "current": "draft-v2",
  "stage": 1,
  "stages": [
   {
@@ -52,6 +52,21 @@
   }
  ],
  "versions": [
+  {
+   "id": "draft-v2",
+   "date": "2026-11-30",
+   "runtime": "script only (not voiced)",
+   "mp4": "/renders/draft-v1.mp4",
+   "scenes": "/renders/draft-v1.scenes.json",
+   "vo": "/renders/draft-v2.vo.json",
+   "changes": [
+    "SCRIPT PROPOSAL, awaiting approval: no re-voice or render yet",
+    "s11: already paying for the £450/mo storage unit; rig running there on a Threadripper Pro 3995WX (WRX80) with one RX 6900 XT; goal 7 cards / 112GB",
+    "s12: 'Real AMD speed'; dropped 'and how smart it is'",
+    "s13: hybrid plan: cloud for reasoning, local model for everyday work, Jev decides where each of the 300 bots runs",
+    "s14: recap line 4 → hybrid: local where it is cheap, cloud where it is smart"
+   ]
+  },
   {
    "id": "draft-v1",
    "date": "2026-11-29",

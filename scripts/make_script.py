@@ -64,7 +64,7 @@ page = f"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>🎙️ Script · {E(TITLE)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{{--bg:#070b14;--panel:#0e1626;--panel2:#121c30;--border:rgba(11,181,164,.25);--teal:#0bb5a4;--orange:#e5470e;--amber:#f2c14e;--ink:#eaf2f5;--muted:#8fa3b0;--line:rgba(255,255,255,.1)}}
   *{{box-sizing:border-box;margin:0;padding:0}}
@@ -152,6 +152,46 @@ page = f"""<!DOCTYPE html>
   details.hist summary{{cursor:pointer;font:700 14px Outfit,sans-serif}}
   details.hist .v{{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px}}
   details.hist .v ul{{margin:4px 0 0 18px}}
+  [hidden]{{display:none!important}}
+  /* Scene navigation (▲/▼ + arrow keys) */
+  .left{{scroll-behavior:smooth}}
+  .left:focus{{outline:none}}
+  .scnav{{position:fixed;right:440px;bottom:24px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:50}}
+  .scnav button{{width:52px;height:52px;border-radius:50%;border:1px solid var(--teal);background:rgba(14,22,38,.95);color:var(--teal);font-size:20px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:background .15s,transform .1s}}
+  .scnav button:hover{{background:var(--teal);color:#070b14}}
+  .scnav button:active{{transform:scale(.94)}}
+  .scnav button:disabled{{opacity:.3;cursor:default;background:rgba(14,22,38,.95);color:var(--teal)}}
+  .scnav .pos{{font:700 12px 'JetBrains Mono',monospace;color:var(--ink);background:rgba(14,22,38,.95);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}}
+  .scnav .hint{{font:500 10px 'JetBrains Mono',monospace;color:var(--muted)}}
+  .read-p.active,.sp-scene.active{{box-shadow:0 0 0 2px var(--teal)}}
+  /* Screenplay (classic format: Courier 12pt, sluglines, centred character cues, indented dialogue) */
+  .sp-wrap{{display:flex;flex-direction:column;align-items:center;gap:18px}}
+  .sp-tools{{display:flex;gap:8px;align-self:stretch;justify-content:flex-end}}
+  .sp-page{{background:#fdfcf8;color:#111;width:100%;max-width:816px;padding:72px 72px 72px 108px;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.5);font:16px/1.5 'Courier Prime','Courier New',Courier,monospace}}
+  .sp-title{{text-align:center;padding:120px 0 140px}}
+  .sp-title h2{{font:700 20px 'Courier Prime','Courier New',monospace;text-transform:uppercase;text-decoration:underline;margin-bottom:28px}}
+  .sp-title p{{margin:6px 0}}
+  .sp-title .contact{{text-align:left;margin-top:120px;font-size:14px}}
+  .sp-scene{{position:relative;padding:4px 8px;margin:0 -8px 8px;border-radius:4px;cursor:pointer}}
+  .sp-scene:hover{{background:rgba(11,181,164,.07)}}
+  .sp-slug{{font-weight:700;text-transform:uppercase;margin-top:24px;display:flex;justify-content:space-between}}
+  .sp-slug .no{{color:#555}}
+  .sp-action{{margin-top:16px}}
+  .sp-super{{margin-top:16px}}
+  .sp-char{{margin-top:16px;margin-left:2.2in;text-transform:uppercase}}
+  .sp-paren{{margin-left:1.6in;max-width:2in}}
+  .sp-dlg{{margin-left:1in;max-width:3.5in}}
+  .sp-trans{{text-align:right;text-transform:uppercase;margin-top:16px}}
+  .sp-rev{{position:absolute;right:-40px;top:24px;font-weight:700;color:#b45309}}
+  .sp-scene.changed .sp-dlg{{background:rgba(242,193,78,.18)}}
+  @media print{{
+    header,aside,.top-card,.hist,.toolbar,.scnav,.sp-tools,.toast{{display:none!important}}
+    html,body{{height:auto;overflow:visible;background:#fff}} body{{display:block}}
+    main{{display:block}} .left{{overflow:visible;padding:0}}
+    .sp-page{{box-shadow:none;max-width:none;padding:0}} .sp-title{{page-break-after:always}}
+    .sp-scene.active{{box-shadow:none}} .sp-scene.changed .sp-dlg{{background:none}}
+  }}
+  @media (max-width:980px){{.scnav{{right:16px}}}}
   @media (max-width:980px){{main{{grid-template-columns:1fr;overflow:auto}}aside{{border-left:none;border-top:1px solid var(--border);min-height:60vh}}body{{overflow:auto;height:auto}}}}
 </style>
 </head>
@@ -173,7 +213,7 @@ page = f"""<!DOCTYPE html>
 </header>
 
 <main>
-  <section class="left">
+  <section class="left" id="leftPane" tabindex="-1">
     <div class="top-card">
       <div class="top-row">
         <h1 id="verTitle">🎙️ Script · {E(VERSION)}</h1>
@@ -194,6 +234,7 @@ page = f"""<!DOCTYPE html>
       <div class="tabs">
         <button class="tab on" id="tabScenes">🎬 Shooting Script (Scene by Scene)</button>
         <button class="tab" id="tabRead">📖 Clean Read-Through (Narration Only)</button>
+        <button class="tab" id="tabPlay">🎞️ Screenplay (Script Only)</button>
         <button class="tab" id="tabChanged" hidden>⚡ Changed Scenes Only</button>
       </div>
       <label class="indep-lbl"><input type="checkbox" id="showDiff" checked> Show word diff vs previous version</label>
@@ -201,7 +242,14 @@ page = f"""<!DOCTYPE html>
 
     <div class="scenes-box" id="scenesView"></div>
     <div class="read-box" id="readView" hidden></div>
+    <div class="sp-wrap" id="playView" hidden></div>
   </section>
+  <div class="scnav" id="scnav">
+    <button id="navUp" title="Previous scene (↑ or K)">▲</button>
+    <span class="pos" id="navPos">S01 / 15</span>
+    <button id="navDown" title="Next scene (↓ or J)">▼</button>
+    <span class="hint">↑ ↓ keys</span>
+  </div>
 
   <aside>
     <div class="form">
@@ -355,7 +403,7 @@ function pickSceneForFeedback(sid) {{
   $("noTc").checked = false;
   $("scenePick").value = sid;
   syncStamp();
-  document.querySelectorAll(".sc-card").forEach(el => el.classList.toggle("active", el.dataset.sid === sid));
+  markActive();
   $("txt").focus();
 }}
 
@@ -403,14 +451,130 @@ function renderScript() {{
     </div>`;
   }}).join("");
 
+  renderPlay();
   $("scenesView").querySelectorAll("[data-feed]").forEach(b => b.onclick = e => {{ e.stopPropagation(); pickSceneForFeedback(b.dataset.feed); }});
+  $("scenesView").querySelectorAll(".sc-card").forEach(c => c.onclick = e => {{ if (!e.target.closest("a,button")) selectScene(c.dataset.sid, false); }});
   $("readView").querySelectorAll(".read-p").forEach(p => p.onclick = () => pickSceneForFeedback(p.dataset.sid));
+  $("playView").querySelectorAll(".sp-scene").forEach(p => p.onclick = () => pickSceneForFeedback(p.dataset.sid));
+  markActive();
 }}
 
+// ── Screenplay view: classic format (sluglines, SUPER, centred V.O. cue, indented dialogue, transitions)
+const SP_TITLE = {json.dumps(TITLE, ensure_ascii=False)};
+function spSlug(s) {{ return `INT. ${{s.dark ? "DARK COCKPIT" : "CHART-PAPER STUDIO"}} — ${{s.dark ? "NIGHT" : "DAY"}} (${{s.label}})`; }}
+function renderPlay() {{
+  const v = (V && V.versions.find(x => x.id === VERSION)) || {{}};
+  const body = curScenes.map((s, i) => {{
+    const pv = prevVoMap[s.id];
+    const changed = pv && (pv.text !== s.text || pv.visual !== s.visual);
+    const last = i === curScenes.length - 1;
+    return `<div class="sp-scene ${{changed ? "changed" : ""}}" data-sid="${{s.id}}" title="Click to leave feedback on ${{s.id.toUpperCase()}}">
+      ${{changed ? '<span class="sp-rev" title="Revised in this version">*</span>' : ""}}
+      <div class="sp-slug"><span>${{s.n}}. ${{esc(spSlug(s))}}</span><span class="no">${{s.n}}.</span></div>
+      ${{s.visual ? `<div class="sp-action">${{esc(s.visual)}}</div>` : ""}}
+      ${{s.head ? `<div class="sp-super">SUPER: “${{esc(s.head)}}”</div>` : ""}}
+      <div class="sp-char">NARRATOR (V.O.)</div>
+      <div class="sp-paren">(${{fmt(s.start)}})</div>
+      <div class="sp-dlg">${{esc(s.text)}}</div>
+      <div class="sp-trans">${{last ? "FADE OUT." : "WIPE TO:"}}</div>
+    </div>`;
+  }}).join("");
+  $("playView").innerHTML = `<div class="sp-tools">
+      <button class="btn" id="spPrint">🖨️ Print / PDF</button>
+      <button class="btn" id="spFountain">⬇ .fountain</button>
+      <button class="btn" id="spCopy">📋 Copy text</button>
+    </div>
+    <div class="sp-page">
+      <div class="sp-title">
+        <h2>${{esc(SP_TITLE)}}</h2>
+        <p>Written by</p><p>Rifat Erdem Şahin</p>
+        <p style="margin-top:28px">Based on “How Close Is Local AI To Claude?” by Locally</p>
+        <p style="margin-top:28px">${{esc(VERSION)}} · ${{esc(v.date || "")}}</p>
+        <div class="contact">Delivery Pilot<br>skool.com/delivery-pilot-8938</div>
+      </div>
+      <div class="sp-action" style="margin-top:0">FADE IN:</div>
+      ${{body}}
+      <div style="text-align:center;margin-top:48px">THE END</div>
+    </div>`;
+  $("spPrint").onclick = e => {{ e.stopPropagation(); window.print(); }};
+  $("spCopy").onclick = e => {{ e.stopPropagation(); copyText(toFountain(), "Screenplay copied"); }};
+  $("spFountain").onclick = e => {{
+    e.stopPropagation();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([toFountain()], {{type: "text/plain"}}));
+    a.download = `script-${{VERSION}}.fountain`; a.click(); URL.revokeObjectURL(a.href);
+  }};
+}}
+function toFountain() {{
+  const out = [`Title: ${{SP_TITLE}}`, "Credit: Written by", "Author: Rifat Erdem Şahin", "Source: Based on “How Close Is Local AI To Claude?” by Locally", `Draft date: ${{VERSION}}`, "", "FADE IN:", ""];
+  curScenes.forEach((s, i) => {{
+    out.push(`.${{spSlug(s).toUpperCase()}} #${{s.n}}#`, "");
+    if (s.visual) out.push(s.visual, "");
+    if (s.head) out.push(`SUPER: “${{s.head}}”`, "");
+    out.push("NARRATOR (V.O.)", `(${{fmt(s.start)}})`, s.text, "", i === curScenes.length - 1 ? "> FADE OUT." : "WIPE TO:", "");
+  }});
+  out.push("> THE END <");
+  return out.join("\\n");
+}}
+
+// ── Scene navigation: ▲/▼ buttons + ↑/↓ (or K/J) keys, works in every view
+function curIndex() {{ return Math.max(0, curScenes.findIndex(s => s.id === selectedSid)); }}
+function viewEl(sid) {{
+  if (viewMode === "read") return $("readView").querySelector(`[data-sid="${{sid}}"]`);
+  if (viewMode === "play") return $("playView").querySelector(`[data-sid="${{sid}}"]`);
+  return document.getElementById("card-" + sid);
+}}
+function markActive() {{
+  document.querySelectorAll(".sc-card,.read-p,.sp-scene").forEach(el => el.classList.toggle("active", el.dataset.sid === selectedSid));
+  const visible = viewMode === "changed" ? curScenes.filter(s => viewEl(s.id)) : curScenes;
+  const i = visible.findIndex(s => s.id === selectedSid);
+  $("navPos").textContent = `${{selectedSid.toUpperCase()}} / ${{visible.length}}`;
+  $("navUp").disabled = i <= 0;
+  $("navDown").disabled = i >= visible.length - 1;
+}}
+function selectScene(sid, scroll = true) {{
+  selectedSid = sid; $("noTc").checked = false; $("scenePick").value = sid; syncStamp(); markActive();
+  const el = viewEl(sid);
+  if (scroll && el) el.scrollIntoView({{behavior: "smooth", block: "center"}});
+}}
+function step(d) {{
+  const visible = curScenes.filter(s => viewEl(s.id));
+  if (!visible.length) return;
+  let i = visible.findIndex(s => s.id === selectedSid);
+  i = i < 0 ? 0 : Math.min(visible.length - 1, Math.max(0, i + d));
+  selectScene(visible[i].id);
+}}
+$("navUp").onclick = () => step(-1);
+$("navDown").onclick = () => step(1);
+document.addEventListener("keydown", e => {{
+  const t = e.target;
+  if (t && (t.tagName === "TEXTAREA" || t.tagName === "INPUT" || t.tagName === "SELECT" || t.isContentEditable)) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "ArrowDown" || e.key === "j" || e.key === "J") {{ e.preventDefault(); step(1); }}
+  else if (e.key === "ArrowUp" || e.key === "k" || e.key === "K") {{ e.preventDefault(); step(-1); }}
+  else if (e.key === "Home") {{ e.preventDefault(); const v = curScenes.filter(s => viewEl(s.id)); if (v.length) selectScene(v[0].id); }}
+  else if (e.key === "End") {{ e.preventDefault(); const v = curScenes.filter(s => viewEl(s.id)); if (v.length) selectScene(v[v.length - 1].id); }}
+  else if (e.key === "Enter") {{ e.preventDefault(); pickSceneForFeedback(selectedSid); }}
+}});
+
+// ── Tabs (remembered in the URL: ?view=play)
+function setView(mode, jump = true) {{
+  viewMode = mode;
+  [["scenes", "tabScenes"], ["read", "tabRead"], ["play", "tabPlay"], ["changed", "tabChanged"]].forEach(([m, id]) => $(id).classList.toggle("on", m === mode));
+  $("scenesView").hidden = !(mode === "scenes" || mode === "changed");
+  $("readView").hidden = mode !== "read";
+  $("playView").hidden = mode !== "play";
+  $("showDiff").parentElement.style.visibility = mode === "play" ? "hidden" : "visible";
+  const u = new URL(location.href); u.searchParams.set("view", mode); history.replaceState(null, "", u);
+  renderScript();
+  if (jump) {{ const el = viewEl(selectedSid); if (el) el.scrollIntoView({{block: "center"}}); }} else $("leftPane").scrollTop = 0;
+}}
 $("showDiff").onchange = renderScript;
-$("tabScenes").onclick = () => {{ viewMode = "scenes"; $("tabScenes").classList.add("on"); $("tabRead").classList.remove("on"); $("tabChanged").classList.remove("on"); $("scenesView").hidden = false; $("readView").hidden = true; renderScript(); }};
-$("tabRead").onclick = () => {{ viewMode = "read"; $("tabRead").classList.add("on"); $("tabScenes").classList.remove("on"); $("tabChanged").classList.remove("on"); $("scenesView").hidden = true; $("readView").hidden = false; renderScript(); }};
-$("tabChanged").onclick = () => {{ viewMode = "changed"; $("tabChanged").classList.add("on"); $("tabScenes").classList.remove("on"); $("tabRead").classList.remove("on"); $("scenesView").hidden = false; $("readView").hidden = true; renderScript(); }};
+$("tabScenes").onclick = () => setView("scenes");
+$("tabRead").onclick = () => setView("read");
+$("tabPlay").onclick = () => setView("play");
+$("tabChanged").onclick = () => setView("changed");
+{{ const m = new URLSearchParams(location.search).get("view"); if (["read", "play", "changed"].includes(m)) setTimeout(() => setView(m, false), 0); }}
 
 function save() {{ localStorage.setItem(KEY, JSON.stringify(notes)); }}
 function saveNote() {{

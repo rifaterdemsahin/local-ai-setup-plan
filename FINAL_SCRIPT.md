@@ -1,6 +1,6 @@
 # 🎙️ FINAL SCRIPT: How Close Is Local AI to Claude? + My Local AI Plan
 
-**Version:** draft-v1 · **Runtime:** 04:34.4 · **Scenes:** 15 · **Narration:** 678 words · **Voice:** kokoro · bm_george
+**Version:** draft-v2 · **Runtime:** 04:34.4 · **Scenes:** 15 · **Narration:** 691 words · **Voice:** kokoro · bm_george
 
 **Based on:** “How Close Is Local AI To Claude?” by Locally (https://youtu.be/MXze8s-7C7M), condensed to ≤ 5 min plus the creator's own local AI plan. Style and process: [MASTER_SPEC.md](MASTER_SPEC.md) · sources: [SPEC.md](SPEC.md).
 
@@ -30,13 +30,13 @@ Part three: the budget. A one hundred and twenty eight gigabyte mini PC at three
 
 So who should buy what? A cheap twelve gigabyte card for free chat. A used thirty ninety for daily local coding. A one hundred and twenty eight gigabyte box for half of Claude's general smarts. And a Claude plan for long agent jobs across a whole codebase.
 
-Part four: my plan. I am considering setting up my own local AI. A seven GPU workstation with one hundred and twelve gigabytes of video memory, built from used AMD cards, in a storage unit with free electricity for four hundred and fifty pounds a month.
+Part four: my plan. I am already paying for a storage unit with free electricity, four hundred and fifty pounds a month, and a GPU rig is running there: a Threadripper Pro thirty nine ninety five WX on a WRX eighty board, starting with one Radeon sixty nine hundred XT. The goal is seven cards and one hundred and twelve gigabytes.
 
-But I have four unknowns. My real token volume: about twenty million a month, against a break even of one point three billion. AMD speed, because these benchmarks are NVIDIA. Which model fits in one hundred and twelve gigabytes, and how smart it is. And whether clients will pay.
+But I still have four unknowns. My real token volume: about twenty million a month, against a break even of one point three billion. Real AMD speed, because these benchmarks are NVIDIA. Which model fits in one hundred and twelve gigabytes. And whether clients will pay.
 
-So here is what needs to happen. Today the answer is wait. First, test one card at home and measure real speed. Then track my usage every month. Two local clients at two hundred and twenty five pounds each would cover the rent. I act after three months above break even, or two signed clients.
+So here is what needs to happen: a hybrid. Reasoning stays on cloud models like Claude. Everyday work runs on the local model. And Jev decides where each of my three hundred bots runs, local or cloud. I add more cards only after three months above break even, or two signed clients.
 
-Recap. Local AI is about eighteen months behind on coding. It already wins on speed. Smarts cost memory. And my plan is to test, measure, and only then spend. Build with it, and learn to fix it. Would you run AI at home? Tell me in the comments.
+Recap. Local AI is about eighteen months behind on coding. It already wins on speed. Smarts cost memory. And my plan is hybrid: local where it is cheap, cloud where it is smart. Build with it, and learn to fix it. Would you run AI at home? Tell me in the comments.
 
 If you want to build and fix AI systems with us, join Delivery Pilot on Skool, free for students. The link is in the description. See you in the cockpit.
 
@@ -134,41 +134,41 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 
 **Narrator:** So who should buy what? A cheap twelve gigabyte card for free chat. A used thirty ninety for daily local coding. A one hundred and twenty eight gigabyte box for half of Claude's general smarts. And a Claude plan for long agent jobs across a whole codebase.
 
-### 11 · My plan: the 7-GPU rig
-`03:02.7 → 03:21.1` · 18.0 s voice · 46 words · dark scene
+### 11 · My plan: the rig is already running
+`03:02.7 → 03:21.1` · 18.0 s voice · 61 words · dark scene
 
 **On screen:** WHAT I'M CONSIDERING · *PART 4My local AI plan 🖥️*
 
-**Visual:** Dark. Rule 4 banner. Stats strip: 7 GPUs · 112GB VRAM · £450/mo rent · £0 power.
+**Visual:** Dark. Part 4 banner. Stats strip: £450/mo storage (already paying) · £0 power · Threadripper Pro 3995WX on WRX80 · 1× RX 6900 XT today → 7 cards / 112GB goal.
 
-**Narrator:** Part four: my plan. I am considering setting up my own local AI. A seven GPU workstation with one hundred and twelve gigabytes of video memory, built from used AMD cards, in a storage unit with free electricity for four hundred and fifty pounds a month.
+**Narrator:** Part four: my plan. I am already paying for a storage unit with free electricity, four hundred and fifty pounds a month, and a GPU rig is running there: a Threadripper Pro thirty nine ninety five WX on a WRX eighty board, starting with one Radeon sixty nine hundred XT. The goal is seven cards and one hundred and twelve gigabytes.
 
 ### 12 · My unknowns
-`03:22.1 → 03:41.1` · 18.6 s voice · 49 words · light scene
+`03:22.1 → 03:41.1` · 18.6 s voice · 46 words · light scene
 
 **On screen:** FOUR UNKNOWNS · *What I don't know yet. ❓*
 
-**Visual:** Paper. Four question cards: ❓ real token volume (20M vs 1.3B) · ❓ AMD speed (video measured NVIDIA) · ❓ which model fits 112GB · ❓ will clients pay.
+**Visual:** Paper. Four question cards: ❓ real token volume (20M vs 1.3B) · ❓ real AMD speed on the 6900 XT · ❓ which model fits 112GB · ❓ will clients pay.
 
-**Narrator:** But I have four unknowns. My real token volume: about twenty million a month, against a break even of one point three billion. AMD speed, because these benchmarks are NVIDIA. Which model fits in one hundred and twelve gigabytes, and how smart it is. And whether clients will pay.
+**Narrator:** But I still have four unknowns. My real token volume: about twenty million a month, against a break even of one point three billion. Real AMD speed, because these benchmarks are NVIDIA. Which model fits in one hundred and twelve gigabytes. And whether clients will pay.
 
-### 13 · What needs to happen
-`03:42.1 → 04:01.4` · 18.9 s voice · 55 words · light scene
+### 13 · What needs to happen: go hybrid
+`03:42.1 → 04:01.4` · 18.9 s voice · 52 words · light scene
 
 **On screen:** WHAT NEEDS TO HAPPEN · *Test, measure, then spend.*
 
-**Visual:** Paper. Step path WAIT → TEST 1 GPU → MEASURE → 2 CLIENTS → ACT, with 'today' marker on WAIT.
+**Visual:** Paper. Hybrid router diagram: 300 bots → Jev → ☁️ cloud reasoning (Claude) | 🖥️ local model (6900 XT rig). Chip: add cards after 3 months above break-even or 2 signed clients.
 
-**Narrator:** So here is what needs to happen. Today the answer is wait. First, test one card at home and measure real speed. Then track my usage every month. Two local clients at two hundred and twenty five pounds each would cover the rent. I act after three months above break even, or two signed clients.
+**Narrator:** So here is what needs to happen: a hybrid. Reasoning stays on cloud models like Claude. Everyday work runs on the local model. And Jev decides where each of my three hundred bots runs, local or cloud. I add more cards only after three months above break even, or two signed clients.
 
 ### 14 · Recap + question
-`04:02.4 → 04:19.2` · 16.4 s voice · 48 words · light scene
+`04:02.4 → 04:19.2` · 16.4 s voice · 52 words · light scene
 
 **On screen:** RECAP · *Four things to remember 🧭*
 
-**Visual:** Centred recap: 1 GAP 18 months on coding · 2 SPEED local wins · 3 BUDGET memory = smarts · 4 MY PLAN test, measure, then act.
+**Visual:** Centred recap: 1 GAP 18 months on coding · 2 SPEED local wins · 3 BUDGET memory = smarts · 4 MY PLAN hybrid: local + cloud, Jev routes.
 
-**Narrator:** Recap. Local AI is about eighteen months behind on coding. It already wins on speed. Smarts cost memory. And my plan is to test, measure, and only then spend. Build with it, and learn to fix it. Would you run AI at home? Tell me in the comments.
+**Narrator:** Recap. Local AI is about eighteen months behind on coding. It already wins on speed. Smarts cost memory. And my plan is hybrid: local where it is cheap, cloud where it is smart. Build with it, and learn to fix it. Would you run AI at home? Tell me in the comments.
 
 ### 15 · CTA: Delivery Pilot on Skool
 `04:20.2 → 04:30.4` · 9.8 s voice · 30 words · dark scene

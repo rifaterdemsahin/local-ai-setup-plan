@@ -61,27 +61,27 @@
  },
  {
   "id": "s11",
-  "label": "My plan: the 7-GPU rig",
-  "visual": "Dark. Rule 4 banner. Stats strip: 7 GPUs · 112GB VRAM · £450/mo rent · £0 power.",
-  "text": "Part four: my plan. I am considering setting up my own local AI. A seven GPU workstation with one hundred and twelve gigabytes of video memory, built from used AMD cards, in a storage unit with free electricity for four hundred and fifty pounds a month."
+  "label": "My plan: the rig is already running",
+  "visual": "Dark. Part 4 banner. Stats strip: £450/mo storage (already paying) · £0 power · Threadripper Pro 3995WX on WRX80 · 1× RX 6900 XT today → 7 cards / 112GB goal.",
+  "text": "Part four: my plan. I am already paying for a storage unit with free electricity, four hundred and fifty pounds a month, and a GPU rig is running there: a Threadripper Pro thirty nine ninety five WX on a WRX eighty board, starting with one Radeon sixty nine hundred XT. The goal is seven cards and one hundred and twelve gigabytes."
  },
  {
   "id": "s12",
   "label": "My unknowns",
-  "visual": "Paper. Four question cards: ❓ real token volume (20M vs 1.3B) · ❓ AMD speed (video measured NVIDIA) · ❓ which model fits 112GB · ❓ will clients pay.",
-  "text": "But I have four unknowns. My real token volume: about twenty million a month, against a break even of one point three billion. AMD speed, because these benchmarks are NVIDIA. Which model fits in one hundred and twelve gigabytes, and how smart it is. And whether clients will pay."
+  "visual": "Paper. Four question cards: ❓ real token volume (20M vs 1.3B) · ❓ real AMD speed on the 6900 XT · ❓ which model fits 112GB · ❓ will clients pay.",
+  "text": "But I still have four unknowns. My real token volume: about twenty million a month, against a break even of one point three billion. Real AMD speed, because these benchmarks are NVIDIA. Which model fits in one hundred and twelve gigabytes. And whether clients will pay."
  },
  {
   "id": "s13",
-  "label": "What needs to happen",
-  "visual": "Paper. Step path WAIT → TEST 1 GPU → MEASURE → 2 CLIENTS → ACT, with 'today' marker on WAIT.",
-  "text": "So here is what needs to happen. Today the answer is wait. First, test one card at home and measure real speed. Then track my usage every month. Two local clients at two hundred and twenty five pounds each would cover the rent. I act after three months above break even, or two signed clients."
+  "label": "What needs to happen: go hybrid",
+  "visual": "Paper. Hybrid router diagram: 300 bots → Jev → ☁️ cloud reasoning (Claude) | 🖥️ local model (6900 XT rig). Chip: add cards after 3 months above break-even or 2 signed clients.",
+  "text": "So here is what needs to happen: a hybrid. Reasoning stays on cloud models like Claude. Everyday work runs on the local model. And Jev decides where each of my three hundred bots runs, local or cloud. I add more cards only after three months above break even, or two signed clients."
  },
  {
   "id": "s14",
   "label": "Recap + question",
-  "visual": "Centred recap: 1 GAP 18 months on coding · 2 SPEED local wins · 3 BUDGET memory = smarts · 4 MY PLAN test, measure, then act.",
-  "text": "Recap. Local AI is about eighteen months behind on coding. It already wins on speed. Smarts cost memory. And my plan is to test, measure, and only then spend. Build with it, and learn to fix it. Would you run AI at home? Tell me in the comments."
+  "visual": "Centred recap: 1 GAP 18 months on coding · 2 SPEED local wins · 3 BUDGET memory = smarts · 4 MY PLAN hybrid: local + cloud, Jev routes.",
+  "text": "Recap. Local AI is about eighteen months behind on coding. It already wins on speed. Smarts cost memory. And my plan is hybrid: local where it is cheap, cloud where it is smart. Build with it, and learn to fix it. Would you run AI at home? Tell me in the comments."
  },
  {
   "id": "s15",
