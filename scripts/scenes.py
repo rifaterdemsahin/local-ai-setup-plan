@@ -147,24 +147,23 @@ S.append(dict(id="s10", dark=False, rule=3, kick="THE BUYER'S GUIDE", html="""
 <div class="receipt rc" style="left:96px;top:290px;width:1728px">
   <div class="line w1"><span>💬 Free chat</span><b style="font-size:48px">RTX 3060 12GB</b></div>
   <div class="line w2"><span>💻 Daily local coding</span><b style="font-size:48px">Used RTX 3090</b></div>
-  <div class="line w3"><span>🧠 Half of Claude's smarts</span><b style="font-size:48px">128GB box</b></div>
+  <div class="line w3"><span>🧠 Half of Claude's smarts</span><b style="font-size:48px">128GB AI box (Spark class)</b></div>
   <div class="line w4"><span>🤖 Long agent jobs, whole codebase</span><b class="tl" style="font-size:48px">A Claude plan</b></div>
 </div>
 """, anims=[(".rc", "fade", 0.02, .4), (".w1", "riseX", "w:chat", None), (".w2", "riseX", "w:daily", None),
-            (".w3", "riseX", "w:box", None), (".w4", "riseX", "w:agent", None)]))
+            (".w3", "riseX", "w:dedicated", None), (".w4", "riseX", "w:agent", None)]))
 
 # 11 ── PART 4 MY PLAN (dark) ────────────────────────────────────────────────
-S.append(dict(id="s11", dark=True, rule=4, kick="WHAT I'M CONSIDERING", html=rule_banner(4, "My local AI plan 🖥️") + """
+S.append(dict(id="s11", dark=True, rule=4, kick="ALREADY RUNNING", html=rule_banner(4, "My local AI plan 🖥️") + """
 <div class="stats" style="top:340px">
-  <div class="st s1"><div class="num tl c1">7</div><p>used AMD GPUs<br>on a WRX80 board</p></div>
-  <div class="st s2"><div class="num tl c2">112GB</div><p>of video memory</p></div>
-  <div class="st s3"><div class="num c3" style="color:#E5470E">£450</div><p>a month: storage<br>unit rent</p></div>
-  <div class="st s4"><div class="num tl c4">£0</div><p>electricity<br>(included)</p></div>
+  <div class="st s3"><div class="num c3" style="color:#E5470E">£450</div><p>a month: storage<br>unit (already paying)</p></div>
+  <div class="st s4"><div class="num tl c4">£0</div><p>electricity<br>(for now ⚠️)</p></div>
+  <div class="st s1"><div class="num tl c1" style="font-size:110px">3995WX</div><p>Threadripper Pro<br>on WRX80</p></div>
+  <div class="st s2"><div class="num tl c2">1×</div><p>Radeon 6900 XT<br>→ goal 7 cards, 112GB</p></div>
 </div>
-<div class="chip cons" style="top:760px;left:96px">🤔 Considering, not committed: the numbers decide</div>
-""", anims=[(".s1", "rise", "w:seven", None), (".c1", "count", "w:seven", [7, "", "", 0]),
-            (".s2", "rise", "w:twelve", None), (".c2", "count", "w:twelve", [112, "", "GB", 0]),
-            (".s4", "rise", "w:free", None), (".s3", "rise", "w:fifty", None), (".cons", "fade", "w:considering", .8)]))
+<div class="chip cons" style="top:760px;left:96px">⚠️ Free power can end: a worse unit at £450 is still an option</div>
+""", anims=[(".s3", "rise", "w:fifty", None), (".s4", "rise", "w:free", None), (".cons", "fade", "w:leave", .8),
+            (".s1", "rise", "w:threadripper", None), (".s2", "rise", "w:starting", None)]))
 
 # 12 ── MY UNKNOWNS (paper) ──────────────────────────────────────────────────
 _u = lambda cls, left, top, color, label, title, body: f"""
@@ -179,24 +178,29 @@ S.append(dict(id="s12", dark=False, rule=4, kick="FOUR UNKNOWNS", html="""
     _u("u2", 984, 300, "#E5470E", "❓ 2 · AMD SPEED", "These benchmarks are NVIDIA", "RX 6800/6900 on ROCm: untested.") +
     _u("u3", 96, 620, "#E5470E", "❓ 3 · MODEL FIT", "What runs in 112GB?", "And how smart is it vs Claude?") +
     _u("u4", 984, 620, "#E5470E", "❓ 4 · CLIENTS", "Will businesses pay?", "Private email bots at £225/mo."),
-    anims=[(".u1", "pop", "w:volume", None), (".u2", "pop", "w:amd", None), (".u3", "pop", "w:fits", None), (".u4", "pop", "w:whether", None)]))
+    anims=[(".u1", "pop", "w:volume", None), (".u2", "pop", "w:amd", None), (".u3", "pop", "w:fits", None), (".u4", "pop", "w:gigabytes", None)]))
 
-# 13 ── WHAT NEEDS TO HAPPEN (paper) ─────────────────────────────────────────
-_steps = [("WAIT", "⏸", "today"), ("TEST 1 GPU", "🧪", "home 6900 XT"), ("MEASURE", "📈", "every month"),
-          ("2 CLIENTS", "🤝", "£225 × 2 = rent"), ("ACT", "🚀", "3 months or 2 signed")]
-_st = "".join(f"""
-<div class="card p{i}" style="left:{96 + i * 352}px;top:420px;width:320px;height:300px;padding:30px;border-color:{'#08897C' if i == 4 else ('#E5470E' if i == 0 else 'rgba(14,22,38,.12)')}">
-  <div style="font-size:64px">{e}</div>
-  <div style="font:800 40px/1.1 Outfit,sans-serif;margin-top:18px;white-space:nowrap">{t}</div>
-  <p style="font-size:28px">{s}</p>
-</div>""" for i, (t, e, s) in enumerate(_steps))
+# 13 ── WHAT NEEDS TO HAPPEN: hybrid router (paper) ───────────────────────────
 S.append(dict(id="s13", dark=False, rule=4, kick="WHAT NEEDS TO HAPPEN", html="""
-<div class="h">Test, measure, <strong>then</strong> spend.</div>
-<svg width="1728" height="40" viewBox="0 0 1728 40" style="position:absolute;left:96px;top:350px"><path class="ln" pathLength="1" d="M20 20 L1708 20" stroke="#0E1626" stroke-width="6" stroke-linecap="round" fill="none"/></svg>
-""" + _st + """
-<div class="chip today" style="left:96px;top:780px;border-color:#E5470E;color:#C2410C">📍 Today: WAIT. Keep Claude for long agent jobs.</div>
-""", anims=[(".ln", "draw", "w:happen", 2.5), (".p0", "pop", "w:wait", None), (".p1", "pop", "w:test", None),
-            (".p2", "pop", "w:track", None), (".p3", "pop", "w:clients", None), (".p4", "pop", "w:act", None), (".today", "fade", "w:three", .8)]))
+<div class="h">Go <strong>hybrid</strong>: Jev routes every bot. 🧭</div>
+<div class="card bots" style="left:96px;top:420px;width:400px;height:280px;text-align:center">
+  <div style="font-size:72px">🤖</div><div class="num" style="font-size:96px;line-height:1">300</div><p>bots</p></div>
+<div class="card jev" style="left:620px;top:440px;width:360px;height:240px;text-align:center;border-color:#08897C">
+  <div style="font-size:64px">🧭</div><h3 style="margin:8px 0 0">Jev</h3><p>decides where it runs</p></div>
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0" data-layout-ignore>
+  <path class="a1" pathLength="1" d="M496 560 L620 560" stroke="#0E1626" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path class="a2" pathLength="1" d="M980 520 C1060 520 1060 420 1120 420" stroke="#0E1626" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path class="a3" pathLength="1" d="M980 600 C1060 600 1060 700 1120 700" stroke="#08897C" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>
+<div class="card cloud" style="left:1120px;top:300px;width:704px;height:230px">
+  <div class="mono gr" style="font-size:28px">☁️ CLOUD · REASONING</div><h3 style="margin-top:14px;font-size:48px">Claude for hard thinking</h3></div>
+<div class="card local" style="left:1120px;top:590px;width:704px;height:230px;border-color:#08897C">
+  <div class="mono tl" style="font-size:28px">🖥️ LOCAL · EVERYDAY WORK</div><h3 style="margin-top:14px;font-size:48px">6900 XT rig</h3></div>
+<div class="chip gate" style="left:96px;top:880px">🔒 More cards only after 2 signed clients, or bots doing meaningful work</div>
+""", anims=[(".cloud", "rise", "w:reasoning", None), (".a2", "draw", "w:reasoning", 1.0),
+            (".local", "rise", "w:everyday", None), (".a3", "draw", "w:everyday", 1.0),
+            (".bots", "pop", "w:hundred", None), (".jev", "pop", "w:jev", None), (".a1", "draw", "w:jev", .8),
+            (".gate", "rise", "w:cards", None)]))
 
 # 14 ── RECAP (paper, centred) ───────────────────────────────────────────────
 S.append(dict(id="s14", dark=False, rule=5, kick="RECAP", html="""
@@ -205,11 +209,11 @@ S.append(dict(id="s14", dark=False, rule=5, kick="RECAP", html="""
   <div class="r r1" style="font-size:60px"><span class="n">1</span><span style="white-space:nowrap">📏 ~18 months behind on coding</span></div>
   <div class="r r2" style="font-size:60px"><span class="n">2</span><span style="white-space:nowrap">⚡ Local already wins on speed</span></div>
   <div class="r r3" style="font-size:60px"><span class="n">3</span><span style="white-space:nowrap">💾 Smarts cost memory</span></div>
-  <div class="r r4" style="font-size:60px"><span class="n">4</span><span style="white-space:nowrap">🛠️ Test, measure, then spend</span></div>
+  <div class="r r4" style="font-size:60px"><span class="n">4</span><span style="white-space:nowrap">🛠️ Small build-ups, adapt as tech changes</span></div>
 </div>
 <div class="sub center q" style="left:0;width:1920px;max-width:none;text-align:center;top:880px;color:#0E1626;font-weight:700">Would you run AI at home? 💬 Tell me in the comments.</div>
 """, anims=[(".r1", "rise", "w:eighteen", None), (".r2", "rise", "w:speed", None), (".r3", "rise", "w:smarts", None),
-            (".r4", "rise", "w:plan", None), (".q", "fade", "w:home", .8)]))
+            (".r4", "rise", "w:small", None), (".q", "fade", "w:home", .8)]))
 
 # 15 ── CTA (dark, centred) ──────────────────────────────────────────────────
 S.append(dict(id="s15", dark=True, rule=0, kick="", html="""

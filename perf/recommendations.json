@@ -1,0 +1,79 @@
+[
+ {
+  "priority": "must",
+  "scenes": "s13",
+  "title": "Say what Jev is in five words",
+  "why": "Viewers have never heard of Jev. Right now it's a name with no job, so the most original part of your plan lands as noise.",
+  "do": "e.g. 'Jev, my routing layer, decides…'. Also confirm how the voice should say it (rhymes with 'rev'?)."
+ },
+ {
+  "priority": "must",
+  "scenes": "s13",
+  "title": "Confirm the new gate: was '3 months above break-even' dropped on purpose?",
+  "why": "Your note made the gate 'two signed clients or bots doing meaningful work'. The OKRs on your dashboard still say 3 months above break-even or 2 clients, so the video and the dashboard now disagree.",
+  "do": "Either keep both conditions, or update the dashboard's KR1 and 'When to act' table to match."
+ },
+ {
+  "priority": "must",
+  "scenes": "s12",
+  "title": "Pick one token-volume figure",
+  "why": "s12 says ~20M tokens a month, but your dashboard's DeepInfra bill shows 3.34B tokens ($34.79), mostly Flash-class. Viewers who check your linked dashboard will see the mismatch.",
+  "do": "Use the measured DeepInfra figure and say which models it was on, or keep 20M and explain it means DeepSeek-class work only."
+ },
+ {
+  "priority": "should",
+  "scenes": "s10",
+  "title": "Spark vs EVO-X2: keep the number tied to what was measured",
+  "why": "The 49% of Opus was measured on the GMKtec EVO-X2 (AMD Strix Halo), not an NVIDIA DGX Spark. They're the same 128GB class, but the score isn't the Spark's.",
+  "do": "Say 'a dedicated 128GB AI box, like an EVO-X2 or an NVIDIA Spark'. s09 already names the EVO-X2."
+ },
+ {
+  "priority": "should",
+  "scenes": "s11",
+  "title": "Use your real rig as B-roll (free)",
+  "why": "You own the strongest visual in the whole video: the open-air WRX80 frame with the 6900 XT. A real photo of it beats any chart for trust (§10b rung 4, your own image = no licence issue).",
+  "do": "Put images/open-air-gpu-rig-frame.webp from the plan repo behind s11 as a still with a slow zoom (kenburns.py), or film 10 s on your phone."
+ },
+ {
+  "priority": "should",
+  "scenes": "s12",
+  "title": "Turn unknown #2 into a measurement on camera",
+  "why": "'AMD speed: untested' is the easiest unknown to close: one llama.cpp run on the 6900 XT gives a tokens/s number to put next to the 3090's 102.",
+  "do": "Run llama-bench (ROCm) on Qwen3.6 35B-A3B Q4 and screen-record it (record_screen or ⌘⇧5). That answers one unknown and gives you the next video's hook."
+ },
+ {
+  "priority": "should",
+  "scenes": "s14",
+  "title": "Make the 'small build-ups' idea visible, not just said",
+  "why": "The new s14 line carries the plan's real wisdom (reliability is hard, adapt as models and cards change), but the recap row is the only place it appears.",
+  "do": "In s13, show the card ladder (1 → 3 → 5 → 7 GPUs) that's already on your dashboard, each rung unlocked by a gate."
+ },
+ {
+  "priority": "should",
+  "scenes": "s01",
+  "title": "Put the hook on frame 0",
+  "why": "hyperframes check: first_frame_empty. Frame 0 is the thumbnail in social players, and right now it's an empty grid.",
+  "do": "Show the s01 headline and the '18' at t=0 (no entrance animation on the first scene)."
+ },
+ {
+  "priority": "nice",
+  "scenes": "s05",
+  "title": "Fill the empty lower half of s05",
+  "why": "The receipt sits in the top third and the rest of the frame is grid. It's the only scene that looks unfinished.",
+  "do": "Add a 'months behind' timeline under it: 16GB = 21 months, 24GB = 18 months, so it bridges into s06."
+ },
+ {
+  "priority": "nice",
+  "scenes": "description",
+  "title": "Link your dashboard as the second CTA",
+  "why": "The plan section points at a real, live calculator. It's proof you're doing it, and it's free.",
+  "do": "Add https://rifaterdemsahin.github.io/local-ai-setup-plan/ to the YouTube description and pinned comment, after the Skool link."
+ },
+ {
+  "priority": "nice",
+  "scenes": "all",
+  "title": "Re-check claims 1–7 against the source's workings page before the spend gate",
+  "why": "They're confirmed against the transcript, but not yet against locallyexplains.site or Artificial Analysis directly (claims page: pending).",
+  "do": "Fetch https://locallyexplains.site/how-far-behind-claude-is-local-ai/ and mark each claim supported or partly."
+ }
+]

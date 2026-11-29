@@ -34,43 +34,43 @@ S = [
   "unknown", [tuple(l) for l in next((x.get("links", []) for x in ST.get("stages", []) if x.get("n") == 0), [])], [], "creator"),
  ("Phase 1 · free", "📁", "Repo + brief", "GitHub repo created; the goal written in the README.", "done" if repo else "todo", [L("GitHub", f"https://github.com/{repo}")] if repo else [], [], "creator"),
  ("Phase 1 · free", "🎧", "Ingest: download + transcribe", "yt-dlp + whisper → word-level transcript.", "done" if transcript else "todo",
-  [L("Transcript", "/transcripts/" + pathlib.Path(transcript).name)] if transcript else [], [], "agent"),
+  [L("Transcript", "transcripts/" + pathlib.Path(transcript).name)] if transcript else [], [], "agent"),
  ("Phase 1 · free", "🔎", "Reverse-engineer + verify claims", f"Thesis, claims and numbers checked against primary sources; ASR fixes; caveats kept. {okcl}/{ncl} supported.",
-  "done" if ncl else "todo", [L("Claims", "/claims.html"), L("Spec", "/SPEC.md")], [], "agent"),
- ("Phase 1 · free", "✍️", "Script", "vo.json: 16 scenes, 35–60 words each, hook ≤ 12 s, rules, interrupts, recap, CTA.", "done" if ex("scripts/vo.json") else "todo", [L("Script", "/FINAL_SCRIPT.md")], [], "agent"),
+  "done" if ncl else "todo", [L("Claims", "claims.html"), L("Spec", "SPEC.md")], [], "agent"),
+ ("Phase 1 · free", "✍️", "Script", "vo.json: 16 scenes, 35–60 words each, hook ≤ 12 s, rules, interrupts, recap, CTA.", "done" if ex("scripts/vo.json") else "todo", [L("Script", "FINAL_SCRIPT.md")], [], "agent"),
  ("Phase 1 · free", "🎞️", "Draft rounds (Kokoro voice)", "Compose → QA gate → render → deploy → your notes (where your core message and own learning points come in) → next draft.", "done" if "draft-v2" in vers else ("done" if "draft-v1" in vers else "todo"),
   [L(k, v["mp4"]) for k, v in vers.items() if k.startswith("draft-v") and k in ("draft-v1", "draft-v2")] + [L("Review tool", "/")], [], "agent + creator"),
  ("Gate", "💳", "Spend gate", f"Cap approved: ${CFG.get('cap', 0):.0f}; live prices checked; estimate given." if CFG.get("cap") else "Waiting for a budget and a key.",
-  "done" if CFG.get("cap") else "todo", [L("Cost", "/cost.html")], [], "creator"),
+  "done" if CFG.get("cap") else "todo", [L("Cost", "cost.html")], [], "creator"),
  ("Phase 2 · paid", "🎙️", "ElevenLabs voice + word timings", "One pass, exact word cues.", "done" if ex("assets/vo-*.words.json") else "todo", [], [], "agent"),
  ("Phase 2 · paid", "🖼️", "Keyframe stills (locked before video)", "nano-banana-2, checked before any Kling call.", "done" if ex("assets/media/*.png") else "todo", [],
-  [f"/assets/media/{pathlib.Path(p).name}" for p in sorted(glob.glob(str(root / "assets/media/s*.png")))], "agent"),
+  [f"assets/media/{pathlib.Path(p).name}" for p in sorted(glob.glob(str(root / "assets/media/s*.png")))], "agent"),
  ("Phase 2 · paid", "🎬", "Motion clips", "Kling 5 s on the scenes that benefit, free extension; one clip reused.", "done" if ex("assets/media/*.kling.mp4") else "todo",
-  [L(pathlib.Path(p).stem, f"/assets/media/{pathlib.Path(p).name}") for p in sorted(glob.glob(str(root / "assets/media/s??.mp4")))], [], "agent"),
- ("Phase 2 · paid", "🎵", "Music", "One track sized to the edit.", "done" if ex("assets/music.mp3") else "todo", [L("music.mp3", "/assets/music.mp3")] if ex("assets/music.mp3") else [], [], "agent"),
+  [L(pathlib.Path(p).stem, f"assets/media/{pathlib.Path(p).name}") for p in sorted(glob.glob(str(root / "assets/media/s??.mp4")))], [], "agent"),
+ ("Phase 2 · paid", "🎵", "Music", "One track sized to the edit.", "done" if ex("assets/music.mp3") else "todo", [L("music.mp3", "assets/music.mp3")] if ex("assets/music.mp3") else [], [], "agent"),
  ("Phase 2 · paid", "🧪", "Paid draft + polish review", "Render, QA, your polish notes.", "done" if "draft-v3" in vers else "todo", [L("draft-v3", vers["draft-v3"]["mp4"])] if "draft-v3" in vers else [], [], "agent + creator"),
- ("Delivery", "📦", "Delivery render", "1080p, H.264 + AAC, ≈ −22 dB.", "done" if ex("renders/final.mp4") else "todo", [L("final.mp4", "/renders/final.mp4")] if ex("renders/final.mp4") else [], [], "agent"),
+ ("Delivery", "📦", "Delivery render", "1080p, H.264 + AAC, ≈ −22 dB.", "done" if ex("renders/final.mp4") else "todo", [L("final.mp4", "renders/final.mp4")] if ex("renders/final.mp4") else [], [], "agent"),
  ("Delivery", "💬", "Captions + thumbnail + metadata", "Captions from word timings; free thumbnail; title, chapters, sources, credits, AI disclosure.",
-  "done" if ex("captions/en.srt") and ex("youtube.json") else "todo", [L("Captions", "/captions/en.srt"), L("Thumbnail", "/renders/thumb.png")], [], "agent"),
+  "done" if ex("captions/en.srt") and ex("youtube.json") else "todo", [L("Captions", "captions/en.srt"), L("Thumbnail", "renders/thumb.png")], [], "agent"),
  ("Release", "📺", "YouTube upload (private)" + (", scheduled" if pub else ""), (f"Goes public {pub.replace('T', ' ').replace('Z', ' UTC')}." if pub else "Uploaded private."),
   "done" if vid else "todo", [L("YouTube", f"https://youtu.be/{vid}"), L("Studio", studio)] if vid else [], [], "agent"),
  ("Release", "©️", "YouTube copyright claims check", "; ".join(yt.get("studio_says", [])[:1]) or "Check Studio → Claims after upload.",
-  "done" if yt.get("result") == "pass" else "todo", [L("Claims page", "/claims.html")] + ([L("Studio claims", f"https://studio.youtube.com/video/{vid}/claims")] if vid else []), [], "agent"),
+  "done" if yt.get("result") == "pass" else "todo", [L("Claims page", "claims.html")] + ([L("Studio claims", f"https://studio.youtube.com/video/{vid}/claims")] if vid else []), [], "agent"),
  ("Release", "🤖", "Tick “Altered or synthetic content”", ("Studio shows “AI use: Yes” (label added)." if MAN.get("synthetic_content_ticked") else "The API doesn't confirm it: set Yes in Studio → Details → Show more → AI use."), "done" if MAN.get("synthetic_content_ticked") else "todo",
   [L("Studio", studio)] if studio else [], [], "creator"),
  ("Release", "📌", "Pinned comment ready (+ Paste & Pin on YouTube)", ("Pinned on YouTube." if MAN.get("pinned_comment_done") else "3 ready-to-copy variants on /comment.html (Skool link + 4 rules question). YouTube API blocks pinning/private comments: click Copy & Open YouTube → Paste → ⋮ → Pin."),
-  "done" if ex("comment.html") else "todo", [L("Pinned Comment Kit", "/comment.html")] + ([L("Watch Page", f"https://youtu.be/{vid}")] if vid else []), [], "agent + creator"),
+  "done" if ex("comment.html") else "todo", [L("Pinned Comment Kit", "comment.html")] + ([L("Watch Page", f"https://youtu.be/{vid}")] if vid else []), [], "agent + creator"),
  ("A/B test", "🧪", "A/B kit ready: 3 thumbnails + 3 titles", "1280×720 JPGs under 2 MB, free (keyframes already paid for).", "done" if ex("renders/ab/thumb-C.jpg") and AB else "todo",
-  [L("A/B guide", "/docs/AB_TEST.md")], [f"/renders/ab/thumb-{t['id']}.jpg" for t in AB.get("thumbnails", [])], "agent"),
+  [L("A/B guide", "docs/AB_TEST.md")], [f"renders/ab/thumb-{t['id']}.jpg" for t in AB.get("thumbnails", [])], "agent"),
  ("A/B test", "📤", "Upload the variants to Test & Compare",
   ("Needs a fix: " + "; ".join(MAN["ab_issues"]) + ". " if MAN.get("ab_issues") else ("Uploaded in Studio. " if MAN.get("ab_test_started") else "Studio → Details → Thumbnail → Test & Compare (and Title) → upload A, B, C. "))
   + (f"Studio says: Ineligible ({MAN['ab_eligibility']}), so it starts when the video goes public. " if MAN.get("ab_eligibility") else "")
   + (f"Checked {MAN['ab_checked_at'].replace('T', ' ').replace('Z', ' UTC')} (scripts/check_ab.py)." if MAN.get("ab_checked_at") else "No API: a Studio step."),
-  "warn" if MAN.get("ab_issues") else ("done" if MAN.get("ab_test_started") else "todo"), [L("Studio", studio), L("A/B guide", "/docs/AB_TEST.md")] if studio else [], [], "creator"),
+  "warn" if MAN.get("ab_issues") else ("done" if MAN.get("ab_test_started") else "todo"), [L("Studio", studio), L("A/B guide", "docs/AB_TEST.md")] if studio else [], [], "creator"),
  ("Launch", "🚀", "Goes public", f"Scheduled for {pub.replace('T', ' ').replace('Z', ' UTC')}." if pub else "Not scheduled.", "done" if is_public else ("scheduled" if pub else "todo"),
   [L("YouTube", f"https://youtu.be/{vid}")] if vid else [], [], "YouTube"),
  ("After launch", "🏆", "Apply the A/B winner + log it", "After YouTube picks a winner (days to ~2 weeks): keep it, log it in FEEDBACK.md, reuse the angle next video.",
-  "done" if MAN.get("ab_winner_applied") else "todo", [L("Feedback log", "/FEEDBACK.md")], [], "creator"),
+  "done" if MAN.get("ab_winner_applied") else "todo", [L("Feedback log", "FEEDBACK.md")], [], "creator"),
 ]
 done = sum(s[4] in ("done", "unknown") for s in S); total = len(S)
 ICO = {"done": "✓", "scheduled": "◷", "todo": "○", "unknown": "?", "warn": "!"}
@@ -100,8 +100,8 @@ for ph, ic, t, d, st, links, imgs, who in S:
 compact = "".join(f'<div class="cgrp"><div class="cph">{E(ph)}</div><div class="crow">{"".join(items)}</div></div>' for ph, items in groups)
 ab = ""
 if AB:
-    th = "".join(f'<figure><img src="/{E(t["file"])}" alt="Thumbnail {E(t["id"])}"><figcaption><b>{E(t["id"])}{" · default" if t.get("default") else ""}</b> {E(t["angle"])}<small>{E(t["hypothesis"])}</small>'
-                 f'<a href="/{E(t["file"])}?dl=thumb-{E(t["id"])}.jpg">⬇ Download</a></figcaption></figure>' for t in AB.get("thumbnails", []))
+    th = "".join(f'<figure><img src="{E(t["file"])}" alt="Thumbnail {E(t["id"])}"><figcaption><b>{E(t["id"])}{" · default" if t.get("default") else ""}</b> {E(t["angle"])}<small>{E(t["hypothesis"])}</small>'
+                 f'<a href="{E(t["file"])}?dl=thumb-{E(t["id"])}.jpg">⬇ Download</a></figcaption></figure>' for t in AB.get("thumbnails", []))
     ti = "".join(f'<li><span>{E(t["title"])}</span>{" <em>current</em>" if t.get("current") else ""}<button data-t="{E(t["title"])}">📋 Copy</button></li>' for t in AB.get("titles", []))
     ab = (f'<div class="card" id="ab"><h2>🧪 A/B test kit: {"started" if MAN.get("ab_test_started") else "ready to upload"}</h2><div class="thumbs">{th}</div>'
           f'<h3>Alternative titles</h3><ol class="titles">{ti}</ol><p class="note">{E(AB.get("pairings", ""))}</p><p class="note">{E(AB.get("how", ""))}</p>'
@@ -172,7 +172,7 @@ ol.titles button{{margin-left:8px;font:600 11px 'JetBrains Mono',monospace;backg
 .note{{font-size:12px;color:var(--muted);margin-top:8px}}
 </style></head><body>
 <header><div class="brand">🛤️ Pipeline · {E(TITLE)}</div>
-<div class="links"><a href="/">📝 Review</a><a href="/player.html">▶️ Player</a><a href="/script.html">🎙️ Script</a><a href="/comment.html">📌 Comment</a><a class="on" href="/pipeline.html">🛤️ Pipeline</a><a href="/claims.html">🔎 Claims</a><a href="/cost.html">💸 Cost</a><a href="/SPEC.md" target="_blank">📐 Spec</a></div></header>
+<div class="links"><a href="review.html">📝 Review</a><a href="player.html">▶️ Player</a><a href="script.html">🎙️ Script</a><a href="comment.html">📌 Comment</a><a class="on" href="pipeline.html">🛤️ Pipeline</a><a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a><a href="cost.html">💸 Cost</a><a href="SPEC.md" target="_blank">📐 Spec</a></div></header>
 <main>
 <div><h1>From research to A/B test: what's done, what's left</h1>
 <p class="lead">Each step's status comes from the files it produces, so it can't drift; the Studio-only steps are ticked in perf/pipeline_status.json.{f' Spend so far ${COST.get("total", 0):.2f}.' if COST else ''}</p></div>

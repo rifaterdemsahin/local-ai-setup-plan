@@ -102,14 +102,14 @@
   <div class="links">
     <select id="vsel" class="vsel" title="Versions: notes are kept per version"></select>
     <button class="btn primary" id="stagesBtn" title="What happens next">🗺️ Stages</button>
-    <a href="/player.html">▶️ Player</a>
-    <a href="/script.html">🎙️ Script</a>
-    <a href="/comment.html">📌 Comment</a>
-    <a href="/pipeline.html">🛤️ Pipeline</a>
-    <a href="/claims.html">🔎 Claims</a>
-    <a href="/cost.html">💸 Cost</a>
-    <a href="/SPEC.md" target="_blank">📐 Spec</a>
-    <a href="/FEEDBACK.md" target="_blank">📋 FEEDBACK.md</a>
+    <a href="player.html">▶️ Player</a>
+    <a href="script.html">🎙️ Script</a>
+    <a href="comment.html">📌 Comment</a>
+    <a href="pipeline.html">🛤️ Pipeline</a>
+    <a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a>
+    <a href="cost.html">💸 Cost</a>
+    <a href="SPEC.md" target="_blank">📐 Spec</a>
+    <a href="FEEDBACK.md" target="_blank">📋 FEEDBACK.md</a>
   </div>
 </header>
 
@@ -188,7 +188,7 @@ const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&g
 const catIcon = {visual: "🎨", voice: "🎙️", script: "✍️", timing: "⏱️", fact: "🔎", other: "💬"};
 const prioLabel = {must: "MUST", should: "SHOULD", nice: "NICE"};
 
-fetch("/versions.json").then(r => r.json()).then(d => {
+fetch("versions.json").then(r => r.json()).then(d => {
   V = d;
   if (!d.versions.some(v => v.id === VERSION)) VERSION = d.current;
   $("vsel").innerHTML = d.versions.map(v => `<option value="${v.id}">${v.id === d.current ? "★ " : ""}${v.id} · ${v.runtime}</option>`).join("");

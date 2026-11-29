@@ -66,6 +66,23 @@ Log it: note the research start time and the chosen outlier (URL, outlier factor
 
 Status is **derived from the files each step produces** (transcript, vo.json, words.json, media, music, renders, youtube.json, the upload log, claims.json), so it can't drift. The steps only the creator can do in Studio (tick "Altered or synthetic content", start Test & Compare, apply the A/B winner) are ticked in `perf/pipeline_status.json`. The A/B kit sits at the bottom: three thumbnails with downloads, three titles with copy buttons, pairings and the Studio steps. **Two views:** ↕ *Vertical · detailed* (cards with descriptions, links and images) and ↔ *Horizontal · compact* (one dot per step, grouped by phase, wrapping to fit; each dot links to the step's main page). The choice is remembered; `?view=compact` opens the compact view. Statuses: ✓ done · ◷ scheduled · ○ remaining · **! needs fix** (e.g. an A/B title that doesn't match the plan) · ? not logged.
 
+### The sanity check page (always)
+
+**Every video has a sanity page** (`scripts/make_sanity.py` → **`/sanity.html`** + `sanity.json`), run **last** by `build_composition.py` because it checks the other outputs. It is in the same style as `/claims.html`, with 🩺 Sanity in every top menu. It answers one question: **is this round safe to ship?**
+- **Verdict tiles:** PASS (all green) · CHECK (warnings) · FAIL (anything that must be fixed), plus pass/warn/fail counts and the estimated runtime against the cap.
+- **Checks, grouped:**
+  - **Script:** scene count, words per scene, numbers written as words, core message in s02 / recap / CTA, creator intro with *Şahin*, Skool CTA, comment question.
+  - **Runtime:** estimated from measured voice; unvoiced lines use words × measured seconds per word. Cap and headroom.
+  - **Sync:** every scene voiced; script changed since the last *voiced* version (info during a script-only proposal, warn otherwise); every `w:` cue spoken in its line; no reveal cued in the last 10 % of a line; `scenes.py` ids = `vo.json` ids.
+  - **Build:** `index.html` newer than its sources, latest MP4 length = composition, ≤ cap, loudness ≈ −22 dB (cached per render), last `hyperframes check`.
+  - **Facts:** claims supported vs pending, conflicts logged.
+  - **Money:** `cap: null` and no fal calls before the gate. **Process:** `perf/stages.json` rounds logged.
+  - **Secrets:** regex scan for fal, OpenAI-style, Google, GitHub, OAuth refresh tokens and private keys.
+  - **Delivery:** every page built, no root-absolute links, Dockerfile `COPY` sources exist, git remote, clean tree.
+- **💡 Recommendations:** `perf/recommendations.json` (`[{priority: must|should|nice, scenes, title, why, do}]`) is written by the agent at the end of every round, as a review of the video and the creator's own material (open questions, mismatches with their other pages, free B-roll they already own, the next video's hook). It is shown ranked at the top of the page.
+- Thresholds live in `perf/sanity_config.json` (`max_runtime` in seconds, `words` per scene, `scenes`). The script never fails the build: the QA gate (§8) reads the verdict.
+- **Relative links only** on every generated page (`review.html`, `player.html`, `script.html` …, and the paths in `versions.json`), so the same site works at `/` on Fly and under a sub-path on GitHub Pages (`/<repo>/video/`).
+
 ### The cost page (always)
 
 **Every video has a cost page from its first draft:** `scripts/make_cost.py` → **`/cost.html`** + `cost.json`, and `build_composition.py` runs it on every build, so it can't go stale. It shows: the research stage at the top (time unknown), **repo creation → YouTube elapsed time**, spend vs the cap (no cap before stage 2), **agent time, machine time, elapsed time and money per stage**, where the money went by model, the comparison with the previous video, what kept it down, and every fal call.
@@ -99,6 +116,7 @@ Status is **derived from the files each step produces** (transcript, vo.json, wo
 | Versions, stages, prompts | `/versions.json` | every round |
 | Spec, feedback log | `/SPEC.md`, `/FEEDBACK.md` | every round |
 | Cost page (time and money per stage, spend vs cap, every call) | `/cost.html`, `/cost.json` | always, from the first draft |
+| **Sanity check page**: verdict (PASS / CHECK / FAIL) + ~30 automated checks (script rules, ≤ runtime cap, voice vs script sync, word cues, late cues, build freshness, render length, loudness, claims, spend gate, secrets scan, relative links, Dockerfile sources, git) + ranked recommendations | `/sanity.html`, `/sanity.json` | always, in every top menu |
 | Claims page (content claims + sources, YouTube copyright check, link to Studio claims) | `/claims.html`, `/claims.json` | always; YouTube check after upload |
 | **Pipeline page**: every step from research to the A/B test, done / scheduled / remaining, with links, stills and the A/B kit | `/pipeline.html` | always |
 | Delivery MP4 + captions | `/renders/final.mp4`, `captions/en.srt` | stage 5 |
@@ -456,7 +474,8 @@ S.append(dict(
 2. `npx hyperframes snapshot --at <each scene at 90% of its length>` → read the contact sheet: no collisions, no off-frame paths, every number readable, labels not crossing lines.
 3. After the render: `ffprobe` (h264 + aac, expected duration), one extracted frame, `ffmpeg -af volumedetect` (mean ≈ −22 dB).
 4. Live: `curl` the player, `/review.html`, `/cost.html`, `/claims.html`, `/pipeline.html`, the MP4 (`video/mp4`) and one WAV (`audio/wav`) for 200.
-5. **Telemetry & Suite Gate (`perf/` contract):**
+5. **Sanity gate:** `/sanity.html` shows **0 FAIL**; every WARN is fixed or named in the round report.
+6. **Telemetry & Suite Gate (`perf/` contract):**
    - `perf/stages.json` **must exist** with `origin.repo` (`owner/repo`), `origin.repo_created` (from `gh api repos/<owner>/<repo> --jq .created_at`), and the active round's `start`, `end`, `what`, and `machine` job seconds. Verify `cost.json` has `agent_minutes > 0` and `pipeline.html` marks *Repo + brief* and *Draft rounds* as `DONE`.
    - `perf/cost_config.json` **must leave `"cap": null` in Phase 1** (setting a numeric cap before Stage 2 falsely marks the Spend Gate as `DONE` on `/pipeline.html`).
    - Run a regex audit for dead or unstyled classes (`org` vs `or`, scene-specific transparent overrides in `composition.css`) and confirm `w:word` cues are used in `scenes.py` rather than raw float fractions wherever possible.
@@ -651,4 +670,6 @@ Lessons from later videos built on this kit. Each entry says whether this repo's
 - **Body `overflow:hidden` + inner scroll pane = dead arrow keys:** the page didn't respond to ↑/↓ until the pane was clicked. Scene navigation is now explicit (▲/▼ buttons + key handler on `document`), see §10 step 1.
 - **Make generators tolerate `null` in `perf/`:** `make_cost.py` (`origin.public_release`) and `make_claims.py` (`video.id`, `content_checked_at`) crashed on `null`. Use `""` for not-yet-known values in Phase 1.
 - **No GitHub repo yet:** the creator's brief was the clock's zero (`origin.repo_created`). Creating a *public* repo was held for the creator's explicit choice (public vs private), since it publishes the photo, plan figures and transcript.
+- **Sanity page (`/sanity.html`, draft-v3):** added after the creator asked for a claims-style page. On its first run it caught three real issues: two reveals cued in the last 10 % of a line, a scene one word over the limit, and root-absolute links on six pages that would break on GitHub Pages. Recommendations are a standing agent deliverable per round (`perf/recommendations.json`).
+- **Hosting inside another repo:** the creator asked to push the video into the plan repo (`rifaterdemsahin/local-ai-setup-plan`). It goes in with `git subtree` under `video/`, which keeps the history, and is served by that repo's GitHub Pages at `/local-ai-setup-plan/video/`. Hence the relative-links rule.
 

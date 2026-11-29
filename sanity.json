@@ -1,0 +1,302 @@
+{
+ "verdict": "CHECK",
+ "counts": {
+  "pass": 23,
+  "warn": 4,
+  "fail": 0,
+  "info": 3
+ },
+ "estimated_runtime": 285.8,
+ "proposal": true,
+ "checks": [
+  {
+   "group": "Script",
+   "name": "Scene count 12–20",
+   "status": "pass",
+   "detail": "15 scenes",
+   "fix": "Merge or split scenes (§4 rule 1)."
+  },
+  {
+   "group": "Script",
+   "name": "35–62 words per scene",
+   "status": "pass",
+   "detail": "all inside (short by design: s08 (32w), s15 (30w))",
+   "fix": "Trim or expand those lines (§4 rule 2)."
+  },
+  {
+   "group": "Script",
+   "name": "Numbers written as words (TTS)",
+   "status": "pass",
+   "detail": "no digits in narration",
+   "fix": "Spell numbers out in vo.json (§4 rule 7)."
+  },
+  {
+   "group": "Script",
+   "name": "Core message in scene 2, recap and CTA",
+   "status": "pass",
+   "detail": "s02 · recap · CTA all carry it",
+   "fix": "Add “build with it and learn to fix it” (§0, §4 rule 10)."
+  },
+  {
+   "group": "Script",
+   "name": "Creator intro after the hook (Şahin with cedilla)",
+   "status": "pass",
+   "detail": "s03",
+   "fix": "Add the intro scene (§4 rule 10)."
+  },
+  {
+   "group": "Script",
+   "name": "Last scene is the Skool CTA",
+   "status": "pass",
+   "detail": "mentions Skool",
+   "fix": "CTA → Delivery Pilot on Skool (§4 rule 10)."
+  },
+  {
+   "group": "Script",
+   "name": "Recap asks for comments",
+   "status": "pass",
+   "detail": "",
+   "fix": "End the recap with a comment question."
+  },
+  {
+   "group": "Runtime",
+   "name": "Estimated runtime ≤ 5:00",
+   "status": "pass",
+   "detail": "≈ 4:45.8 (estimated from words for unvoiced lines)",
+   "fix": "Cut words: about 2.5 words = 1 s."
+  },
+  {
+   "group": "Runtime",
+   "name": "Headroom under the cap",
+   "status": "warn",
+   "detail": "only 14 s left",
+   "fix": "Any new line needs a cut elsewhere."
+  },
+  {
+   "group": "Sync",
+   "name": "Every scene has a voice line",
+   "status": "pass",
+   "detail": "15 WAV durations",
+   "fix": "python3 scripts/make_vo.py --only sNN"
+  },
+  {
+   "group": "Sync",
+   "name": "Script changed since the last voiced version (draft-v1)",
+   "status": "info",
+   "detail": "needs re-voice: s10, s11, s12, s13, s14 · expected while the script proposal awaits approval",
+   "fix": "After approval: make_vo.py --only each scene → build → render."
+  },
+  {
+   "group": "Sync",
+   "name": "Every word cue (w:…) is spoken in its scene",
+   "status": "pass",
+   "detail": "76 word cues resolve",
+   "fix": "Cue on a word that is in the line (§6.3)."
+  },
+  {
+   "group": "Sync",
+   "name": "No reveal cued on the last 10% of a line",
+   "status": "pass",
+   "detail": "none",
+   "fix": "Cue on an earlier word (lesson: local-ai-vs-claude)."
+  },
+  {
+   "group": "Sync",
+   "name": "scenes.py and vo.json have the same scenes",
+   "status": "pass",
+   "detail": "",
+   "fix": ""
+  },
+  {
+   "group": "Build",
+   "name": "index.html rebuilt after the last scene/CSS/voice change",
+   "status": "info",
+   "detail": "index.html is older than its sources",
+   "fix": "python3 scripts/build_composition.py"
+  },
+  {
+   "group": "Build",
+   "name": "Latest render draft-v1.mp4 matches the composition length",
+   "status": "pass",
+   "detail": "MP4 274.4 s · composition 274.4 s",
+   "fix": ""
+  },
+  {
+   "group": "Build",
+   "name": "Latest render ≤ 5:00",
+   "status": "pass",
+   "detail": "4:34.4",
+   "fix": ""
+  },
+  {
+   "group": "Build",
+   "name": "Loudness ≈ −22 dB mean",
+   "status": "pass",
+   "detail": "-22.1 dB",
+   "fix": "VO_VOL in build_composition.py (§5)."
+  },
+  {
+   "group": "Build",
+   "name": "Last hyperframes check",
+   "status": "pass",
+   "detail": "0 errors · 0.7 h ago",
+   "fix": "node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs check"
+  },
+  {
+   "group": "Facts",
+   "name": "Every claim checked against a source",
+   "status": "warn",
+   "detail": "1/8 supported · pending: #1, #2, #3, #4, #5, #6, #7",
+   "fix": "Re-check before the spend gate (§9b step 0)."
+  },
+  {
+   "group": "Facts",
+   "name": "Conflicts and cuts logged (left_out)",
+   "status": "pass",
+   "detail": "3 entries",
+   "fix": ""
+  },
+  {
+   "group": "Money",
+   "name": "No spend cap before the spend gate",
+   "status": "pass",
+   "detail": "stage 1 · cap None",
+   "fix": "Keep \"cap\": null in Phase 1 (§8.5)."
+  },
+  {
+   "group": "Money",
+   "name": "No paid calls in Phase 1",
+   "status": "pass",
+   "detail": "0 fal calls logged",
+   "fix": ""
+  },
+  {
+   "group": "Process",
+   "name": "Telemetry logged (perf/stages.json)",
+   "status": "pass",
+   "detail": "1 rounds logged",
+   "fix": "Append each round (§0b)."
+  },
+  {
+   "group": "Secrets",
+   "name": "No API keys or tokens in the repo",
+   "status": "pass",
+   "detail": "scanned text files: fal, OpenAI-style, Google, GitHub, OAuth refresh, private keys",
+   "fix": "Remove, rotate the key, rewrite history."
+  },
+  {
+   "group": "Delivery",
+   "name": "Every page is built",
+   "status": "pass",
+   "detail": "review.html, player.html, script.html, claims.html, cost.html, pipeline.html, comment.html, sanity.html",
+   "fix": ""
+  },
+  {
+   "group": "Delivery",
+   "name": "Pages work under a sub-path (GitHub Pages /…/video/)",
+   "status": "warn",
+   "detail": "root-absolute links in: pipeline.html",
+   "fix": "Use relative links so the site works on Fly (/) and on Pages (/<repo>/video/)."
+  },
+  {
+   "group": "Delivery",
+   "name": "Dockerfile copies only files that exist",
+   "status": "pass",
+   "detail": "all COPY sources exist",
+   "fix": "A missing COPY source fails fly deploy."
+  },
+  {
+   "group": "Delivery",
+   "name": "Git remote set",
+   "status": "warn",
+   "detail": "no remote: local only",
+   "fix": "Create the repo or push into the plan repo (§0b rule 2)."
+  },
+  {
+   "group": "Delivery",
+   "name": "Working tree committed",
+   "status": "info",
+   "detail": "27 uncommitted paths",
+   "fix": ""
+  }
+ ],
+ "recommendations": [
+  {
+   "priority": "must",
+   "scenes": "s13",
+   "title": "Say what Jev is in five words",
+   "why": "Viewers have never heard of Jev. Right now it's a name with no job, so the most original part of your plan lands as noise.",
+   "do": "e.g. 'Jev, my routing layer, decides…'. Also confirm how the voice should say it (rhymes with 'rev'?)."
+  },
+  {
+   "priority": "must",
+   "scenes": "s13",
+   "title": "Confirm the new gate: was '3 months above break-even' dropped on purpose?",
+   "why": "Your note made the gate 'two signed clients or bots doing meaningful work'. The OKRs on your dashboard still say 3 months above break-even or 2 clients, so the video and the dashboard now disagree.",
+   "do": "Either keep both conditions, or update the dashboard's KR1 and 'When to act' table to match."
+  },
+  {
+   "priority": "must",
+   "scenes": "s12",
+   "title": "Pick one token-volume figure",
+   "why": "s12 says ~20M tokens a month, but your dashboard's DeepInfra bill shows 3.34B tokens ($34.79), mostly Flash-class. Viewers who check your linked dashboard will see the mismatch.",
+   "do": "Use the measured DeepInfra figure and say which models it was on, or keep 20M and explain it means DeepSeek-class work only."
+  },
+  {
+   "priority": "should",
+   "scenes": "s10",
+   "title": "Spark vs EVO-X2: keep the number tied to what was measured",
+   "why": "The 49% of Opus was measured on the GMKtec EVO-X2 (AMD Strix Halo), not an NVIDIA DGX Spark. They're the same 128GB class, but the score isn't the Spark's.",
+   "do": "Say 'a dedicated 128GB AI box, like an EVO-X2 or an NVIDIA Spark'. s09 already names the EVO-X2."
+  },
+  {
+   "priority": "should",
+   "scenes": "s11",
+   "title": "Use your real rig as B-roll (free)",
+   "why": "You own the strongest visual in the whole video: the open-air WRX80 frame with the 6900 XT. A real photo of it beats any chart for trust (§10b rung 4, your own image = no licence issue).",
+   "do": "Put images/open-air-gpu-rig-frame.webp from the plan repo behind s11 as a still with a slow zoom (kenburns.py), or film 10 s on your phone."
+  },
+  {
+   "priority": "should",
+   "scenes": "s12",
+   "title": "Turn unknown #2 into a measurement on camera",
+   "why": "'AMD speed: untested' is the easiest unknown to close: one llama.cpp run on the 6900 XT gives a tokens/s number to put next to the 3090's 102.",
+   "do": "Run llama-bench (ROCm) on Qwen3.6 35B-A3B Q4 and screen-record it (record_screen or ⌘⇧5). That answers one unknown and gives you the next video's hook."
+  },
+  {
+   "priority": "should",
+   "scenes": "s14",
+   "title": "Make the 'small build-ups' idea visible, not just said",
+   "why": "The new s14 line carries the plan's real wisdom (reliability is hard, adapt as models and cards change), but the recap row is the only place it appears.",
+   "do": "In s13, show the card ladder (1 → 3 → 5 → 7 GPUs) that's already on your dashboard, each rung unlocked by a gate."
+  },
+  {
+   "priority": "should",
+   "scenes": "s01",
+   "title": "Put the hook on frame 0",
+   "why": "hyperframes check: first_frame_empty. Frame 0 is the thumbnail in social players, and right now it's an empty grid.",
+   "do": "Show the s01 headline and the '18' at t=0 (no entrance animation on the first scene)."
+  },
+  {
+   "priority": "nice",
+   "scenes": "s05",
+   "title": "Fill the empty lower half of s05",
+   "why": "The receipt sits in the top third and the rest of the frame is grid. It's the only scene that looks unfinished.",
+   "do": "Add a 'months behind' timeline under it: 16GB = 21 months, 24GB = 18 months, so it bridges into s06."
+  },
+  {
+   "priority": "nice",
+   "scenes": "description",
+   "title": "Link your dashboard as the second CTA",
+   "why": "The plan section points at a real, live calculator. It's proof you're doing it, and it's free.",
+   "do": "Add https://rifaterdemsahin.github.io/local-ai-setup-plan/ to the YouTube description and pinned comment, after the Skool link."
+  },
+  {
+   "priority": "nice",
+   "scenes": "all",
+   "title": "Re-check claims 1–7 against the source's workings page before the spend gate",
+   "why": "They're confirmed against the transcript, but not yet against locallyexplains.site or Artificial Analysis directly (claims page: pending).",
+   "do": "Fetch https://locallyexplains.site/how-far-behind-claude-is-local-ai/ and mark each claim supported or partly."
+  }
+ ]
+}

@@ -9,3 +9,4 @@ renders/.*
 assets/music/
 __pycache__/
 *.pyc
+renders/.*.loud.json

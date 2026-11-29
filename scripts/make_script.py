@@ -200,15 +200,15 @@ page = f"""<!DOCTYPE html>
   <div class="brand">🎙️ Script &amp; Changes · {E(TITLE)}</div>
   <div class="links">
     <select id="vsel" title="Switch version"></select>
-    <a href="/">📝 Review</a>
-    <a href="/player.html">▶️ Player</a>
-    <a class="on" href="/script.html">🎙️ Script</a>
-    <a href="/comment.html">📌 Comment</a>
-    <a href="/pipeline.html">🛤️ Pipeline</a>
-    <a href="/claims.html">🔎 Claims</a>
-    <a href="/cost.html">💸 Cost</a>
-    <a href="/SPEC.md" target="_blank">📐 Spec</a>
-    <a href="/FINAL_SCRIPT.md" target="_blank">📄 Raw .md</a>
+    <a href="review.html">📝 Review</a>
+    <a href="player.html">▶️ Player</a>
+    <a class="on" href="script.html">🎙️ Script</a>
+    <a href="comment.html">📌 Comment</a>
+    <a href="pipeline.html">🛤️ Pipeline</a>
+    <a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a>
+    <a href="cost.html">💸 Cost</a>
+    <a href="SPEC.md" target="_blank">📐 Spec</a>
+    <a href="FINAL_SCRIPT.md" target="_blank">📄 Raw .md</a>
   </div>
 </header>
 
@@ -311,7 +311,7 @@ function diffText(oldStr, newStr) {{
   return `<div class="sc-diff"><b>Previous version narration:</b><br><del>${{esc(oldStr)}}</del><br><b>Updated to:</b><br><ins>${{esc(newStr)}}</ins></div>`;
 }}
 
-fetch("/versions.json").then(r => r.json()).then(async d => {{
+fetch("versions.json").then(r => r.json()).then(async d => {{
   V = d;
   if (!d.versions.some(v => v.id === VERSION)) VERSION = d.current;
   $("vsel").innerHTML = d.versions.map(v => `<option value="${{v.id}}">${{v.id === d.current ? "★ " : ""}}${{v.id}} · ${{v.runtime}}</option>`).join("");
@@ -339,8 +339,8 @@ async function loadVersion() {{
   // Load version's vo & scenes if viewing a specific version
   try {{
     const [scData, voData] = await Promise.all([
-      fetch(v.scenes).then(r => r.json()),
-      fetch(v.vo).then(r => r.json())
+      fetch(String(v.scenes).replace(/^\\//, "")).then(r => r.json()),
+      fetch(String(v.vo).replace(/^\\//, "")).then(r => r.json())
     ]);
     const stMap = {{}}; (scData.scenes || []).forEach(s => stMap[s.id] = s.start);
     const defMap = {{}}; DEFAULT_SCENES.forEach(s => defMap[s.id] = s);
@@ -364,7 +364,7 @@ async function loadVersion() {{
   prevVoMap = {{}};
   if (prevV && prevV.vo) {{
     try {{
-      const pvo = await fetch(prevV.vo).then(r => r.json());
+      const pvo = await fetch(String(prevV.vo).replace(/^\\//, "")).then(r => r.json());
       pvo.forEach(x => prevVoMap[x.id] = x);
     }} catch (_) {{}}
   }}
@@ -427,7 +427,7 @@ function renderScript() {{
         <span class="sc-tag">${{s.dark ? "🌑 Dark Cockpit" : "📄 Chart Paper"}}</span>
         ${{changed ? '<span class="sc-tag chg">⚡ UPDATED</span>' : ''}}
         <div class="sc-acts">
-          <a class="btn" href="/?v=${{encodeURIComponent(VERSION)}}#${{s.id}}" onclick="localStorage.setItem('seekTo','${{s.start}}')" title="Open at this timecode in Review">▶ Review</a>
+          <a class="btn" href="review.html?v=${{encodeURIComponent(VERSION)}}#${{s.id}}" onclick="localStorage.setItem('seekTo','${{s.start}}')" title="Open at this timecode in Review">▶ Review</a>
           <button class="btn primary" data-feed="${{s.id}}">＋ Feedback on ${{s.id.toUpperCase()}}</button>
         </div>
       </div>

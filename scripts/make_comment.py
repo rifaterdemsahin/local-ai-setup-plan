@@ -218,14 +218,14 @@ page = f"""<!DOCTYPE html>
 <header>
   <div class="brand">📌 Pinned Comment · {E(TITLE)}</div>
   <div class="links">
-    <a href="/">📝 Review</a>
-    <a href="/player.html">▶️ Player</a>
-    <a href="/script.html">🎙️ Script</a>
-    <a class="on" href="/comment.html">📌 Comment</a>
-    <a href="/pipeline.html">🛤️ Pipeline</a>
-    <a href="/claims.html">🔎 Claims</a>
-    <a href="/cost.html">💸 Cost</a>
-    <a href="/SPEC.md" target="_blank">📐 Spec</a>
+    <a href="review.html">📝 Review</a>
+    <a href="player.html">▶️ Player</a>
+    <a href="script.html">🎙️ Script</a>
+    <a class="on" href="comment.html">📌 Comment</a>
+    <a href="pipeline.html">🛤️ Pipeline</a>
+    <a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a>
+    <a href="cost.html">💸 Cost</a>
+    <a href="SPEC.md" target="_blank">📐 Spec</a>
   </div>
 </header>
 <main>
