@@ -266,6 +266,7 @@ try:
     runpy.run_path(str(root / "scripts/make_final_script.py"))  # FINAL_SCRIPT.md
     runpy.run_path(str(root / "scripts/make_script.py"))    # interactive /script.html page with diff + feedback
     runpy.run_path(str(root / "scripts/make_comment.py"))   # pinned comment kit (/comment.html)
+    runpy.run_path(str(root / "scripts/make_studio_feedback.py"))  # AI Studio feedback page
     runpy.run_path(str(root / "scripts/make_sanity.py"))    # sanity check page (/sanity.html), last: it checks the others
 except Exception as _e:
     print("  ! cost page not built:", _e)

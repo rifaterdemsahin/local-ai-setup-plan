@@ -139,7 +139,7 @@
    "group": "Build",
    "name": "Last hyperframes check",
    "status": "pass",
-   "detail": "0 errors · 0.7 h ago",
+   "detail": "0 errors · 0.8 h ago",
    "fix": "node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs check"
   },
   {
@@ -188,7 +188,7 @@
    "group": "Delivery",
    "name": "Every page is built",
    "status": "pass",
-   "detail": "review.html, player.html, script.html, claims.html, cost.html, pipeline.html, comment.html, sanity.html",
+   "detail": "review.html, player.html, script.html, claims.html, cost.html, pipeline.html, comment.html, ai-studio-feedback.html, sanity.html",
    "fix": ""
   },
   {
@@ -216,7 +216,7 @@
    "group": "Delivery",
    "name": "Working tree committed",
    "status": "info",
-   "detail": "27 uncommitted paths",
+   "detail": "18 uncommitted paths",
    "fix": ""
   }
  ],

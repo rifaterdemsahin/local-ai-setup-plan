@@ -83,6 +83,14 @@ Status is **derived from the files each step produces** (transcript, vo.json, wo
 - Thresholds live in `perf/sanity_config.json` (`max_runtime` in seconds, `words` per scene, `scenes`). The script never fails the build: the QA gate (§8) reads the verdict.
 - **Relative links only** on every generated page (`review.html`, `player.html`, `script.html` …, and the paths in `versions.json`), so the same site works at `/` on Fly and under a sub-path on GitHub Pages (`/<repo>/video/`).
 
+### The AI Studio feedback page
+
+When the creator pastes a YouTube Studio **Ask Studio** review (paste the `.fountain` export from `/script.html` into Ask Studio, then paste its answer back in chat), store it as `perf/ai_studio_feedback.json` (`overview`, `notes[] {emoji, area, scenes, finding, action, why, take, status}`, `titles {matches_style, most_engaging, architecture_first, take}`, `fit {verdict, themes[], risk, fix, question, caveat, take}`) and build `/ai-studio-feedback.html` (`make_studio_feedback.py`, run by the build). Rules:
+- **Reformat, don't rewrite:** keep Studio's points and examples, tighten the wording, one emoji per heading.
+- **Map every note to scenes** and give **our take**: agree / conflicts with this spec (say which rule) / needs the creator. Studio notes are suggestions: nothing goes into `vo.json` until the creator approves, then the status flips to ✅ applied.
+- **Titles feed the A/B kit** (§9b): propose A (search), B (curiosity), C (channel angle) from Studio's lists.
+- The page holds the creator's channel stats (CTR, views): it's published wherever the site is, so tell the creator before pushing it to a public host.
+
 ### The cost page (always)
 
 **Every video has a cost page from its first draft:** `scripts/make_cost.py` → **`/cost.html`** + `cost.json`, and `build_composition.py` runs it on every build, so it can't go stale. It shows: the research stage at the top (time unknown), **repo creation → YouTube elapsed time**, spend vs the cap (no cap before stage 2), **agent time, machine time, elapsed time and money per stage**, where the money went by model, the comparison with the previous video, what kept it down, and every fal call.
@@ -116,6 +124,7 @@ Status is **derived from the files each step produces** (transcript, vo.json, wo
 | Versions, stages, prompts | `/versions.json` | every round |
 | Spec, feedback log | `/SPEC.md`, `/FEEDBACK.md` | every round |
 | Cost page (time and money per stage, spend vs cap, every call) | `/cost.html`, `/cost.json` | always, from the first draft |
+| **AI Studio feedback page**: YouTube Studio *Ask Studio* review of the script (paste it in), reformatted with emojis: overview, one card per note (🔍 finding · ✅ action · 💡 why · 🛠️ our take · status 📝 proposed / 🤔 your call / 🙋 needs you / ✅ applied), 🏷️ title ideas with copy buttons, 📺 channel fit, ⚠️ risk and ❓ Studio's question | `/ai-studio-feedback.html` (`perf/ai_studio_feedback.json` → `scripts/make_studio_feedback.py`) | after every Ask Studio review, in every top menu |
 | **Sanity check page**: verdict (PASS / CHECK / FAIL) + ~30 automated checks (script rules, ≤ runtime cap, voice vs script sync, word cues, late cues, build freshness, render length, loudness, claims, spend gate, secrets scan, relative links, Dockerfile sources, git) + ranked recommendations | `/sanity.html`, `/sanity.json` | always, in every top menu |
 | Claims page (content claims + sources, YouTube copyright check, link to Studio claims) | `/claims.html`, `/claims.json` | always; YouTube check after upload |
 | **Pipeline page**: every step from research to the A/B test, done / scheduled / remaining, with links, stills and the A/B kit | `/pipeline.html` | always |
