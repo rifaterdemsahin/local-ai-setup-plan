@@ -1,0 +1,211 @@
+start	end	text
+0	4760	If you pay Claude $20 a month, you rent a brain you'll never own and you rent it again
+4760	5920	every month.
+5920	8920	So the question a lot of you keep asking is fair.
+8920	13160	How far behind Claude is the AI you can run on your own computer right now?
+13160	18520	The honest answer has three parts, because coding, reasoning, and speed don't move together.
+18520	22920	On coding, a used graphics card runs a model that matches where Claude was about a year
+22920	24120	and a half ago.
+24120	29360	On raw smarts, the gap is wider, and even a $22,000 box doesn't close it.
+29360	35120	But on speed, local AI already keeps up, and on the right card, it pulls ahead.
+35120	39360	Before we climb the ladder, we need one ruler that measures Claude and the free models the
+39360	40360	same way.
+40360	43840	I'm using the Artificial Analysis Intelligence Index.
+43840	48560	It's an independent score built from hard, reasoning, knowledge, and coding tests, and
+48560	51120	every model sits the same set of tests.
+51120	53120	Here's where Claude sits today.
+53120	58840	Anthropics top model, Fable 5.2, scores 65, OPUS scores 59, and that's the bar I'll
+58840	60800	measure every box against.
+60800	62840	Sonnet sits just under it.
+62840	65940	That's why I think most people never need the bigger one.
+65940	70760	Then there's Haiku, Claude's smallest and cheapest model, and it scores 36.
+70760	71760	Remember that one?
+71760	75320	Because it comes back later, and it isn't kind to anyone's hardware.
+75320	77920	For coding, we'll add a second ruler.
+77920	82320	Sweebench Verified is a test built from real bugs and real projects, and Anthropic Publish
+82320	85060	Claude's score on it for years.
+85060	87680	That lets us do something useful with these numbers.
+87680	91840	We can match each local model to the month Claude hit the same score and count how many
+91840	94280	months behind your card really is.
+94280	96480	For speed, the ruler is simple.
+96480	101520	OPUS writes about 110 tokens a second through Anthropic Servers, and Sonnet writes a bit
+101520	103000	faster than that.
+103000	107480	To put that in human terms, you read somewhere between 5 and 10 tokens a second.
+107480	112040	So Claude already writes 10 times faster than you can follow it, and the question is whether
+112040	115800	your card can keep that pace too.
+115800	116800	Quick Add
+116800	121360	This one's for Zoneblade, it's a VPN that runs inside your browser, and it's completely
+121360	122640	free.
+122640	127920	Every website you open can see your IP address, which gives away your location, and on public
+127920	133720	Wi-Fi, in a hotel, an airport, or a coffee shop, whoever runs the network can see exactly
+133720	138720	which sites you visit, and a hacker on the same Wi-Fi can watch where you go online and
+138720	140840	steal your passwords.
+140840	146060	That's why you want a VPN on whenever you're browsing, and with Zoneblade, it's one switch.
+146060	148580	Your connection to Zoneblade is encrypted.
+148580	153000	So the sites you visit stay completely private from that network, and websites only see an
+153000	155220	address in the country you pick.
+155220	158180	Zoneblade doesn't keep a record of the sites you visit.
+158180	160260	You don't need an account or a card.
+160260	165100	There are no ads in it at all, and you get a gig-free every month across five countries.
+165100	168100	What I like is, each tab can have its own country.
+168100	172820	So one tab can be in Japan, while the rest of your browser stays at home, and Premium
+172820	177460	opens up every one of the 180 countries right across the world.
+177460	180780	Search Zoneblade in your extension store, or use the link in the description.
+180780	182740	Okay, back to the video.
+182740	185660	Let's start at the bottom, where a lot of you already are.
+185660	192620	The RTX 3060 with 12GB is $460 new this month, and it's still the cheapest new card I'd
+192620	194060	buy for this.
+194060	196060	What's the best model it can run?
+196060	197940	You'd expect something small and weak.
+197940	202820	It's actually Quen 3.635b, which is far bigger than 12GB.
+202820	206460	The trick is that only 3 billion of its parameters work on each word.
+206460	210700	So the busy part sits on the card, and the rest waits in system memory.
+210700	218020	One published run on a 3060, used 9.8GB of the card, and wrote 37.9 tokens a second.
+218020	221900	That's several times faster than you read on a card that costs less than two years of
+221900	224060	Claude Pro at the monthly price.
+224060	228660	We worked it out at $12 for every token per second, which is the cheapest bid anywhere
+228660	230060	on this ladder.
+230060	235180	Now the catch, that run used a short context window, about 8,000 tokens, and coding tools
+235180	236880	want far more than that.
+236880	241220	So this card is great for chat and small scripts, but it chokes on a whole project.
+241220	245660	If this just saved you from a bad buy, subscribe, there's a new one every day.
+245660	247620	Now back to the video.
+247620	252540	The RTX 5060 Ti with 16GB is $800 new this month.
+252540	255260	And here, the whole model finally sits on the card.
+255260	259380	The pick here is GP TOSS 20B from OpenAI.
+259380	265260	Hardware Corner measured it at 58.1 tokens a second, with 64,000 tokens of context loaded.
+265260	266980	So you can feed it real code.
+266980	268420	So how good is it?
+268420	271460	It scores 60.7 on SWE Bench verified.
+271460	277940	Claude 3.7 SON, ETST scored 63.7 on that same test back in February of 2025.
+277940	282500	So by our count, this card sits a little behind where Claude was 21 months ago.
+282540	284140	That's a long time in AI.
+284140	288340	It's the gap between a phone you bought new and one you'd hand down to your kid.
+288340	289740	And here's a reversal.
+289740	294740	The cheaper 12GB card runs a stronger coder, just with a shorter memory.
+294740	300700	So the extra $340 mostly buys you context, which matters a lot for coding tools and very
+300700	302060	little for chat.
+302060	306380	I'd only buy this card if you want a coding tool to see your whole project at once.
+306380	311480	If you mostly chat with it, I'd keep the money and stay on 12GB.
+311480	314360	This is where the gap gets small enough to matter.
+314360	320280	Used RTX 3090 cards are going for $1921 this month, which is painful for a card that came
+320280	328760	out in 2020, but 24GB lets the same Quen 336 35B sit on the card with a 65,000 token window
+328760	330880	and it fills the card to the brim.
+330880	337720	On a short prompt, it writes 101.7 tokens a second, and on a long one, it still does 80.9.
+337720	342120	So the 3090 writes almost as fast as Opus does through Anthropics servers from a box
+342120	346720	under your desk, and the score is 73.4 on SWE bench verified.
+346720	352960	Claude Sun, it4 scored 72.7 when it launched in May of 2025.
+352960	354320	Let's do the count.
+354320	359640	A used 3090 today runs a coder that edges past Claude from 18 months ago.
+359640	363020	That's my pick for anyone who wants local coding to feel real.
+363020	365320	But I don't want to oversell it.
+365320	372640	Planet 4.6 scored 79.6 back in February, and today's Claude is further ahead than that.
+372640	375840	So what does 18 months behind actually feel like?
+375840	380760	On a single bug in a single file, a model at this level scores like the Claude people
+380760	386480	were paying for last spring, where it falls behind is the long job, 20 steps in a terminal,
+386480	390720	three files at once, a plan it has to remember for an hour, that's what today's Claude
+390720	392200	is built for.
+392200	394760	And that's where the free models drift.
+394760	399000	And under our video on running AI on your own hardware asked this exactly.
+399000	403560	They wanted to know what home hardware gets you to about 50% of Claude's speed and smarts
+403560	404560	on speed.
+404560	409040	The 3090 is already there, and then some at almost the pace of Opus itself.
+409040	411680	On smarts, let's use the independent index.
+411680	418800	The dense Quen 3.827B also fits on this card, and it scores 20 against Opus at 59.
+418800	421400	That's 34% by our maths.
+421400	426840	So on general smarts, 24 gigabytes gets you about a third of Claude, not a half.
+426840	432560	It runs at 33.95 tokens a second, with 64,000 tokens loaded.
+432560	434580	So it's still quick enough to use all day.
+434580	438840	To get to half, you need a lot more memory, and we'll price that in a minute.
+438840	442600	Tell me in the comments which card you're running, and which model you've actually kept
+442600	444120	on it.
+444120	448520	The RTX 5090 is the card everyone wants, and here's what it gets, right.
+448520	455720	On the same Quen 3.635B, one owner's Lama CPP run hit 270.97 tokens a second.
+455720	457520	That's faster than any Claude model.
+457520	463440	Haiku Claude Speed Demon writes 254, and it's more than twice the speed of Opus, so on speed
+463440	467280	alone the 5090 is the one card here that's clearly ahead.
+467280	472720	Now the part that annoys me, the cheapest 5090 this month is $6,200, more than three
+472720	475840	times what the 3090 costs.
+475840	479520	And for that money, you run the same model with the same score.
+479520	485040	Divide price by speed, and the 5090 comes to $23 per token per second against $19 for
+485040	489760	the used 3090, so you pay three times as much to wait less for an answer that's exactly
+489760	490760	as good.
+490760	495620	I'd skip it for this, speed isn't the gap you're trying to close, let's sit on speed
+495620	498560	for a second, because the charts usually skip it.
+498560	501800	Claude Speed depends on how hard you let it think.
+501800	508320	At its highest effort setting, Opus 5.5 takes 357 seconds before the first word of its answer.
+508320	511720	That's almost six minutes of thinking before it starts writing.
+511720	516880	At the low setting it starts in under six seconds, but at that setting it scores 35,
+516880	518140	just below Haiku.
+518140	521520	Your own card has no queue, no busy hour, and no weekly cap.
+521520	525640	It answers just as fast in the middle of the night as it does on launch day, but speed
+525640	527440	only helps if the answer is good.
+527440	530760	A fast wrong answer is just a wrong answer that arrived early.
+530760	532600	So two things so far.
+532600	537240	Local AI keeps pace with Opus from the 3090 up, and it's about a year and a half behind
+537240	538480	on coding.
+538480	542240	The real gap is smart, so let's go find more memory.
+542240	549080	The GMK TechEvo X2 has 128GB of shared memory for $3,500.
+549080	550960	That memory is why it's here.
+550960	553380	Because it fits models no gaming card can hold.
+553380	556160	The best one is Quinn 3.8 Flash Next.
+556160	563160	It has 125 billion parameters, and its 4-bit build needs 64GB, twice what a 5090 holds
+563160	568960	on the independent index it scores 29, against Opus that's 49%.
+568960	572400	So this is a box that answers our viewer's question.
+572400	575960	Half of Claude's smarts cost about $3,500.
+575960	579680	The catch is speed on a mini PC with the same chip.
+579680	585360	One owner got 20 tokens a second on a short prompt with a patched Lama CPP, and 15 once
+585400	587320	26,000 tokens were loaded.
+587320	592080	20 a second is still faster than you read, but it's a fifth of the 3090 speed, so you
+592080	594440	trade speed for brains.
+594440	598680	We worked out the cost per index point here at $121.
+598680	602400	Hold on to that, because the next box makes it look cheap.
+602400	605840	So how much of the gap closes when money is no object?
+605840	614340	The Mac Studio with the M5 Ultra and 512GB cost $22,299 on Apple's own store.
+614340	621620	It holds DeepSeq v4.1 flash, a 552 billion parameter model, and it runs it at 61-80 tokens
+621620	625060	a second, depending on how much context is loaded.
+625060	627580	That's genuinely fast for something that big.
+627580	631420	On the index it scores 33, which is 56% of Opus.
+631420	637460	Now here's the number nobody mentions, Claude's cheapest model Haiku 5.5 scores 36, so the
+637460	644020	best model that fits in a $22,000 Mac still scores below the smallest Claude you can rent.
+644020	650540	Add the price by the score and it comes to $676 per point, more than 5 times the EvoX2.
+650540	652900	And on long-agent work, the gap is ugly.
+652900	658820	On terminal bench 4, DeepSeq's own model card gives it 31.2, and Thropic gives Opus
+658820	665020	566.4, that's less than half on the work you'd buy a box like this for.
+665020	670260	So spending 6 times more than the EvoX2 buys you 4 index points, that's a terrible exchange
+670260	671260	rate.
+671260	675800	Similar to the Mac though, it's silent, it's tiny, and it runs a model this size faster
+675800	678360	than anything else you can put on a desk.
+678360	682140	If I already owned one for video work, I'd use it for this every day.
+682140	686440	But I'd never buy one to catch Claude, that's paying for a sports car to win a race, the
+686440	689020	bus already finished.
+689020	692060	So is there any free model that's actually close to Claude?
+692060	693060	Yes.
+693060	700220	Kimi K3.1 Pro is the top open model on the index right now at 46, that's 78% of Opus.
+700220	706540	On Moonshot's own table, it scores 65.7 on terminal bench 4, almost level with Opus.
+706540	711460	So at the very top, the free models are close, the best one sits 13 points under Opus and
+711460	713160	you can download it today.
+713160	719260	The problem is that it has 2.8 trillion parameters even squeezed to 4-bit by our maths, that's
+719260	724460	about 1.4 terabytes, almost 3 times what the biggest Mac holds.
+724460	726740	This is the part that surprised me most.
+726740	730460	So the gap between Claude and the best open model is small.
+730460	734780	The gap between Claude and the best model you can actually run at home is big and that
+734780	738620	second gap is mostly a memory problem.
+738620	740660	So let's finish where we started.
+740660	745420	With your $20 a month, if you just want a free assistant for chat and small scripts,
+745420	749100	the RTX 3060 at $460 is enough.
+749100	755140	It runs a coder that's level with mid-2025, Claude for $12 per token per second.
+755140	760620	If you code everyday and want the gap as small as a car can make it, get the used RTX 3090
+760620	761620	at 1921.
+761620	766420	It's 18 months behind on coding and close to Opus on speed, though against the monthly
+766420	770780	pro plan it takes 96 months to pay for itself before power.
+770780	774740	The 3090 is linked below the video and that's an affiliate link.
+774740	780540	If you want half of Claude's general smarts on your desk, the Evo X2 at $3,500 gets you
+780540	788220	49%, at $121 per point and if your work is long agent jobs across a whole code base,
+788220	790020	keep paying for Claude.
+790020	795220	No box on this list runs anything that keeps up there, yet not even the $22,000 one.
+795220	800540	Me, I'd run the 3090 for private and everyday work and keep a Claude plan for the hard jobs.
+800540	804820	The card takes the everyday load and the plan takes the jobs the card can't.
+804820	806700	So what do you want us to compare next?
+806700	810220	A model, a card, or a whole machine against Claude?
+810220	812620	Tell me in the comments which one you'd like to see in the next video.

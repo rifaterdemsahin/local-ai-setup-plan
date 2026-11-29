@@ -1,0 +1,8 @@
+.git
+.hyperframes
+.thumbnails
+.claude
+.DS_Store
+transcripts/*.mp3
+.env*
+*.env

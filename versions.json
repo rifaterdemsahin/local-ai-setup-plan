@@ -1,0 +1,70 @@
+{
+ "current": "draft-v1",
+ "stage": 1,
+ "stages": [
+  {
+   "n": 1,
+   "name": "Draft rounds",
+   "icon": "✍️",
+   "phase": "Phase 1 · free",
+   "what": "Kokoro voice, estimated word timing. Each round: you leave notes here → I fix the script, visuals and timing → a new draft (v2, v3, …) appears in this page's version picker.",
+   "prompt": "Draft round on {current} of \"How Close Is Local AI to Claude? + My Local AI Plan\" (repo rifaterdemsahin/local-ai-vs-claude, review site {site}). Apply my review notes below, following MASTER_SPEC.md: free Kokoro voice only, nothing with --paid. Fact-check any new claim against a primary source and tell me if it can't be verified. Rebuild, run the QA gate (check 0 errors, snapshots at 90% of each changed scene, ffprobe, ≈ −22 dB), render {next}, add it to versions.json, update SPEC.md, FEEDBACK.md and MASTER_SPEC.md, then commit, push and deploy. Report what changed and any open questions.\n\n{notes}"
+  },
+  {
+   "n": 2,
+   "name": "Spend gate",
+   "icon": "💳",
+   "phase": "Your approval",
+   "what": "When the script, structure and layout are approved, you give the go-ahead, a budget and an API key. Nothing paid runs before this.",
+   "prompt": "Move {current} through stage 2, the spend gate. Approved fal.ai budget cap: $[AMOUNT]. Load FAL_KEY from Azure Key Vault dp-kv-deliverypilot (FAL-AI-KEY) into a session-only env file; never put it in git, docs, logs or chat. Model stack: fal-ai/nano-banana-2 (stills), fal-ai/kling-video/v2.5-turbo/pro/image-to-video (motion), fal-ai/elevenlabs/tts/multilingual-v2 (voice), cassetteai/music-generator (music). Check live prices, give me an estimate per step, then go to stage 3."
+  },
+  {
+   "n": 3,
+   "name": "Paid build",
+   "icon": "🎙️",
+   "phase": "Phase 2 · paid",
+   "what": "ElevenLabs voice with exact word timing, one music track sized to the edit, hero media only where motion helps (5 s clips), spend tracked on the 💸 Cost page. Captions and thumbnails come with delivery.",
+   "prompt": "Stage 3, paid build of {current} → {next}, within my fal.ai cap of $[AMOUNT]. Rules: lock the script, pacing and keyframe images BEFORE any video clip; keep Kling clips tight (5 s) and animate only scenes that genuinely benefit; deduplicate image generations; trim narration characters before TTS; generate ONE music track sized to the final edit; report the estimated spend before any video batch and log every call in perf/fal_calls.jsonl. Then build with exact word cues, QA gate, render {next}, update versions.json (stage 3), SPEC.md (spend table), commit, push, deploy.\n\n{notes}"
+  },
+  {
+   "n": 4,
+   "name": "Polish review",
+   "icon": "🔍",
+   "phase": "One round",
+   "what": "One review of the paid version on this page, then fixes.",
+   "prompt": "Polish round on {current} (paid assets already made). Apply my notes below on levels, music, media and timing. Re-voice only changed scenes (make_vo.py --engine elevenlabs --paid --only sNN), remix the music for free (no new track), no new media unless a note asks for it; report any spend before making it and stay under the cap. QA gate, render {next}, ship.\n\n{notes}"
+  },
+  {
+   "n": 5,
+   "name": "Delivery render",
+   "icon": "🎬",
+   "phase": "Final file",
+   "what": "High-quality render of the approved cut.",
+   "prompt": "{current} is approved. Render the delivery version (hyperframes render -q delivery -o renders/final.mp4), run the QA gate on it (H.264 + AAC, expected duration, loudness), make captions/en.srt from the word timings, add final.mp4 to versions.json and set stage 5, then commit, push, deploy and send me the link."
+  },
+  {
+   "n": 6,
+   "name": "YouTube (private)",
+   "icon": "📺",
+   "phase": "Separate approval",
+   "what": "After the paid build passes QA and the claims check, the delivery file is uploaded PRIVATE automatically. Going public or scheduling a release needs your say-so; releases are spaced ≥ 2 days apart.",
+   "prompt": "Release {current}: re-check every claim in SPEC.md against its source, make captions and a free thumbnail, generate the YouTube metadata (sources, credits, chapters, AI disclosure), look up the channel's last release (publish_youtube.py recent), and upload PRIVATE scheduled to go public [DATE/TIME, ≥ 2 days after the last release]. Load the channel token from Key Vault (youtube-token-rifaterdemsahin). Then update versions.json, SPEC.md and MASTER_SPEC.md, commit, push, deploy, and send me the Studio link."
+  }
+ ],
+ "versions": [
+  {
+   "id": "draft-v1",
+   "date": "2026-11-29",
+   "runtime": "4:34",
+   "mp4": "/renders/draft-v1.mp4",
+   "scenes": "/renders/draft-v1.scenes.json",
+   "vo": "/renders/draft-v1.vo.json",
+   "changes": [
+    "First draft (Phase 1, free Kokoro bm_george): 13:34 source condensed to 4:34 across 15 scenes",
+    "Parts: 1 the gap (18 months on coding) · 2 speed (local wins) · 3 budget (smarts cost memory) · 4 my local AI plan (7-GPU rig, four unknowns, what needs to happen)",
+    "Core message in s02, s14, s15; creator intro s03; Skool CTA s15"
+   ]
+  }
+ ],
+ "site": "https://local-ai-vs-claude.fly.dev"
+}

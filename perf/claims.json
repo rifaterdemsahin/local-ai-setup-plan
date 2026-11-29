@@ -1,0 +1,159 @@
+{
+ "video": {
+  "id": "",
+  "url": "",
+  "studio_claims": ""
+ },
+ "content_checked_at": "",
+ "claims": [
+  {
+   "n": 1,
+   "scenes": "s01,s06",
+   "claim": "A used RTX 3090 (24GB) runs Qwen3.6 35B-A3B at 73.4 on SWE-bench Verified, just above Claude Sonnet 4's 72.7 (May 2025): ~18 months behind on coding.",
+   "result": "pending",
+   "detail": "Source-reported figure; re-check against the source's workings page before the spend gate.",
+   "sources": [
+    [
+     "Locally: sources and workings",
+     "https://locallyexplains.site/how-far-behind-claude-is-local-ai/"
+    ],
+    [
+     "Source video description",
+     "https://www.youtube.com/watch?v=MXze8s-7C7M"
+    ],
+    [
+     "SWE-bench",
+     "https://www.swebench.com/"
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "scenes": "s01,s09",
+   "claim": "The best model that fits a $22,299 512GB Mac Studio M5 Ultra (DeepSeek V4.1 Flash) scores 33 on the AA Intelligence Index v5, below Claude Haiku 5.5 (36).",
+   "result": "pending",
+   "detail": "Source-reported figure; re-check against the source's workings page before the spend gate.",
+   "sources": [
+    [
+     "Locally: sources and workings",
+     "https://locallyexplains.site/how-far-behind-claude-is-local-ai/"
+    ],
+    [
+     "Source video description",
+     "https://www.youtube.com/watch?v=MXze8s-7C7M"
+    ],
+    [
+     "Artificial Analysis",
+     "https://artificialanalysis.ai/"
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "scenes": "s04",
+   "claim": "AA Intelligence Index v5: Claude Opus 5.5 = 59, Claude Haiku 5.5 = 36.",
+   "result": "pending",
+   "detail": "Source-reported figure; re-check against the source's workings page before the spend gate.",
+   "sources": [
+    [
+     "Artificial Analysis",
+     "https://artificialanalysis.ai/"
+    ],
+    [
+     "Locally: sources and workings",
+     "https://locallyexplains.site/how-far-behind-claude-is-local-ai/"
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "scenes": "s05",
+   "claim": "RTX 3060 12GB ≈ $460; RTX 5060 Ti 16GB ≈ $800 (US street, Nov 2026); the 16GB tier is ~21 months behind Claude on coding.",
+   "result": "pending",
+   "detail": "Source-reported figure; re-check against the source's workings page before the spend gate.",
+   "sources": [
+    [
+     "Locally: sources and workings",
+     "https://locallyexplains.site/how-far-behind-claude-is-local-ai/"
+    ],
+    [
+     "Source video description",
+     "https://www.youtube.com/watch?v=MXze8s-7C7M"
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "scenes": "s06",
+   "claim": "The 24GB tier reaches ~34% of Opus 5.5 on the index.",
+   "result": "pending",
+   "detail": "Source-reported figure; re-check against the source's workings page before the spend gate.",
+   "sources": [
+    [
+     "Locally: sources and workings",
+     "https://locallyexplains.site/how-far-behind-claude-is-local-ai/"
+    ],
+    [
+     "Source video description",
+     "https://www.youtube.com/watch?v=MXze8s-7C7M"
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "scenes": "s07",
+   "claim": "Used RTX 3090 ≈ 101.7 tok/s (llama.cpp, 65K ctx); Opus 5.5 ≈ 110, Haiku 5.5 254 (AA API speeds); RTX 5090 270.97 tok/s.",
+   "result": "pending",
+   "detail": "Source-reported figure; re-check against the source's workings page before the spend gate.",
+   "sources": [
+    [
+     "Locally: sources and workings",
+     "https://locallyexplains.site/how-far-behind-claude-is-local-ai/"
+    ],
+    [
+     "Source video description",
+     "https://www.youtube.com/watch?v=MXze8s-7C7M"
+    ],
+    [
+     "Artificial Analysis",
+     "https://artificialanalysis.ai/"
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "scenes": "s09",
+   "claim": "GMKtec EVO-X2 128GB ($3,499.99) reaches 49% of Opus 5.5; Kimi K3.1 Pro scores 46 (78% of Opus) but needs about 1.4TB at 4-bit (2.8T parameters).",
+   "result": "pending",
+   "detail": "Source-reported figure; re-check against the source's workings page before the spend gate.",
+   "sources": [
+    [
+     "Locally: sources and workings",
+     "https://locallyexplains.site/how-far-behind-claude-is-local-ai/"
+    ],
+    [
+     "Source video description",
+     "https://www.youtube.com/watch?v=MXze8s-7C7M"
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "scenes": "s11-s13",
+   "claim": "Creator's plan: 7× used RX 6800/6900 XT on WRX80 (112GB), £450/mo storage unit with free electricity; ~20M tokens/mo today vs ~1.3B break-even; 2 clients × £225/mo covers rent; act after 3 months above break-even or 2 signed clients.",
+   "result": "supported",
+   "detail": "The creator's own plan (local-ai-setup-plan README + dashboard).",
+   "sources": [
+    [
+     "My plan dashboard",
+     "https://rifaterdemsahin.github.io/local-ai-setup-plan/"
+    ]
+   ]
+  }
+ ],
+ "left_out": [
+  "Per-dollar metrics ($/index point, $/tok/s) from the source: left out of v1 for length.",
+  "RTX 3060 speed (partial offload, 8K ctx) and Qwen 3.8 Flash-Next speed run details: left out of v1 for length.",
+  "Source description says Kimi needs 'over 1.5TB'; its narration says ~1.4TB at 4-bit. The video uses the narration's figure."
+ ]
+}

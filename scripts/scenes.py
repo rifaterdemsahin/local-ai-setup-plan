@@ -1,0 +1,224 @@
+"""Scene markup + reveal cues for "How Close Is Local AI to Claude? + My Local AI Plan".
+
+anims: (selector inside scene, kind, cue, extra) — cue is a fraction of the VO line or "w:word" / "w:word#2".
+  kinds: rise | riseX | pop | fade | grow | growX | drain | draw(extra=seconds)
+         count(extra=[to, prefix, suffix, decimals, from?]) | to(extra={gsap vars}) | ride(extra=[path selector, seconds])
+  "sel@n" picks the n-th match (0-based).
+rule: which of the four parts the scene belongs to (bottom tracker); 0 = none, 5 = all (recap)
+"""
+import pathlib as _pl
+
+def rule_banner(n, title):
+    return f'<div class="rule-banner"><span class="rn">PART {n}</span><span class="rt">{title}</span></div>'
+
+S = []
+
+# 01 ── HOOK (dark) ────────────────────────────────────────────────────────────
+S.append(dict(id="s01", dark=True, rule=0, kick="LOCAL AI vs CLAUDE · NOV 2026", html="""
+<div class="h">Local AI is <strong>18 months</strong> behind Claude on coding.</div>
+<div class="card q1" style="left:96px;top:360px;width:820px;height:470px;border-color:#0BB5A4;background:rgba(255,255,255,.05)">
+  <div class="mono tl" style="font-size:28px">🎮 USED RTX 3090 · 24GB</div>
+  <div class="num tl c1" style="font-size:150px;margin-top:24px;line-height:1">18</div>
+  <p style="font-size:32px;margin-top:20px;color:#EAF2F5">months behind: codes like Claude did in May 2025.</p>
+</div>
+<div class="card q2" style="left:1004px;top:360px;width:820px;height:470px;border-color:#E5470E;background:rgba(255,255,255,.05)">
+  <div class="mono" style="font-size:28px;color:#E5470E">🍎 MAC STUDIO · 512GB</div>
+  <div class="num c2" style="font-size:150px;margin-top:24px;line-height:1;color:#E5470E">$22,299</div>
+  <p style="font-size:32px;margin-top:20px;color:#EAF2F5">still scores below Claude's cheapest model.</p>
+</div>
+""", anims=[(".q1", "rise", "w:used", None), (".c1", "count", "w:eighteen", [18, "", "", 0]),
+            (".q2", "rise", "w:twenty", None), (".c2", "count", "w:mac", [22299, "$", "", 0])]))
+
+# 02 ── REFRAME + CORE MESSAGE (dark) ─────────────────────────────────────────
+S.append(dict(id="s02", dark=True, rule=0, kick="THE HONEST ANSWER", html="""
+<div class="h">Not one number. <strong>Three gaps.</strong></div>
+<div class="card g1" style="left:96px;top:330px;width:540px;height:260px;border-color:#0BB5A4;background:rgba(255,255,255,.05)">
+  <div class="mono tl" style="font-size:28px">💻 GAP 1</div><h3 style="margin-top:24px;color:#EAF2F5">Coding</h3></div>
+<div class="card g2" style="left:690px;top:330px;width:540px;height:260px;border-color:#E5470E;background:rgba(255,255,255,.05)">
+  <div class="mono" style="font-size:28px;color:#E5470E">🧠 GAP 2</div><h3 style="margin-top:24px;color:#EAF2F5">Reasoning</h3></div>
+<div class="card g3" style="left:1284px;top:330px;width:540px;height:260px;border-color:#0BB5A4;background:rgba(255,255,255,.05)">
+  <div class="mono tl" style="font-size:28px">⚡ GAP 3</div><h3 style="margin-top:24px;color:#EAF2F5">Speed</h3></div>
+<div class="quote core" style="top:650px;font-size:60px">AI raises the bar: <strong>build with it</strong> and learn to <strong>fix it</strong>. 🛠️🔧</div>
+<div class="promise mono" style="position:absolute;left:96px;top:870px;font-size:30px;color:#9FB3BD;letter-spacing:.1em">4 PARTS · GAP · SPEED · BUDGET · MY PLAN</div>
+""", anims=[(".g1", "pop", "w:coding", None), (".g2", "pop", "w:reasoning", None), (".g3", "pop", "w:speed", None),
+            (".core", "rise", "w:build", None), (".promise", "fade", "w:four", None)]))
+
+# 03 ── CREATOR INTRO ─────────────────────────────────────────────────────────
+_photo = next((p for p in ["assets/me.jpg", "assets/me.png"] if (_pl.Path(__file__).resolve().parent.parent / p).exists()), None)
+_avatar = (f'<div class="avatar photo" style="background-image:url(\'{_photo}\')"></div>' if _photo else
+           '<div class="avatar"><span>RES</span></div>')
+S.append(dict(id="s03", dark=False, rule=0, kick="QUICK INTRO", html=f"""
+<div class="intro-card">
+  {_avatar}
+  <div class="intro-text">
+    <div class="hi">Hi, I'm <span class="tl">Rifat</span> <span class="wave">👋</span></div>
+    <div class="fullname">Rifat Erdem Sahin · 📍 United Kingdom</div>
+    <div class="worked mono">I'VE WORKED FOR</div>
+    <div class="cos">
+      <div class="co k1">IBM</div><div class="co k2">Microsoft</div><div class="co k3">Goldman Sachs</div>
+      <div class="co k4">Accenture</div><div class="co k5">Capgemini</div><div class="co more">+ more</div>
+    </div>
+    <div class="ichip c3">🛠️ I help people build &amp; fix AI systems</div>
+  </div>
+</div>
+<div class="mission">Build and fix <strong>agentic systems</strong>.</div>
+<div class="own-views mono" data-layout-ignore>VIEWS ARE MY OWN</div>
+""", anims=[(".intro-card", "rise", 0.02, None), (".avatar", "pop", "w:rifat", None),
+            (".fullname", "fade", "w:united", .6), (".worked", "fade", "w:twenty", .5),
+            (".k1", "pop", "w:ibm", None), (".k2", "pop", "w:microsoft", None), (".k3", "pop", "w:goldman", None),
+            (".k4", "pop", "w:accenture", None), (".k5", "pop", "w:capgemini", None), (".more", "pop", "w:capgemini", None),
+            (".c3", "riseX", "w:mission", None), (".mission", "rise", "w:agentic", None), (".own-views", "fade", "w:views", .6)]))
+
+# 04 ── THE SCOREBOARD (paper) ───────────────────────────────────────────────
+S.append(dict(id="s04", dark=False, rule=0, kick="ARTIFICIAL ANALYSIS INTELLIGENCE INDEX v5", html="""
+<div class="h">The scoreboard: <strong>Opus 59</strong>, Haiku 36. 📊</div>
+<div class="hbars" style="left:96px;top:360px;width:1400px">
+  <div class="row r1"><span>Claude Opus 5.5 · flagship</span><div style="display:flex;align-items:center;gap:28px"><div class="hb b1" style="width:1180px;background:#08897C"></div><b class="tl n1">59</b></div></div>
+  <div class="row r2"><span>Claude Haiku 5.5 · cheapest</span><div style="display:flex;align-items:center;gap:28px"><div class="hb b2" style="width:720px;background:#0E1626"></div><b class="n2">36</b></div></div>
+</div>
+<div class="chip cmon" style="left:96px;top:800px">💻 Coding: each local model's SWE-bench score → the month Claude first hit it</div>
+""", anims=[(".b1", "growX", "w:opus", None), (".n1", "count", "w:fifty", [59, "", "", 0]),
+            (".b2", "growX", "w:haiku", None), (".n2", "count", "w:thirty", [36, "", "", 0]), (".cmon", "rise", "w:coding", None)]))
+
+# 05 ── PART 1 GAP: cheap cards (paper) ──────────────────────────────────────
+S.append(dict(id="s05", dark=False, rule=1, kick="ENTRY CARDS · US STREET PRICES, NOV 2026", html=rule_banner(1, "The gap 📏") + """
+<div class="receipt rc" style="left:96px;top:320px;width:1728px">
+  <div class="mono gr" style="font-size:28px">🧾 WHAT YOUR MONEY BUYS</div>
+  <div class="line l1"><span>RTX 3060 · 12GB · <span class="tl">free chat + small scripts</span></span><b>$460</b></div>
+  <div class="line l2"><span>RTX 5060 Ti · 16GB · <span class="or">≈ 21 months behind Claude</span></span><b>$800</b></div>
+</div>
+""", anims=[(".rc", "rise", "w:twelve", None), (".l1", "riseX", "w:thirty", None), (".l2", "riseX", "w:sixteen", None)]))
+
+# 06 ── PART 1 GAP: the used 3090 (paper) ────────────────────────────────────
+S.append(dict(id="s06", dark=False, rule=1, kick="SWE-BENCH VERIFIED", html="""
+<div class="h">A used 3090 <strong>just passes</strong> Claude Sonnet 4.</div>
+<div class="bars" style="left:180px;top:330px;height:560px;gap:100px">
+  <div class="col"><div class="v num tl v1">73.4</div><div class="b b1" style="height:330px;background:#08897C"></div><div class="lbl" style="font-size:28px">QWEN3.6 35B<br>ON A USED 3090</div></div>
+  <div class="col"><div class="v num v2">72.7</div><div class="b b2" style="height:322px;background:#0E1626"></div><div class="lbl" style="font-size:28px">CLAUDE SONNET 4<br>MAY 2025</div></div>
+</div>
+<div class="card cav" style="left:1040px;top:420px;width:784px;height:380px;border-color:#E5470E">
+  <div class="mono or" style="font-size:28px">⚠️ BUT ON REASONING</div>
+  <div class="num or c3" style="font-size:150px;margin-top:20px;line-height:1">34%</div>
+  <p>of Opus 5.5 on the intelligence index.</p>
+</div>
+""", anims=[(".b1", "grow", "w:qwen", None), (".v1", "count", "w:seventy", [73.4, "", "", 1]),
+            (".b2", "grow", "w:sonnet", None), (".v2", "fade", "w:sonnet", .6),
+            (".cav", "rise", "w:reasoning", None), (".c3", "count", "w:reasoning", [34, "", "%", 0])]))
+
+# 07 ── PART 2 SPEED (dark) ─────────────────────────────────────────────────
+S.append(dict(id="s07", dark=True, rule=2, kick="TOKENS PER SECOND", html=rule_banner(2, "Speed: local wins ⚡") + """
+<div class="hbars" style="left:96px;top:300px;width:1728px;gap:30px">
+  <div class="row r1"><span>RTX 5090 · local</span><div style="display:flex;align-items:center;gap:24px"><div class="hb b1" style="width:1300px;height:44px;background:#0BB5A4"></div><b class="tl n1" style="font-size:52px">271</b></div></div>
+  <div class="row r2"><span>Claude Haiku 5.5</span><div style="display:flex;align-items:center;gap:24px"><div class="hb b2" style="width:1219px;height:44px;background:#9FB3BD"></div><b style="font-size:52px">254</b></div></div>
+  <div class="row r3"><span>Claude Opus 5.5</span><div style="display:flex;align-items:center;gap:24px"><div class="hb b3" style="width:528px;height:44px;background:#9FB3BD"></div><b style="font-size:52px">~110</b></div></div>
+  <div class="row r4"><span>Used RTX 3090 · local</span><div style="display:flex;align-items:center;gap:24px"><div class="hb b4" style="width:488px;height:44px;background:#0BB5A4"></div><b class="tl n4" style="font-size:52px">102</b></div></div>
+</div>
+""", anims=[(".b4", "growX", "w:used", None), (".n4", "count", "w:hundred", [102, "", "", 0]),
+            (".b3", "growX", "w:opus", None), (".b1", "growX", "w:fifty", None), (".n1", "count", "w:fifty", [271, "", "", 0]),
+            (".b2", "growX", "w:faster", None)]))
+
+# 08 ── PATTERN INTERRUPT (dark) ────────────────────────────────────────────
+S.append(dict(id="s08", dark=True, rule=2, kick="TOO MANY NUMBERS?", html="""
+<div class="h center">Remember <strong>one</strong> thing.</div>
+<div class="quote q1" style="left:96px;width:1728px;max-width:none;text-align:center;top:400px;font-size:110px">⚡ Local is <strong>fast</strong>.</div>
+<div class="quote q2" style="left:96px;width:1728px;max-width:none;text-align:center;top:560px;font-size:110px">🧠 It is not yet <span style="color:#E5470E">smart</span>.</div>
+<div class="chip mem" style="left:50%;transform:translateX(-50%);top:800px">💾 Smarts = memory = price</div>
+""", anims=[(".q1", "rise", "w:fast", None), (".q2", "rise", "w:smart", None), (".mem", "pop", "w:memory", None)]))
+
+# 09 ── PART 3 BUDGET (paper) ────────────────────────────────────────────────
+S.append(dict(id="s09", dark=False, rule=3, kick="% OF OPUS 5.5 ON THE INDEX", html=rule_banner(3, "The budget 💷") + """
+<div class="card m1" style="left:96px;top:300px;width:820px;height:480px;border-color:#08897C">
+  <div class="mono tl" style="font-size:28px">📦 GMKTEC EVO-X2 · 128GB · $3,500</div>
+  <div class="num tl c1" style="font-size:180px;margin-top:30px;line-height:1">49%</div>
+  <p>of Opus: about half of Claude's general smarts.</p>
+</div>
+<div class="card m2" style="left:1004px;top:300px;width:820px;height:480px;border-color:#E5470E">
+  <div class="mono or" style="font-size:28px">🍎 MAC STUDIO · 512GB · $22,299</div>
+  <div class="num or c2" style="font-size:180px;margin-top:30px;line-height:1">33</div>
+  <p>on the index: below Claude Haiku's 36.</p>
+</div>
+<div class="chip kimi" style="left:96px;top:830px">🏔️ Closest open model (Kimi K3.1 Pro, 78% of Opus) needs ~1.4 TB at 4-bit</div>
+""", anims=[(".m1", "rise", "w:mini", None), (".c1", "count", "w:forty", [49, "", "%", 0]),
+            (".m2", "rise", "w:mac", None), (".c2", "count", "w:thirty", [33, "", "", 0]), (".kimi", "rise", "w:closest", None)]))
+
+# 10 ── WHO SHOULD BUY WHAT (paper) ─────────────────────────────────────────
+S.append(dict(id="s10", dark=False, rule=3, kick="THE BUYER'S GUIDE", html="""
+<div class="h">Who should buy <strong>what</strong>? 🛒</div>
+<div class="receipt rc" style="left:96px;top:290px;width:1728px">
+  <div class="line w1"><span>💬 Free chat</span><b style="font-size:48px">RTX 3060 12GB</b></div>
+  <div class="line w2"><span>💻 Daily local coding</span><b style="font-size:48px">Used RTX 3090</b></div>
+  <div class="line w3"><span>🧠 Half of Claude's smarts</span><b style="font-size:48px">128GB box</b></div>
+  <div class="line w4"><span>🤖 Long agent jobs, whole codebase</span><b class="tl" style="font-size:48px">A Claude plan</b></div>
+</div>
+""", anims=[(".rc", "fade", 0.02, .4), (".w1", "riseX", "w:chat", None), (".w2", "riseX", "w:daily", None),
+            (".w3", "riseX", "w:box", None), (".w4", "riseX", "w:agent", None)]))
+
+# 11 ── PART 4 MY PLAN (dark) ────────────────────────────────────────────────
+S.append(dict(id="s11", dark=True, rule=4, kick="WHAT I'M CONSIDERING", html=rule_banner(4, "My local AI plan 🖥️") + """
+<div class="stats" style="top:340px">
+  <div class="st s1"><div class="num tl c1">7</div><p>used AMD GPUs<br>on a WRX80 board</p></div>
+  <div class="st s2"><div class="num tl c2">112GB</div><p>of video memory</p></div>
+  <div class="st s3"><div class="num c3" style="color:#E5470E">£450</div><p>a month: storage<br>unit rent</p></div>
+  <div class="st s4"><div class="num tl c4">£0</div><p>electricity<br>(included)</p></div>
+</div>
+<div class="chip cons" style="top:760px;left:96px">🤔 Considering, not committed: the numbers decide</div>
+""", anims=[(".s1", "rise", "w:seven", None), (".c1", "count", "w:seven", [7, "", "", 0]),
+            (".s2", "rise", "w:twelve", None), (".c2", "count", "w:twelve", [112, "", "GB", 0]),
+            (".s4", "rise", "w:free", None), (".s3", "rise", "w:fifty", None), (".cons", "fade", "w:considering", .8)]))
+
+# 12 ── MY UNKNOWNS (paper) ──────────────────────────────────────────────────
+_u = lambda cls, left, top, color, label, title, body: f"""
+<div class="card {cls}" style="left:{left}px;top:{top}px;width:840px;height:280px;border-color:{color}">
+  <div class="mono" style="font-size:28px;color:{'#C2410C' if color == '#E5470E' else '#08897C'}">{label}</div>
+  <div style="font:800 46px/1.1 Outfit,sans-serif;margin-top:16px">{title}</div>
+  <p style="font-size:28px">{body}</p>
+</div>"""
+S.append(dict(id="s12", dark=False, rule=4, kick="FOUR UNKNOWNS", html="""
+<div class="h">What I <em>don't know</em> yet. ❓</div>""" +
+    _u("u1", 96, 300, "#E5470E", "❓ 1 · VOLUME", "~20M tokens/mo vs 1.3B", "Break-even is about 65× away.") +
+    _u("u2", 984, 300, "#E5470E", "❓ 2 · AMD SPEED", "These benchmarks are NVIDIA", "RX 6800/6900 on ROCm: untested.") +
+    _u("u3", 96, 620, "#E5470E", "❓ 3 · MODEL FIT", "What runs in 112GB?", "And how smart is it vs Claude?") +
+    _u("u4", 984, 620, "#E5470E", "❓ 4 · CLIENTS", "Will businesses pay?", "Private email bots at £225/mo."),
+    anims=[(".u1", "pop", "w:volume", None), (".u2", "pop", "w:amd", None), (".u3", "pop", "w:fits", None), (".u4", "pop", "w:whether", None)]))
+
+# 13 ── WHAT NEEDS TO HAPPEN (paper) ─────────────────────────────────────────
+_steps = [("WAIT", "⏸", "today"), ("TEST 1 GPU", "🧪", "home 6900 XT"), ("MEASURE", "📈", "every month"),
+          ("2 CLIENTS", "🤝", "£225 × 2 = rent"), ("ACT", "🚀", "3 months or 2 signed")]
+_st = "".join(f"""
+<div class="card p{i}" style="left:{96 + i * 352}px;top:420px;width:320px;height:300px;padding:30px;border-color:{'#08897C' if i == 4 else ('#E5470E' if i == 0 else 'rgba(14,22,38,.12)')}">
+  <div style="font-size:64px">{e}</div>
+  <div style="font:800 40px/1.1 Outfit,sans-serif;margin-top:18px;white-space:nowrap">{t}</div>
+  <p style="font-size:28px">{s}</p>
+</div>""" for i, (t, e, s) in enumerate(_steps))
+S.append(dict(id="s13", dark=False, rule=4, kick="WHAT NEEDS TO HAPPEN", html="""
+<div class="h">Test, measure, <strong>then</strong> spend.</div>
+<svg width="1728" height="40" viewBox="0 0 1728 40" style="position:absolute;left:96px;top:350px"><path class="ln" pathLength="1" d="M20 20 L1708 20" stroke="#0E1626" stroke-width="6" stroke-linecap="round" fill="none"/></svg>
+""" + _st + """
+<div class="chip today" style="left:96px;top:780px;border-color:#E5470E;color:#C2410C">📍 Today: WAIT. Keep Claude for long agent jobs.</div>
+""", anims=[(".ln", "draw", "w:happen", 2.5), (".p0", "pop", "w:wait", None), (".p1", "pop", "w:test", None),
+            (".p2", "pop", "w:track", None), (".p3", "pop", "w:clients", None), (".p4", "pop", "w:act", None), (".today", "fade", "w:three", .8)]))
+
+# 14 ── RECAP (paper, centred) ───────────────────────────────────────────────
+S.append(dict(id="s14", dark=False, rule=5, kick="RECAP", html="""
+<div class="h center">Four things to remember 🧭</div>
+<div class="rules center" style="top:290px;gap:30px;font-size:60px">
+  <div class="r r1" style="font-size:60px"><span class="n">1</span><span style="white-space:nowrap">📏 ~18 months behind on coding</span></div>
+  <div class="r r2" style="font-size:60px"><span class="n">2</span><span style="white-space:nowrap">⚡ Local already wins on speed</span></div>
+  <div class="r r3" style="font-size:60px"><span class="n">3</span><span style="white-space:nowrap">💾 Smarts cost memory</span></div>
+  <div class="r r4" style="font-size:60px"><span class="n">4</span><span style="white-space:nowrap">🛠️ Test, measure, then spend</span></div>
+</div>
+<div class="sub center q" style="left:0;width:1920px;max-width:none;text-align:center;top:880px;color:#0E1626;font-weight:700">Would you run AI at home? 💬 Tell me in the comments.</div>
+""", anims=[(".r1", "rise", "w:eighteen", None), (".r2", "rise", "w:speed", None), (".r3", "rise", "w:smarts", None),
+            (".r4", "rise", "w:plan", None), (".q", "fade", "w:home", .8)]))
+
+# 15 ── CTA (dark, centred) ──────────────────────────────────────────────────
+S.append(dict(id="s15", dark=True, rule=0, kick="", html="""
+<div class="cta c-cta">
+  <div class="cta-kicker mono">🎓 DELIVERY PILOT ON SKOOL</div>
+  <div class="cta-title">Build &amp; fix AI</div>
+  <div class="cta-sub">Free for students · link in the description</div>
+  <div class="cta-row"><span class="cta-pill">JOIN ON SKOOL ↗</span></div>
+  <div class="cta-link mono">skool.com/delivery-pilot-8938</div>
+</div>
+<div class="sub center bye" style="left:0;width:1920px;max-width:none;text-align:center;top:930px;color:#9FB3BD">✈️ See you in the cockpit.</div>
+""", anims=[(".c-cta", "rise", 0.05, None), (".bye", "fade", "w:cockpit", .8)]))
