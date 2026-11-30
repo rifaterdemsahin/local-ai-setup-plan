@@ -1,6 +1,6 @@
 # 🎙️ FINAL SCRIPT: How Close Is Local AI to Claude? + My Local AI Plan
 
-**Version:** draft-v5 · **Runtime:** 04:54.5 · **Scenes:** 16 · **Narration:** 731 words · **Voice:** kokoro · bm_george
+**Version:** draft-v6 · **Runtime:** 04:54.5 · **Scenes:** 16 · **Narration:** 731 words · **Voice:** kokoro · bm_george
 
 **Based on:** “How Close Is Local AI To Claude?” by Locally (https://youtu.be/MXze8s-7C7M), condensed to ≤ 5 min plus the creator's own local AI plan. Style and process: [MASTER_SPEC.md](MASTER_SPEC.md) · sources: [SPEC.md](SPEC.md).
 

@@ -32,6 +32,7 @@ S.append(dict(id="s01", dark=True, rule=0, kick="LOCAL AI vs CLAUDE · NOV 2026"
 
 # 02 ── REFRAME + CORE MESSAGE (dark) ─────────────────────────────────────────
 S.append(dict(id="s02", dark=True, rule=0, kick="THE HONEST ANSWER", html="""
+<img class="cbg" src="assets/broll/canva/s02-three-gaps.png" data-layout-ignore style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;opacity:1">
 <div class="h">Not one number. <strong>Three gaps.</strong></div>
 <div class="card g1" style="left:96px;top:330px;width:540px;height:260px;border-color:#0BB5A4;background:rgba(255,255,255,.05)">
   <div class="mono tl" style="font-size:28px">💻 GAP 1</div><h3 style="margin-top:24px;color:#EAF2F5">Coding</h3></div>
@@ -41,7 +42,7 @@ S.append(dict(id="s02", dark=True, rule=0, kick="THE HONEST ANSWER", html="""
   <div class="mono tl" style="font-size:28px">⚡ GAP 3</div><h3 style="margin-top:24px;color:#EAF2F5">Speed</h3></div>
 <div class="quote core" style="top:650px;font-size:60px">AI raises the bar: <strong>build with it</strong> and learn to <strong>fix it</strong>. 🛠️🔧</div>
 <div class="promise mono" style="position:absolute;left:96px;top:870px;font-size:30px;color:#9FB3BD;letter-spacing:.1em">4 PARTS · GAP · SPEED · BUDGET · MY PLAN</div>
-""", anims=[(".g1", "pop", "w:coding", None), (".g2", "pop", "w:reasoning", None), (".g3", "pop", "w:speed", None),
+""", anims=[(".cbg", "to", "w:coding", {"opacity": 0.14, "duration": 0.8, "ease": "power2.out"}), (".g1", "pop", "w:coding", None), (".g2", "pop", "w:reasoning", None), (".g3", "pop", "w:speed", None),
             (".core", "rise", "w:build", None), (".promise", "fade", "w:four", None)]))
 
 # 03 ── CREATOR INTRO ─────────────────────────────────────────────────────────
@@ -72,6 +73,7 @@ S.append(dict(id="s03", dark=False, rule=0, kick="QUICK INTRO", html=f"""
 
 # 04 ── THE SCOREBOARD (paper) ───────────────────────────────────────────────
 S.append(dict(id="s04", dark=False, rule=0, kick="ARTIFICIAL ANALYSIS INTELLIGENCE INDEX v5", html="""
+<img class="cbg" src="assets/broll/canva/s04-scoreboard-texture.png" data-layout-ignore style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;opacity:0.22">
 <div class="h">The scoreboard: <strong>Opus 59</strong>, Haiku 36. 📊</div>
 <div class="hbars" style="left:96px;top:360px;width:1400px">
   <div class="row r1"><span>Claude Opus 5.5 · flagship</span><div style="display:flex;align-items:center;gap:28px"><div class="hb b1" style="width:1180px;background:#08897C"></div><b class="tl n1">59</b></div></div>
@@ -120,16 +122,17 @@ S.append(dict(id="s07", dark=True, rule=2, kick="TOKENS PER SECOND", html=rule_b
 
 # 08 ── PATTERN INTERRUPT: fast, not smart → hybrid (dark) ─────────────────────
 S.append(dict(id="s08", dark=True, rule=2, kick="TOO MANY NUMBERS?", html="""
+<img class="cbg" src="assets/broll/canva/s08-hybrid-routing.png" data-layout-ignore style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;opacity:0.0">
 <div class="h center">Remember <strong>one</strong> thing.</div>
 <div class="quote q1" style="left:96px;width:1728px;max-width:none;text-align:center;top:300px;font-size:96px">⚡ Local is <strong>fast</strong>. 🧠 Not yet <span style="color:#E5470E">smart</span>.</div>
 <div class="quote q2" style="left:96px;width:1728px;max-width:none;text-align:center;top:450px;font-size:80px">Can a <strong>hybrid</strong> make it smarter? 🤔</div>
-<div class="card hj" style="left:96px;top:640px;width:500px;height:230px;text-align:center;border-color:#0BB5A4;background:rgba(255,255,255,.05)">
+<div class="card hj" style="left:96px;top:640px;width:500px;height:230px;text-align:center;border-color:#0BB5A4;background:rgba(10,16,32,.9);box-shadow:0 24px 60px rgba(0,0,0,.5)">
   <div style="font-size:56px">🧭</div><h3 style="color:#EAF2F5;margin:6px 0 0">Jev</h3><p style="color:#9FB3BD;font-size:28px">routing layer</p></div>
-<div class="card hc" style="left:700px;top:620px;width:1124px;height:120px;background:rgba(255,255,255,.05);padding:26px 34px">
+<div class="card hc" style="left:700px;top:620px;width:1124px;height:120px;background:rgba(10,16,32,.9);box-shadow:0 24px 60px rgba(0,0,0,.5);padding:26px 34px">
   <div style="font:800 40px Outfit,sans-serif;color:#EAF2F5">☁️ Hard thinking → <span style="color:#0BB5A4">Claude</span></div></div>
-<div class="card hl" style="left:700px;top:770px;width:1124px;height:120px;background:rgba(255,255,255,.05);padding:26px 34px;border-color:#0BB5A4">
+<div class="card hl" style="left:700px;top:770px;width:1124px;height:120px;background:rgba(10,16,32,.9);box-shadow:0 24px 60px rgba(0,0,0,.5);padding:26px 34px;border-color:#0BB5A4">
   <div style="font:800 40px Outfit,sans-serif;color:#EAF2F5">🖥️ Everyday work → <span style="color:#0BB5A4">local rig</span></div></div>
-""", anims=[(".q1", "rise", "w:fast", None), (".q2", "rise", "w:hybrid", None), (".hj", "pop", "w:jev", None),
+""", anims=[(".q1", "rise", "w:fast", None), (".cbg", "to", "w:hybrid", {"opacity": 0.24, "duration": 1.2, "ease": "power2.out"}), (".q2", "rise", "w:hybrid", None), (".hj", "pop", "w:jev", None),
             (".hc", "riseX", "w:sends", None), (".hl", "riseX", "w:hard", None)]))
 
 # 09 ── PART 3 BUDGET (paper) ────────────────────────────────────────────────
@@ -153,13 +156,14 @@ S.append(dict(id="s09", dark=False, rule=3, kick="% OF OPUS 5.5 ON THE INDEX", h
 # 10 ── WHO SHOULD BUY WHAT (paper) ─────────────────────────────────────────
 S.append(dict(id="s10", dark=False, rule=3, kick="THE BUYER'S GUIDE", html="""
 <div class="h">Who should buy <strong>what</strong>? 🛒</div>
-<div class="receipt rc" style="left:96px;top:290px;width:1728px">
-  <div class="line w1"><span>💬 Free chat</span><b style="font-size:48px">RTX 3060 12GB</b></div>
-  <div class="line w2"><span>💻 Daily local coding</span><b style="font-size:48px">Used RTX 3090</b></div>
-  <div class="line w3"><span>🧠 Half of Claude's smarts</span><b style="font-size:48px">128GB AI box (EVO-X2 / Spark)</b></div>
-  <div class="line w4"><span>🤖 Long agent jobs, whole codebase</span><b class="tl" style="font-size:48px">A Claude plan</b></div>
+<img class="cill" src="assets/broll/canva/s10-buyers-guide.png" style="position:absolute;left:96px;top:300px;width:700px;height:394px;object-fit:cover;border-radius:24px;box-shadow:0 24px 60px rgba(14,22,38,.12)">
+<div class="receipt rc" style="left:836px;top:290px;width:988px;padding:36px 40px">
+  <div class="line w1"><span>💬 Free chat</span><b style="font-size:40px">RTX 3060 12GB</b></div>
+  <div class="line w2"><span>💻 Daily local coding</span><b style="font-size:40px">Used RTX 3090</b></div>
+  <div class="line w3"><span>🧠 Half of Claude's smarts</span><b style="font-size:40px">128GB AI box</b></div>
+  <div class="line w4"><span>🤖 Long agent jobs</span><b class="tl" style="font-size:40px">A Claude plan</b></div>
 </div>
-""", anims=[(".rc", "fade", 0.02, .4), (".w1", "riseX", "w:chat", None), (".w2", "riseX", "w:daily", None),
+""", anims=[(".cill", "rise", 0.02, None), (".rc", "fade", 0.04, .4), (".w1", "riseX", "w:chat", None), (".w2", "riseX", "w:daily", None),
             (".w3", "riseX", "w:dedicated", None), (".w4", "riseX", "w:claude", None)]))
 
 # 11 ── PART 4 MY PLAN (dark) ────────────────────────────────────────────────
@@ -182,9 +186,11 @@ _m = lambda cls, left, e, t, b: f"""
 S.append(dict(id="s11b", dark=False, rule=4, kick="24/7 OPERATIONS", html="""
 <div class="h">Agents are here to stay: <strong>run it like ops</strong>.</div>
 <div class="num tl big247" style="position:absolute;left:96px;top:300px;font-size:200px;line-height:1">24/7</div>
-<div class="sub lr" style="left:760px;top:350px;max-width:1060px">Built for the long run, not a weekend test. 🏗️</div>
+<img class="lr" src="assets/broll/canva/s11b-rig-storage-unit.png" style="position:absolute;left:760px;top:250px;width:1064px;height:270px;object-fit:cover;object-position:50% 55%;border-radius:24px;box-shadow:0 24px 60px rgba(14,22,38,.18)">
+<div class="chip ill" style="left:1500px;top:460px;font-size:28px;padding:6px 18px;background:rgba(10,16,32,.85);color:#EAF2F5;border-color:rgba(234,242,245,.5)">illustrative</div>
+<div class="mono lr2" style="position:absolute;left:96px;top:510px;font-size:28px;color:#5F6A7D;letter-spacing:.06em">🏗️ BUILT FOR THE LONG RUN</div>
 """ + _m("o1", 96, "🔥", "Heat", "Open-air frame, temps under 24/7 load") + _m("o2", 700, "🌐", "Internet", "The link every bot depends on") + _m("o3", 1304, "⚙️", "Workload", "Queues and GPU load across 300 bots"),
-    anims=[(".big247", "pop", "w:clock", None), (".lr", "fade", "w:long", .8), (".o1", "rise", "w:heat", None), (".o2", "rise", "w:internet", None), (".o3", "rise", "w:workload", None)]))
+    anims=[(".big247", "pop", "w:clock", None), (".lr", "fade", "w:machine", .8), (".ill", "fade", "w:machine", .8), (".lr2", "fade", "w:long", .8), (".o1", "rise", "w:heat", None), (".o2", "rise", "w:internet", None), (".o3", "rise", "w:workload", None)]))
 
 # 12 ── MY UNKNOWNS (paper) ──────────────────────────────────────────────────
 _u = lambda cls, left, top, color, label, title, body: f"""

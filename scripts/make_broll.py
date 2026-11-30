@@ -38,6 +38,14 @@ def gcard(s):
 canva_done = [s for s in shots if s["status"] == "done" and s["source"] == "canva"]
 gallery = "".join(gcard(s) for s in shots if s["status"] == "done" and s["source"] != "canva")
 canva_gallery = "".join(gcard(s) for s in canva_done)
+W = D.get("why_hybrid")
+why = ""
+if W:
+    li = lambda xs: "".join(f'<li><span class="e">{E(e)}</span><div><b>{E(t)}</b><small>{E(d)}</small></div></li>' for e, t, d in xs)
+    why = (f'<div class="card why"><h2>🤝 {E(W["title"])}</h2><div class="wcols">'
+           f'<div><h3>💳 Why buy Canva</h3><ul class="wl">{li(W["why_canva"])}</ul></div>'
+           f'<div><h3>🔀 Why hybrid, not Canva-only</h3><ul class="wl">{li(W["why_hybrid"])}</ul></div></div>'
+           f'<div class="verdict">📏 <b>The rule:</b> {E(W["rule"])}</div></div>')
 T = D.get("canva_trial")
 trial = ""
 if T:
@@ -72,7 +80,7 @@ ol.pr{{margin-left:20px;font-size:14px}} ol.pr li{{margin:4px 0}}
 table{{width:100%;border-collapse:collapse;font-size:13px}} th,td{{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}}
 th{{font:600 11px 'JetBrains Mono',monospace;color:var(--muted)}} td.mono{{font:600 12px 'JetBrains Mono',monospace;color:var(--muted);white-space:nowrap}} td.st{{white-space:nowrap;font-size:12px}}
 .src{{font:700 11px 'JetBrains Mono',monospace;border:1px solid;border-radius:999px;padding:2px 8px;white-space:nowrap}}
-.warn{{border-color:#7aa2ff}} .trial{{border:2px solid #7aa2ff;background:rgba(122,162,255,.05)}} .canva{{border-color:#7aa2ff}}
+.warn{{border-color:#7aa2ff}} .why{{border:2px solid var(--teal)}} .wcols{{display:grid;grid-template-columns:1fr 1fr;gap:20px}} .why h3{{font:700 16px Outfit,sans-serif;margin-bottom:8px}} ul.wl{{list-style:none;display:flex;flex-direction:column;gap:10px}} ul.wl li{{display:flex;gap:10px;background:#121c30;border:1px solid var(--line);border-radius:10px;padding:10px 12px}} ul.wl .e{{font-size:22px}} ul.wl b{{font-size:14px}} @media (max-width:800px){{.wcols{{grid-template-columns:1fr}}}} .trial{{border:2px solid #7aa2ff;background:rgba(122,162,255,.05)}} .canva{{border-color:#7aa2ff}}
 table.tr td{{border-bottom:1px solid var(--line)}} td.ic{{width:34px;font-size:18px}} .verdict{{margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(11,181,164,.1);border:1px solid var(--teal);font-size:15px}}
 </style></head><body>
 <header><div class="brand">🎞️ B-roll · {E(CFG.get("title", root.name))}</div>
@@ -87,6 +95,7 @@ table.tr td{{border-bottom:1px solid var(--line)}} td.ic{{width:34px;font-size:1
  <div class="card tile"><div class="k">○ TO FETCH</div><div class="v">{cnt["todo"]}</div></div>
  <div class="card tile"><div class="k">🙋 NEEDS YOU</div><div class="v">{cnt["needs-you"]}</div></div>
 </div>
+{why}
 {trial}
 {('<div class="card canva"><h2>🎨 Created with Canva (' + str(len(canva_done)) + ')</h2><div class="gal">' + canva_gallery + '</div></div>') if canva_done else ''}
 {'<div class="card warn"><h2>🔐 Canva shots are waiting for sign-in</h2><p class="lead">Run <b>/mcp</b> → <b>claude.ai Canva</b> → sign in with info@pexabo.com (see ✅ Prereqs).</p></div>' if cnt["pending-canva"] else ''}

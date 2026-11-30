@@ -574,7 +574,24 @@ Channel guard: the uploader **refuses** any channel whose title doesn't contain 
 
 ---
 
-## 10a. B-roll sourcing: cost-first (creator's rule, 2026-11-30)
+## 10a. B-roll sourcing: hybrid and cost-first (creator's rule, 2026-11-30)
+
+**Hybrid is the rule (creator-approved after the Canva trial, draft-v6):** Canva Pro is part of the pipeline, but never the only source. Each scene gets the cheapest source that's honest about what it shows:
+- **real things** (the creator's rig, dashboards, tools): own footage, or licensed photos restyled with local Flux;
+- **ideas and concepts** (three gaps, hybrid routing, a buyer's guide): **Canva** AI images/designs, exported 1920×1080;
+- **everyday real-world clips:** free stock (the Canva connector can't search Canva's stock library);
+- **AI video:** last resort, only with the creator's approval.
+
+Why Canva is worth paying for here: on-brand concept frames in minutes (5/5 usable first time), editable designs that double as thumbnails and posts, one set of licence terms instead of per-photo CC credits, and hours saved per video. `/broll.html` carries a **🤝 Why buy Canva + why hybrid** card (`why_hybrid` in `perf/broll.json`) and the 💳 trial verdict.
+
+**Placement patterns that worked (draft-v6):**
+- **Full-frame opener that dims:** the Canva image fills the scene, then a `to` cue drops it to ~0.14 opacity on the first content word (`(".cbg", "to", "w:coding", {"opacity": 0.14, "duration": 0.8})`), so the cards read on top (s02).
+- **Texture under data:** a static full-bleed image at ~0.2 opacity under bars or charts (s04).
+- **Motif reveal:** start at opacity 0 and fade to ~0.24 on the concept's word (`w:hybrid`, s08). Cards over imagery get an **opaque** fill (`rgba(10,16,32,.9)`).
+- **Split layout:** the illustration on the left (700×394, rounded), the content on the right (s10).
+- **Wide strip + label:** a cropped 16:9 strip next to a big number, with an **“illustrative”** chip whenever an AI image looks like the creator's real thing (s11b).
+- Full-frame `<img>` sits inside the scene with `data-layout-ignore`. Kickers stay on top (`.scene .kick{z-index:3}`).
+
 
 Collect the initial B-roll **in Phase 1**, scene by scene, cheapest and most trusted first. Avoid leaning on expensive AI video:
 
