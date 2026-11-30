@@ -172,7 +172,7 @@ ol.titles button{{margin-left:8px;font:600 11px 'JetBrains Mono',monospace;backg
 .note{{font-size:12px;color:var(--muted);margin-top:8px}}
 </style></head><body>
 <header><div class="brand">🛤️ Pipeline · {E(TITLE)}</div>
-<div class="links"><a href="review.html">📝 Review</a><a href="player.html">▶️ Player</a><a href="script.html">🎙️ Script</a><a href="ai-studio-feedback.html">🎬 AI Studio</a><a href="broll.html">🎞️ B-roll</a><a href="comment.html">📌 Comment</a><a class="on" href="pipeline.html">🛤️ Pipeline</a><a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a><a href="cost.html">💸 Cost</a><a href="SPEC.md" target="_blank">📐 Spec</a></div></header>
+<div class="links"><a href="review.html">📝 Review</a><a href="player.html">▶️ Player</a><a href="script.html">🎙️ Script</a><a href="ai-studio-feedback.html">🎬 AI Studio</a><a href="broll.html">🎞️ B-roll</a><a href="prerequisites.html">✅ Prereqs</a><a href="comment.html">📌 Comment</a><a class="on" href="pipeline.html">🛤️ Pipeline</a><a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a><a href="cost.html">💸 Cost</a><a href="SPEC.md" target="_blank">📐 Spec</a></div></header>
 <main>
 <div><h1>From research to A/B test: what's done, what's left</h1>
 <p class="lead">Each step's status comes from the files it produces, so it can't drift; the Studio-only steps are ticked in perf/pipeline_status.json.{f' Spend so far ${COST.get("total", 0):.2f}.' if COST else ''}</p></div>

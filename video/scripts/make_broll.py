@@ -57,7 +57,7 @@ th{{font:600 11px 'JetBrains Mono',monospace;color:var(--muted)}} td.mono{{font:
 .warn{{border-color:#7aa2ff}}
 </style></head><body>
 <header><div class="brand">🎞️ B-roll · {E(CFG.get("title", root.name))}</div>
-<div class="links"><a href="review.html">📝 Review</a><a href="player.html">▶️ Player</a><a href="script.html">🎙️ Script</a><a href="ai-studio-feedback.html">🎬 AI Studio</a><a class="on" href="broll.html">🎞️ B-roll</a><a href="pipeline.html">🛤️ Pipeline</a><a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a><a href="cost.html">💸 Cost</a></div></header>
+<div class="links"><a href="review.html">📝 Review</a><a href="player.html">▶️ Player</a><a href="script.html">🎙️ Script</a><a href="ai-studio-feedback.html">🎬 AI Studio</a><a class="on" href="broll.html">🎞️ B-roll</a><a href="prerequisites.html">✅ Prereqs</a><a href="pipeline.html">🛤️ Pipeline</a><a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a><a href="cost.html">💸 Cost</a></div></header>
 <main>
 <div><h1>🎞️ B-roll: shot list, sources and what's created</h1>
 <p class="lead">Cost-first sourcing: your own footage, then Canva Pro (info@pexabo.com), then free no-watermark stock, then CC photos restyled with local Flux. AI video only for bespoke shots nothing else covers.</p></div>
