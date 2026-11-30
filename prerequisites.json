@@ -1,0 +1,138 @@
+{
+ "checked_at": "2026-11-30T01:10:47",
+ "counts": {
+  "ready": 12,
+  "missing": 0,
+  "manual": 4
+ },
+ "items": [
+  {
+   "group": "🔐 Logins (creator)",
+   "emoji": "🎨",
+   "name": "Canva connector (Canva Pro, info@pexabo.com)",
+   "why": "Design-led B-roll overlays and Canva Pro stock, exported as finished designs (§10a).",
+   "status": "manual",
+   "when": "before the Canva B-roll round"
+  },
+  {
+   "group": "🔐 Logins (creator)",
+   "emoji": "🗝️",
+   "name": "Azure CLI (Key Vault dp-kv-deliverypilot)",
+   "why": "Every API key (fal, Cloudflare, YouTube tokens) is read from the vault into a session-only env file (§1.4).",
+   "status": "ready",
+   "when": "before any paid stage"
+  },
+  {
+   "group": "🔐 Logins (creator)",
+   "emoji": "🐙",
+   "name": "GitHub CLI",
+   "why": "Push the video into <code>rifaterdemsahin/local-ai-setup-plan</code> (GitHub Pages hosts /video/).",
+   "status": "ready",
+   "when": "every round (push)"
+  },
+  {
+   "group": "🔐 Logins (creator)",
+   "emoji": "🪁",
+   "name": "Fly.io (optional)",
+   "why": "Only if the review site also runs on Fly (<code>fly deploy --ha=false</code>).",
+   "status": "ready",
+   "when": "optional"
+  },
+  {
+   "group": "🔐 Logins (creator)",
+   "emoji": "📺",
+   "name": "YouTube channel token (rifaterdemsahin)",
+   "why": "Private upload at stage 6 (§9b). Token lives in the vault as <code>youtube-token-rifaterdemsahin</code>.",
+   "status": "manual",
+   "when": "stage 6"
+  },
+  {
+   "group": "🔐 Logins (creator)",
+   "emoji": "🌐",
+   "name": "Chrome signed in (YouTube Studio checks)",
+   "why": "Read-only Studio checks (copyright claims, A/B test) run in your own Chrome with the Claude in Chrome extension.",
+   "status": "manual",
+   "when": "stage 6"
+  },
+  {
+   "group": "🛠️ Tools (this machine)",
+   "emoji": "🎞️",
+   "name": "ffmpeg + ffprobe",
+   "why": "Audio/video conversion, loudness, frames, Ken Burns.",
+   "status": "ready",
+   "when": "always"
+  },
+  {
+   "group": "🛠️ Tools (this machine)",
+   "emoji": "⬇️",
+   "name": "yt-dlp",
+   "why": "Outlier gate metadata + source audio download.",
+   "status": "ready",
+   "when": "stage 0–1"
+  },
+  {
+   "group": "🛠️ Tools (this machine)",
+   "emoji": "📝",
+   "name": "Whisper",
+   "why": "Transcribe the source.",
+   "status": "ready",
+   "when": "stage 1"
+  },
+  {
+   "group": "🛠️ Tools (this machine)",
+   "emoji": "🗣️",
+   "name": "Kokoro TTS venv",
+   "why": "Free draft voice (bm_george).",
+   "status": "ready",
+   "when": "Phase 1"
+  },
+  {
+   "group": "🛠️ Tools (this machine)",
+   "emoji": "🧩",
+   "name": "HyperFrames skill launcher + Node",
+   "why": "Compose, check, snapshot, render.",
+   "status": "ready",
+   "when": "always"
+  },
+  {
+   "group": "🛠️ Tools (this machine)",
+   "emoji": "🖼️",
+   "name": "Local Flux (mflux + FLUX.2-klein-4B cached)",
+   "why": "Restyle licensed photos into original on-brand B-roll, free (§10a).",
+   "status": "ready",
+   "when": "B-roll rounds"
+  },
+  {
+   "group": "🛠️ Tools (this machine)",
+   "emoji": "🐍",
+   "name": "uv + Python 3",
+   "why": "Runs every script in scripts/.",
+   "status": "ready",
+   "when": "always"
+  },
+  {
+   "group": "🛠️ Tools (this machine)",
+   "emoji": "🧭",
+   "name": "Google Chrome",
+   "why": "Your default for opening local pages; headless screenshots for QA and thumbnails.",
+   "status": "ready",
+   "when": "always"
+  },
+  {
+   "group": "📏 Gates (before you start)",
+   "emoji": "🚦",
+   "name": "Outlier gate passed (views ≥ 20× subscribers)",
+   "why": "First-principles check before reverse-engineering anything (§0b stage 0).",
+   "status": "ready",
+   "when": "stage 0"
+  },
+  {
+   "group": "📏 Gates (before you start)",
+   "emoji": "💳",
+   "name": "Spend gate (paid stages only)",
+   "why": "Script, structure and layout locked; budget stated; key loaded from the vault into a session-only env file (§1.2).",
+   "status": "manual",
+   "when": "before Phase 2"
+  }
+ ]
+}

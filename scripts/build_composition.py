@@ -269,6 +269,7 @@ try:
     runpy.run_path(str(root / "scripts/make_comment.py"))   # pinned comment kit (/comment.html)
     runpy.run_path(str(root / "scripts/make_studio_feedback.py"))  # AI Studio feedback page
     runpy.run_path(str(root / "scripts/make_broll.py"))     # B-roll page (/broll.html)
+    runpy.run_path(str(root / "scripts/make_prereqs.py"))   # prerequisites page (/prerequisites.html)
     runpy.run_path(str(root / "scripts/make_sanity.py"))    # sanity check page (/sanity.html), last: it checks the others
 except Exception as _e:
     print("  ! cost page not built:", _e)
