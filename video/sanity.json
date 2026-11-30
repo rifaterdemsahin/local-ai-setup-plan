@@ -1,8 +1,8 @@
 {
  "verdict": "CHECK",
  "counts": {
-  "pass": 26,
-  "warn": 3,
+  "pass": 25,
+  "warn": 4,
   "fail": 0,
   "info": 2
  },
@@ -123,7 +123,7 @@
   },
   {
    "group": "Build",
-   "name": "Latest render draft-v9.mp4 matches the composition length",
+   "name": "Latest render final.mp4 matches the composition length",
    "status": "pass",
    "detail": "MP4 296.5 s · composition 296.5 s",
    "fix": ""
@@ -146,14 +146,14 @@
    "group": "Build",
    "name": "Last hyperframes check",
    "status": "pass",
-   "detail": "0 errors · 0.2 h ago",
+   "detail": "0 errors · 0.3 h ago",
    "fix": "node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs check"
   },
   {
    "group": "Facts",
    "name": "Every claim checked against a source",
-   "status": "pass",
-   "detail": "8/8 supported",
+   "status": "warn",
+   "detail": "8/9 supported · pending: #9",
    "fix": "Re-check before the spend gate (§9b step 0)."
   },
   {
@@ -223,7 +223,7 @@
    "group": "Delivery",
    "name": "Working tree committed",
    "status": "info",
-   "detail": "47 uncommitted paths",
+   "detail": "15 uncommitted paths",
    "fix": ""
   }
  ],

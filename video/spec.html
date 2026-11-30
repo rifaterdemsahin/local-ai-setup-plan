@@ -292,7 +292,17 @@ render the delivery file, upload it <strong>private</strong> without
 waiting for another go-ahead. <strong>Going public, or scheduling a
 release, needs the creator's explicit say-so</strong>; space releases at
 least <strong>2 days</strong> after the channel's last public video
-(<code>publish_youtube.py recent</code>).</li>
+(<code>publish_youtube.py recent</code>). 7a. ♻️ <strong>Every new draft
+after the first upload replaces the YouTube upload</strong> (creator's
+rule, 2026-11-30): once a video is uploaded, each later approved draft
+gets a delivery render (<code>-q delivery</code>), fresh metadata
+(chapters move when scenes change), a new <strong>private</strong>
+upload, <code>verify</code>, the Studio claims check, and only then
+<code>delete &lt;old id&gt;</code> of the previous private upload (§18
+<em>Replace a version</em>). Update <code>youtube.json</code>,
+<code>perf/claims.json</code> (<code>video.id</code>) and every page
+link to the new id. Never replace a video that is public or scheduled
+without the creator's say-so.</li>
 <li>📄 <strong>One menu, 13 real pages</strong> (creator's rule,
 2026-11-30): every page carries the same top menu, in this order, and
 every item opens its own HTML page: 🎬 AI Studio · 🎙️ Script · ✅
@@ -2289,11 +2299,15 @@ thumbnail + captions best-effort; logged in
 content" in Studio</strong></td>
 </tr>
 <tr>
-<td>♻️ Replace a version</td>
-<td><code>upload --go</code> (new) → <code>verify &lt;new&gt;</code> →
+<td>♻️ Replace a version (<strong>every new draft after the first
+upload</strong>, §2 rule 7a)</td>
+<td><code>render -q delivery</code> → <code>make_youtube_meta.py</code>
+→ <code>upload --go</code> (new, private) →
+<code>verify &lt;new&gt;</code> → Studio claims check on the new id →
 <code>delete &lt;old&gt;</code> (dry run) →
 <code>delete &lt;old&gt; --go</code></td>
-<td>upload first, delete only after the new one processed</td>
+<td>upload first, delete only after the new one processed; repoint
+<code>youtube.json</code>, claims and pages to the new id</td>
 </tr>
 <tr>
 <td>🅰️🅱️ A/B kit (free)</td>
@@ -2566,6 +2580,8 @@ rule tracker (y ≈ 985).</li>
 logo's dark-blue "s" vanishes on the dark card otherwise.</li>
 <li><strong>Render feedback at every render</strong> became a rule
 (§15.2).</li>
+<li><strong>Replace the upload on every new draft</strong> became a rule
+(§2 rule 7a): draft-v9 replaced the draft-v8 private upload.</li>
 </ul></li>
 </ul>
 </article><article id="doc-v" hidden><h1 id="v-spec-how-close-is-local-ai-to-claude--my-local-ai-plan">SPEC:

@@ -14,7 +14,7 @@ D = json.load(open(src)) if src.exists() else {"claims": [], "left_out": []}
 (root / "claims.json").write_text(json.dumps(D, indent=1, ensure_ascii=False))
 TITLE = (json.load(open(root / "perf/cost_config.json")).get("title") if (root / "perf/cost_config.json").exists() else root.name)
 E = html.escape
-ICON = {"supported": "✅", "partly": "🟡", "not found": "❌", "pending": "⏳"}
+ICON = {"supported": "✅", "partly": "🟡", "not found": "❌", "pending": "⏳", "creator-stated": "🙋"}
 claims = D.get("claims", [])
 ok = sum(c["result"] == "supported" for c in claims)
 v = D.get("video", {})
