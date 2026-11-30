@@ -95,6 +95,10 @@ if cmd in ("verify", "update"):
     _, _, v = http("GET", f"https://www.googleapis.com/youtube/v3/videos?part=snippet,status,contentDetails&id={vid}", H)
     it = v["items"][0]; sn, st = it["snippet"], it["status"]
     if cmd == "update":
+        new_pa = sys.argv[sys.argv.index("--publish-at") + 1] if "--publish-at" in sys.argv else None
+        if new_pa and st["privacyStatus"] != "private":
+            sys.exit("REFUSING: --publish-at needs a private video (YouTube schedules only private videos)")
+        if new_pa: print(f"  schedule: public at {new_pa} (stays PRIVATE until then)")
         body = {"id": vid, "snippet": {"title": meta["title"][:100], "description": meta["description"][:5000], "tags": meta["tags"],
                                        "categoryId": meta["categoryId"], "defaultLanguage": "en", "defaultAudioLanguage": "en"}}
         print(f"update {vid}: title + description ({len(meta['description'])} chars) + {len(meta['tags'])} tags")
@@ -103,7 +107,7 @@ if cmd in ("verify", "update"):
             http("PUT", "https://www.googleapis.com/youtube/v3/videos?part=status", H, soft=True,
                  data={"id": vid, "status": {"privacyStatus": st["privacyStatus"], "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
                                               "embeddable": True, "publicStatsViewable": True, "license": "youtube",
-                                              **({"publishAt": st["publishAt"]} if st.get("publishAt") else {})}})   # keep a scheduled release and print("  status set: embeddable, AI disclosure requested (confirm in Studio)")
+                                              **({"publishAt": new_pa or st["publishAt"]} if (new_pa or st.get("publishAt")) else {})}})   # keep a scheduled release, or set one with --publish-at (creator-approved only) and print("  status set: embeddable, AI disclosure requested (confirm in Studio)")
             if "--thumb" in sys.argv:
                 th = sys.argv[sys.argv.index("--thumb") + 1]
                 http("POST", f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}", {**H, "Content-Type": "image/jpeg" if th.endswith("jpg") else "image/png"},

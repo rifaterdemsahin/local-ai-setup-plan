@@ -8,7 +8,7 @@ import pathlib, re
 NAV = [("ai-studio-feedback.html", "🎬 AI Studio"), ("script.html", "🎙️ Script"), ("prerequisites.html", "✅ Prereqs"),
        ("broll.html", "🎞️ B-roll"), ("player.html", "▶️ Player"), ("review.html", "📝 Feedback"), ("comment.html", "📌 Comment"),
        ("stages.html", "🗺️ Stages"), ("pipeline.html", "🛤️ Pipeline"), ("claims.html", "🔎 Claims"), ("sanity.html", "🩺 Sanity"),
-       ("cost.html", "💸 Cost"), ("spec.html", "📐 Spec")]
+       ("cost.html", "💸 Cost"), ("spec.html", "📐 Spec"), ("release.html", "🚀 Release")]
 PAGES = [p for p, _ in NAV]
 root = pathlib.Path(__file__).resolve().parent.parent
 BLOCK = re.compile(r'(<div class="(?:header-)?links">)(.*?)(</div>)', re.S)
