@@ -9,6 +9,11 @@ Style and process: [MASTER_SPEC.md](MASTER_SPEC.md) (copied from [work-and-meani
 | draft-v1 | 2026-11-29 | 4:34 | Phase 1 (Kokoro `bm_george`, free). 15 scenes |
 | draft-v2, v3 | 2026-11-30 | script only | Plan updates (rig running, hybrid + Jev), 4 review notes |
 | draft-v4 | 2026-11-30 | 4:57 | 16 scenes (new s11b), AI Studio + sanity recommendations, rig photo B-roll |
+| draft-v5 | 2026-11-30 | 4:54 | 10 review notes on draft-v4 + initial B-roll round |
+| draft-v6 | 2026-11-30 | 4:54 | Canva B-roll placed (no script change): s02 icon trio opens full-frame then dims under the gap cards; s04 scoreboard texture; s08 hybrid-rou |
+| draft-v7 | 2026-11-30 | 4:52 | Stage 3 paid build ($1.24 of the $3 cap): ElevenLabs George voice on all 16 scenes with exact word timings (cues now land on the spoken word |
+| draft-v8 | 2026-11-30 | 4:52 | Polish round on draft-v7 (9 notes), $0.03: only s14 re-voiced; music refit free |
+| draft-v9 | 2026-11-30 | 4:56 | draft-v8 notes (3): s11 says and shows you need a motherboard first: WRX80 board installs on the left, 7 GPU slots on the right (1 lit = 690 |
 
 ## 1. Source
 

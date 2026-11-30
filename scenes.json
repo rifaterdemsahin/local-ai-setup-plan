@@ -1,5 +1,5 @@
 {
- "total": 291.9,
+ "total": 296.48,
  "scenes": [
   {
    "id": "s01",
@@ -58,27 +58,27 @@
   },
   {
    "id": "s11b",
-   "start": 202.02,
+   "start": 206.6,
    "label": "12 \u00b7 Running 24/7: the operation"
   },
   {
    "id": "s12",
-   "start": 215.12,
+   "start": 219.7,
    "label": "13 \u00b7 My unknowns"
   },
   {
    "id": "s13",
-   "start": 238.75,
+   "start": 243.33,
    "label": "14 \u00b7 What needs to happen: go hybrid"
   },
   {
    "id": "s14",
-   "start": 254.73,
+   "start": 259.31,
    "label": "15 \u00b7 Recap + question"
   },
   {
    "id": "s15",
-   "start": 278.36,
+   "start": 282.94,
    "label": "16 \u00b7 CTA: Delivery Pilot on Skool"
   }
  ]

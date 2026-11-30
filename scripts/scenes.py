@@ -28,7 +28,12 @@ S.append(dict(id="s01", dark=True, rule=0, kick="LOCAL AI vs CLAUDE · NOV 2026"
   <p style="font-size:32px;margin-top:20px;color:#EAF2F5">still scores below Claude's cheapest model.</p>
 </div>
 <div class="chip bots" style="left:96px;top:880px;background:rgba(10,16,32,.9);color:#EAF2F5;border-color:rgba(234,242,245,.5)">🤖 Live R&amp;D: which of my 300 bots can move off Claude onto my own rig?</div>
-""", anims=[(".q1", "rise", "w:used", None), (".c1", "count", "w:eighteen", [18, "", "", 0]),
+<div class="presenter" style="position:absolute;left:1254px;top:858px;width:570px;height:150px;display:flex;align-items:center;gap:14px;padding:0 20px;border-radius:20px;background:rgba(10,16,32,.9);border:2px solid rgba(234,242,245,.35)">
+  <img src="assets/media/src/architect.png" style="width:92px;height:92px;object-fit:contain">
+  <img src="assets/media/src/developer.png" style="width:94px;height:94px;object-fit:contain">
+  <div><div style="font:800 32px/1.05 Outfit,sans-serif;color:#EAF2F5;white-space:nowrap">Rifat Erdem Sahin</div><div class="mono" style="font-size:18px;line-height:1.3;color:#0BB5A4;margin-top:6px">CLAUDE CERTIFIED<br>ARCHITECT · DEVELOPER</div></div>
+</div>
+""", anims=[(".presenter", "rise", 0.02, None), (".q1", "rise", "w:used", None), (".c1", "count", "w:eighteen", [18, "", "", 0]),
             (".q2", "rise", "w:twenty", None), (".c2", "count", "w:mac", [22299, "$", "", 0]), (".bots", "rise", "w:decide", None)]))
 
 # 02 ── REFRAME + CORE MESSAGE (dark) ─────────────────────────────────────────
@@ -59,7 +64,7 @@ S.append(dict(id="s03", dark=False, rule=0, kick="QUICK INTRO", html=f"""
     <div class="worked mono">I'VE WORKED FOR</div>
     <div class="cos">
       <div class="co k1">IBM</div><div class="co k2">Microsoft</div><div class="co k3">Goldman Sachs</div>
-      <div class="co k4">Accenture</div><div class="co k5">Capgemini</div><div class="co more">+ more</div>
+      <div class="co k4">Accenture</div><div class="co k5">Capgemini</div><div class="co more">+ more</div><div class="co gh" style="display:flex;align-items:center;gap:10px;font-size:28px;padding:10px 18px;background:#0E1626;color:#F3F0E8;border-color:#0E1626"><svg width="34" height="34" viewBox="0 0 16 16" fill="#F3F0E8"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Top 1% of GitHub committers</div>
     </div>
     <div class="ichip c3">🛠️ I help people build &amp; fix AI systems</div>
   </div>
@@ -69,7 +74,7 @@ S.append(dict(id="s03", dark=False, rule=0, kick="QUICK INTRO", html=f"""
 """, anims=[(".intro-card", "rise", 0.02, None), (".avatar", "pop", "w:rifat", None),
             (".fullname", "fade", "w:based", .6), (".worked", "fade", "w:worked", .5),
             (".k1", "pop", "w:ibm", None), (".k2", "pop", "w:microsoft", None), (".k3", "pop", "w:goldman", None),
-            (".k4", "pop", "w:accenture", None), (".k5", "pop", "w:capgemini", None), (".more", "pop", "w:capgemini", None),
+            (".k4", "pop", "w:accenture", None), (".k5", "pop", "w:capgemini", None), (".more", "pop", "w:capgemini", None), (".gh", "pop", "w:capgemini", None),
             (".c3", "riseX", "w:help", None), (".mission", "rise", "w:agentic", None), (".own-views", "fade", "w:views", .6)]))
 
 # 04 ── THE SCOREBOARD (paper) ───────────────────────────────────────────────
@@ -168,17 +173,40 @@ S.append(dict(id="s10", dark=False, rule=3, kick="THE BUYER'S GUIDE", html="""
             (".w3", "riseX", "w:dedicated", None), (".w4", "riseX", "w:claude", None)]))
 
 # 11 ── PART 4 MY PLAN (dark) ────────────────────────────────────────────────
+_mb = """
+<svg class="mb" width="620" height="300" viewBox="0 0 620 330" style="position:absolute;left:96px;top:240px" data-layout-ignore>
+  <rect x="4" y="4" width="612" height="322" rx="18" fill="#0E2A2A" stroke="#0BB5A4" stroke-width="4"/>
+  <rect x="40" y="40" width="150" height="150" rx="10" fill="#1B2436" stroke="#EAF2F5" stroke-width="3"/>
+  <text x="115" y="108" text-anchor="middle" font-family="JetBrains Mono" font-size="22" font-weight="600" fill="#EAF2F5">3995WX</text>
+  <text x="115" y="140" text-anchor="middle" font-family="JetBrains Mono" font-size="16" fill="#9FB3BD">CPU</text>
+  <g fill="#2E3A52">""" + "".join(f'<rect x="{214 + i * 22}" y="40" width="12" height="150" rx="3"/>' for i in range(4)) + """</g>
+  <g fill="#0BB5A4" opacity=".85">""" + "".join(f'<rect x="40" y="{212 + i * 15}" width="540" height="8" rx="3"/>' for i in range(7)) + """</g>
+  <text x="580" y="70" text-anchor="end" font-family="Outfit" font-size="44" font-weight="800" fill="#EAF2F5">WRX80</text>
+  <text x="580" y="104" text-anchor="end" font-family="JetBrains Mono" font-size="20" fill="#9FB3BD">MOTHERBOARD</text>
+  <text x="580" y="134" text-anchor="end" font-family="JetBrains Mono" font-size="20" fill="#9FB3BD">7 × PCIe SLOTS</text>
+</svg>
+<div class="mono mbl" style="position:absolute;left:96px;top:552px;font-size:24px;color:#0BB5A4;letter-spacing:.08em">🧩 STEP 1 · THE MOTHERBOARD</div>"""
+_gpu = lambda i: f"""
+<div class="gpu gp{i}" style="position:absolute;left:{780 + i * 148}px;top:240px;width:136px;height:290px;border-radius:14px;
+  {'background:rgba(11,181,164,.22);border:4px solid #0BB5A4' if i == 0 else 'background:rgba(10,16,32,.6);border:3px dashed rgba(234,242,245,.45)'};text-align:center;padding-top:22px">
+  <div style="width:84px;height:84px;margin:0 auto;border-radius:50%;border:6px solid {'#0BB5A4' if i == 0 else 'rgba(234,242,245,.35)'}"></div>
+  <div style="width:84px;height:84px;margin:14px auto 0;border-radius:50%;border:6px solid {'#0BB5A4' if i == 0 else 'rgba(234,242,245,.35)'}"></div>
+  <div class="mono" style="font-size:20px;margin-top:16px;color:{'#EAF2F5' if i == 0 else '#9FB3BD'}">{'6900 XT' if i == 0 else '+16GB'}</div></div>"""
 S.append(dict(id="s11", dark=True, rule=4, kick="ALREADY RUNNING", media={"kind": "bg"}, html=rule_banner(4, "My local AI plan 🖥️") + """
-<div class="bgshade" style="background:linear-gradient(180deg,rgba(10,16,32,.82) 0%,rgba(10,16,32,.55) 45%,rgba(10,16,32,.9) 100%)"></div>
-<div class="stats" style="top:620px">
-  <div class="st s3"><div class="num c3" style="color:#E5470E">£450</div><p>a month: storage<br>unit (already paying)</p></div>
-  <div class="st s4"><div class="num tl c4">£0</div><p>electricity<br>(for now ⚠️)</p></div>
-  <div class="st s1"><div class="num tl c1" style="font-size:110px">3995WX</div><p>Threadripper Pro<br>on WRX80</p></div>
-  <div class="st s2"><div class="num tl c2">1×</div><p>Radeon 6900 XT<br>→ goal 7 cards, 112GB+</p></div>
+<div class="bgshade" style="background:linear-gradient(180deg,rgba(10,16,32,.86) 0%,rgba(10,16,32,.7) 45%,rgba(10,16,32,.92) 100%)"></div>
+""" + _mb + "".join(_gpu(i) for i in range(7)) + """
+<div class="mono gpl" style="position:absolute;left:780px;top:552px;font-size:24px;color:#0BB5A4;letter-spacing:.08em">🎮 STEP 2 · GRAPHICS CARDS: 1 NOW → GOAL 7</div>
+<div class="stats" style="top:610px">
+  <div class="st s3"><div class="num c3" style="color:#E5470E;font-size:110px">£450</div><p>a month: storage<br>unit (already paying)</p></div>
+  <div class="st s4"><div class="num tl c4" style="font-size:110px">£0</div><p>electricity<br>(for now ⚠️)</p></div>
+  <div class="st s1"><div class="num tl c1" style="font-size:96px">3995WX</div><p>Threadripper Pro<br>on WRX80</p></div>
+  <div class="st s2"><div class="num tl c2" style="font-size:110px">1×</div><p>Radeon 6900 XT<br>→ goal 7 cards, 112GB+</p></div>
 </div>
-<div class="chip cons" style="top:900px;left:96px;background:rgba(10,16,32,.9)">⚠️ Free power can end: a worse unit at £450 is still an option</div>
+<div class="chip cons" style="top:880px;left:96px;background:rgba(10,16,32,.9)">⚠️ Free power can end: a worse unit at £450 is still an option</div>
 """, anims=[(".s3", "rise", "w:fifty", None), (".s4", "rise", "w:free", None), (".cons", "fade", "w:leave", .8),
-            (".s1", "rise", "w:threadripper", None), (".s2", "rise", "w:starting", None)]))
+            (".mb", "rise", "w:motherboard", None), (".mbl", "fade", "w:motherboard", .6), (".s1", "rise", "w:threadripper", None),
+            (".gp0", "pop", "w:graphics", None)] + [(f".gp{i}", "fade", "w:graphics", .3 + .1 * i) for i in range(1, 7)] +
+           [(".gpl", "fade", "w:graphics", .6), (".s2", "rise", "w:starting", None)]))
 
 # 11b ── RUNNING 24/7: the operation (paper) ─────────────────────────────────
 _m = lambda cls, left, e, t, b: f"""
@@ -202,7 +230,7 @@ _u = lambda cls, left, top, color, label, title, body: f"""
 </div>"""
 S.append(dict(id="s12", dark=False, rule=4, kick="FOUR UNKNOWNS", html="""
 <div class="h">What I <em>don't know</em> yet. ❓</div>""" +
-    _u("u1", 96, 300, "#E5470E", "❓ 1 · VOLUME", "3.34B tokens · $34.79", "Current bot figures (DeepInfra, mostly DeepSeek). Claude + Gemini plans not included.") +
+    _u("u1", 96, 300, "#E5470E", "❓ 1 · VOLUME (MY USAGE)", "3.34B tokens · $34.79", "Current bot figures (DeepInfra, mostly DeepSeek). Claude + Gemini plans not included.") +
     _u("u2", 984, 300, "#E5470E", "❓ 2 · AMD SPEED", "These benchmarks are NVIDIA", "People use what they have, or what they can get on eBay.") +
     _u("u3", 96, 620, "#E5470E", "❓ 3 · MODELS AT ONCE", "How many run in 112GB+?", "And does running several make sense?") +
     _u("u4", 984, 620, "#E5470E", "❓ 4 · CLIENTS OR MY USE CASES", "Enough to cover storage + hardware?", "Any bots, not just £225 email bots."),
@@ -256,6 +284,7 @@ S.append(dict(id="s14", dark=False, rule=5, kick="RECAP", html="""
 S.append(dict(id="s15", dark=True, rule=0, kick="", media={"kind": "bg"}, html="""
 <div class="bgshade light"></div>
 <div class="cta c-cta">
+  <div class="skl" style="display:inline-block;background:#FFFFFF;border-radius:22px;padding:16px 34px;margin-bottom:22px"><img src="assets/media/src/logo-skool.png" style="height:72px;display:block"></div>
   <div class="cta-kicker mono">🎓 DELIVERY PILOT ON SKOOL</div>
   <div class="cta-title">Build &amp; fix AI</div>
   <div class="cta-sub">Free for students · link in the description</div>

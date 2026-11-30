@@ -1,10 +1,10 @@
 {
  "title": "How Close Is Local AI to Claude? + My Local AI Plan",
- "version": "draft-v8",
+ "version": "draft-v9",
  "cap": 3.0,
- "total": 1.28,
- "calls": 21,
- "per_minute": 0.263,
+ "total": 1.32,
+ "calls": 22,
+ "per_minute": 0.267,
  "origin": {
   "repo": "rifaterdemsahin/local-ai-vs-claude",
   "repo_created": "2026-11-29T23:04:00",
@@ -15,8 +15,8 @@
   "research_url": "https://www.youtube.com/watch?v=MXze8s-7C7M",
   "note": "No GitHub repo yet; clock zero = the creator's brief in chat (local folder created 23:12 UTC)."
  },
- "elapsed_from_repo_min": 256.0,
- "runtime_s": 291.9,
+ "elapsed_from_repo_min": 526.0,
+ "runtime_s": 296.48,
  "by_category": [
   {
    "step": "Video",
@@ -30,11 +30,11 @@
   {
    "step": "Voice",
    "name": "ElevenLabs voice",
-   "calls": 17,
-   "units": 4.366,
+   "calls": 18,
+   "units": 4.755999999999999,
    "unit": "1k characters",
    "unit_price": 0.1,
-   "cost": 0.4365999999999999
+   "cost": 0.47559999999999986
   },
   {
    "step": "Stills",
@@ -117,15 +117,16 @@
    "n": 4,
    "stage": "Polish review",
    "rounds": [
-    "draft-v8"
+    "draft-v8",
+    "draft-v9"
    ],
-   "agent_min": 15.0,
-   "machine_min": 4.6,
-   "usd": 0,
+   "agent_min": 57.0,
+   "machine_min": 14.0,
+   "usd": 0.04,
    "done": true,
    "unknown": false,
-   "elapsed_min": 246.0,
-   "what": "9 notes, s14 re-voice ($0.03), music refit, loudness fix, render draft-v8"
+   "elapsed_min": 526.0,
+   "what": "9 notes, s14 re-voice ($0.03), music refit, loudness fix, render draft-v8 \u00b7 3 notes (s11 motherboard + GPU slots, s12 label, s03 GitHub chip), s01 name badge, s15 Skool logo, 13-item menu + stages.html + spec.html, MASTER_SPEC rewrite, s11 re-voice ($0.04), render draft-v9 \u00d72"
   },
   {
    "n": 5,
@@ -156,7 +157,7 @@
    "what": "claims 8/8 re-checked, metadata + chapters + credits, free thumbnail, PRIVATE upload PJEMduqOxAA, Studio claims PASS"
   }
  ],
- "agent_minutes": 203.0,
+ "agent_minutes": 245.0,
  "review_wait_minutes": 0,
  "previous": {
   "Video": 0.7,
@@ -397,6 +398,17 @@
    "unit_price": 0.1,
    "cost": 0.0329,
    "seconds": 4.1
+  },
+  {
+   "at": "2026-11-30T07:14:40",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.39,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.039,
+   "seconds": 4.2
   }
  ],
  "generated": "2026-11-30"

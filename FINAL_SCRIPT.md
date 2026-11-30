@@ -1,6 +1,6 @@
 # 🎙️ FINAL SCRIPT: How Close Is Local AI to Claude? + My Local AI Plan
 
-**Version:** draft-v8 · **Runtime:** 04:51.9 · **Scenes:** 16 · **Narration:** 736 words · **Voice:** elevenlabs · George
+**Version:** draft-v9 · **Runtime:** 04:56.5 · **Scenes:** 16 · **Narration:** 748 words · **Voice:** elevenlabs · George
 
 **Based on:** “How Close Is Local AI To Claude?” by Locally (https://youtu.be/MXze8s-7C7M), condensed to ≤ 5 min plus the creator's own local AI plan. Style and process: [MASTER_SPEC.md](MASTER_SPEC.md) · sources: [SPEC.md](SPEC.md).
 
@@ -30,7 +30,7 @@ Part three: the budget. A one hundred and twenty eight gigabyte mini PC, about t
 
 So who buys what? A twelve gigabyte card for free chat. A used thirty ninety for daily coding. A dedicated one hundred and twenty eight gigabyte AI box, like an EVO-X2 or an NVIDIA Spark, for half of Claude's smarts. And a Claude plan for long agent jobs across a codebase.
 
-Part four: my plan. I already pay four hundred and fifty pounds a month for a storage unit, with free electricity for now. They could ask me to leave if the bill climbs, but I could do worse at that price. The rig runs there: a Threadripper Pro thirty nine ninety five WX, starting with one Radeon sixty nine hundred XT.
+Part four: my plan. I already pay four hundred and fifty pounds a month for a storage unit, with free electricity for now. They could ask me to leave if the bill climbs, but I could do worse at that price. For starters, you need a motherboard: mine is a WRX80 board with a Threadripper Pro thirty nine ninety five WX. Then the graphics cards, starting with one Radeon sixty nine hundred XT.
 
 This machine runs around the clock, and I am building it for the long run, because agents are here to stay. So the real job is operations: heat, internet and workload are what I monitor, every day.
 
@@ -137,16 +137,16 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** So who buys what? A twelve gigabyte card for free chat. A used thirty ninety for daily coding. A dedicated one hundred and twenty eight gigabyte AI box, like an EVO-X2 or an NVIDIA Spark, for half of Claude's smarts. And a Claude plan for long agent jobs across a codebase.
 
 ### 11 · My plan: the rig is already running
-`02:59.7 → 03:21.0` · 20.9 s voice · 61 words · dark scene
+`02:59.7 → 03:25.6` · 25.5 s voice · 73 words · dark scene
 
 **On screen:** ALREADY RUNNING · *PART 4My local AI plan 🖥️*
 
-**Visual:** Dark over the real rig photo (open-air WRX80 frame, slow Ken Burns zoom). Stats: £450/mo (already paying) · £0 power (for now ⚠️) · 3995WX · 1× 6900 XT → goal 7 cards / 112GB.
+**Visual:** Dark over the real rig photo. Left: WRX80 motherboard graphic installs (slides into place). Right: 7 GPU slots, the first lit (6900 XT), over the stats: £450/mo · £0 power (for now ⚠️) · 3995WX on WRX80 · 1× 6900 XT → goal 7 cards / 112GB.
 
-**Narrator:** Part four: my plan. I already pay four hundred and fifty pounds a month for a storage unit, with free electricity for now. They could ask me to leave if the bill climbs, but I could do worse at that price. The rig runs there: a Threadripper Pro thirty nine ninety five WX, starting with one Radeon sixty nine hundred XT.
+**Narrator:** Part four: my plan. I already pay four hundred and fifty pounds a month for a storage unit, with free electricity for now. They could ask me to leave if the bill climbs, but I could do worse at that price. For starters, you need a motherboard: mine is a WRX80 board with a Threadripper Pro thirty nine ninety five WX. Then the graphics cards, starting with one Radeon sixty nine hundred XT.
 
 ### 12 · Running 24/7: the operation
-`03:22.0 → 03:34.1` · 11.7 s voice · 37 words · light scene
+`03:26.6 → 03:38.7` · 11.7 s voice · 37 words · light scene
 
 **On screen:** 24/7 OPERATIONS · *Agents are here to stay: run it like ops.*
 
@@ -155,7 +155,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** This machine runs around the clock, and I am building it for the long run, because agents are here to stay. So the real job is operations: heat, internet and workload are what I monitor, every day.
 
 ### 13 · My unknowns
-`03:35.1 → 03:57.8` · 22.2 s voice · 61 words · light scene
+`03:39.7 → 04:02.3` · 22.2 s voice · 61 words · light scene
 
 **On screen:** FOUR UNKNOWNS · *What I don't know yet. ❓*
 
@@ -164,7 +164,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** Four unknowns. Volume: three point three billion tokens on DeepInfra, mostly DeepSeek, for thirty five dollars, so the rig only breaks even near fifty six billion a month. Real AMD speed. How many models can run at once in one hundred and twelve gigabytes, and does that make sense? And will clients pay for bots enough to cover storage and hardware?
 
 ### 14 · What needs to happen: go hybrid
-`03:58.8 → 04:13.7` · 14.6 s voice · 41 words · light scene
+`04:03.3 → 04:18.3` · 14.6 s voice · 41 words · light scene
 
 **On screen:** WHAT NEEDS TO HAPPEN · *Jev routes, then I climb one card at a time.*
 
@@ -173,7 +173,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** So here is what needs to happen. Jev routes each of my three hundred bots, cloud or local. Cards come one step at a time: one, three, five, then seven, each unlocked by two signed clients, or bots doing meaningful work.
 
 ### 15 · Recap + question
-`04:14.7 → 04:37.4` · 22.2 s voice · 62 words · light scene
+`04:19.3 → 04:41.9` · 22.2 s voice · 62 words · light scene
 
 **On screen:** RECAP · *The recap, in plain words 🧭*
 
@@ -182,7 +182,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** One: local AI codes like Claude did about eighteen months ago. Two: it is faster. Three: smarter models need more memory, and memory costs money. Four: I accept the unknowns, and build in small steps as models and cards change. Build with it, and learn to fix it. Would you run AI on premise, or at home? Tell me in the comments.
 
 ### 16 · CTA: Delivery Pilot on Skool
-`04:38.4 → 04:47.9` · 9.1 s voice · 30 words · dark scene
+`04:42.9 → 04:52.5` · 9.1 s voice · 30 words · dark scene
 
 **On screen:**  · **
 

@@ -180,7 +180,7 @@ for p in root.rglob("*"):
 add("Secrets", "No API keys or tokens in the repo", "pass" if not hits else "fail", ", ".join(hits) or "scanned text files: fal, OpenAI-style, Google, GitHub, OAuth refresh, private keys", "Remove, rotate the key, rewrite history.")
 
 # ── 8 · Delivery
-pages = ["review.html", "player.html", "script.html", "claims.html", "cost.html", "pipeline.html", "comment.html", "ai-studio-feedback.html", "broll.html", "prerequisites.html", "sanity.html"]
+pages = ["review.html", "player.html", "script.html", "claims.html", "cost.html", "pipeline.html", "comment.html", "ai-studio-feedback.html", "broll.html", "prerequisites.html", "sanity.html", "stages.html", "spec.html"]
 missing = [p for p in pages[:-1] if not (root / p).exists()]
 add("Delivery", "Every page is built", "pass" if not missing else "warn", ", ".join(missing) or ", ".join(pages))
 absl = [p for p in pages if (root / p).exists() and re.search(r'(href|src)="/(?!/)|fetch\("/', (root / p).read_text())]
