@@ -70,7 +70,7 @@ URL → outlier gate → download → transcribe → script → Kokoro VO  ┃  
 | 3 | 🎙️ Paid build | paid | ElevenLabs voice, music, hero media, captions (§14) |
 | 4 | ✨ Polish review | paid, small | Re-voice changed scenes only, free music refit |
 | 5 | 🎬 Delivery render | free | `-q delivery`, 1080p |
-| 6 | 📺 YouTube | free | Claims, metadata, thumbnail, private upload, Studio check (§18) |
+| 6 | 📺 YouTube | free | Claims, metadata, thumbnail, private upload, Studio check, then after the creator's approval: schedule + 🚀 release checklist (§18, §18.2) |
 
 ### ⏱️ Expected cost per stage
 
@@ -656,6 +656,28 @@ My DeepInfra figures are my current bot usage (mostly DeepSeek V4.1 Flash 1017);
 🔁 Version: draft-v10, the 10th iteration (30 Nov 2026, 4:58). What changed in every version: https://rifaterdemsahin.github.io/local-ai-setup-plan/video/script.html
 ```
 
+### 18.2 🚀 The release checklist page (`/release.html`, creator's rule 2026-11-30)
+
+**When:** the moment the creator approves the final ("this version looks good", ideally after **watching it on a TV**). In the same turn: schedule it (release slot rule above, `update <id> --go --publish-at …`), write `perf/release.json`, run `make_release.py` (the build runs it whenever the file exists), **open `/release.html` in Chrome**, and add 🚀 Release as the last menu item (`nav.py`). Reference: [local-ai-vs-claude `/release.html`](https://rifaterdemsahin.github.io/local-ai-setup-plan/video/release.html).
+
+**What it shows, top to bottom:**
+1. **📍 You are here**: the release date in UK time (`publish_at_uk`), the slot rule used, links to Studio and the private watch page, and a count of MUST items left.
+2. **The 7-step track:** 🛠️ Built & checked → 📺 You watched it on TV → 📅 Scheduled (private) → 🙋 Your Studio checks → 🌍 Goes public → 📌 Launch day → 📈 After 48 h. Done steps are teal ✓, the current one has an amber ring (`you_are_here` in the JSON).
+3. **✅ Already done (agent)**, ticked and fixed: delivery render (runtime vs cap, loudness) · content claims (N of M supported) · YouTube copyright check · title + description blocks (§18.1) · thumbnail + captions · private upload (+ old uploads deleted) · the schedule.
+4. **📺 You: watch**: watched on TV and approved (date).
+5. **🙋 You: in Studio before release**, each a checkbox (ticks saved in the browser, `localStorage`), MUST ones flagged:
+   - **MUST** tick *Altered or synthetic content: Yes* (the API can't confirm it)
+   - **MUST** read title + description: chapters, source credit, image credits, Skool link
+   - **MUST** Visibility shows *Scheduled · <date>, 19:00*
+   - one English subtitle track (replacing uploads can leave a duplicate)
+   - thumbnail readable at phone and TV size
+   - any creator-stated claim: add a source or accept it as their own statement
+   - optional A/B test: ask for the kit, start Test & Compare
+6. **📌 You: launch day** (after it goes public): **MUST** post + pin the comment (📌 Comment page) · share on Skool · answer the first comments in the first hour.
+7. **📈 You: after 48 h**: CTR, average view duration, drop-off points → send to the agent for the next video · apply the A/B winner.
+
+**Data:** `perf/release.json` = `video {id, version, runtime, title, publish_at, publish_at_uk, slot_rule, studio, watch}`, `you_are_here` (a step id), `steps[] {id, label, emoji}`, `groups[] {title, who: agent|you, items[] {key, text, done?, must?, link?, when?}}`. Move `you_are_here` forward as things happen (e.g. `public` after the release time, `launch` once the comment is pinned) and rebuild.
+
 **Studio browser rules:** read-only by default. Expanding a section can make Studio mark the form changed: never press Save for that; press **Undo changes**. "Start a new experiment? This deletes your current experiment" is destructive: **Cancel** and ask the creator. When the agent sets up the A/B test (creator's go-ahead): Details → *A/B testing* → Continue → **Title and thumbnail** → slot 1 = current → type titles 2 and 3 → attach `thumb-B.jpg` / `thumb-C.jpg` to the hidden file inputs (never click them) → **Set test** → **Save** → reload and verify → `check_ab.py` reports no issues.
 
 **🗑️ Deletion rule:** only a video **we created in this session**: in `perf/youtube_uploads.jsonl`, still **private**, on the expected channel, uploaded **within 24 h**. `publish_youtube.py delete <id>` enforces all four. Deletion is permanent: the creator names the video, the dry run shows it, the new version is uploaded first, every deletion is logged.
@@ -695,7 +717,9 @@ neon, glow, lens flares, particles · purple/blue gradients, glass cards · ever
 - [ ] Wire hero media → QA gate → render → 🗣️ render feedback → ship
 - [ ] One polish review → fix → `render -q delivery`
 - [ ] Reconcile spend from `perf/fal_calls.jsonl`
-- [ ] `make_youtube_meta.py` → `publish_youtube.py check` → dry run → `upload --go` (**private**) → Studio claims check → creator ticks synthetic content and makes it public
+- [ ] `make_youtube_meta.py` → `publish_youtube.py check` → dry run → `upload --go` (**private**) → Studio claims check
+- [ ] Every later draft **replaces** the upload (§2 rule 7a)
+- [ ] 🚀 Creator watches it on TV and approves → schedule (latest public/scheduled + 2 days) → `perf/release.json` → **open `/release.html`** (§18.2) → creator works through the MUST items
 
 ## 21. 📚 Lessons log
 
