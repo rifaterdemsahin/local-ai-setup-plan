@@ -38,7 +38,7 @@ article a{color:var(--teal)}
 [hidden]{display:none!important}
 @media (max-width:900px){.wrap{grid-template-columns:1fr} aside{position:static;max-height:none} article{padding:24px 20px}}
 </style></head><body>
-<header><div class="brand">📐 Spec · How Close Is Local AI to Claude? + My Local AI Plan</div><div class="links"><a href="ai-studio-feedback.html">🎬 AI Studio</a><a href="script.html">🎙️ Script</a><a href="prerequisites.html">✅ Prereqs</a><a href="broll.html">🎞️ B-roll</a><a href="player.html">▶️ Player</a><a href="review.html">📝 Feedback</a><a href="comment.html">📌 Comment</a><a href="stages.html">🗺️ Stages</a><a href="pipeline.html">🛤️ Pipeline</a><a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a><a href="cost.html">💸 Cost</a><a class="on" href="spec.html">📐 Spec</a><a href="release.html">🚀 Release</a></div></header>
+<header><div class="brand">📐 Spec · How Close Is Local AI to Claude? + My Local AI Plan</div><div class="links"></div></header>
 <div class="wrap">
 <aside>
   <div class="tabs"><button class="on" data-t="m">🧭 Master spec</button><button data-t="v">🎬 This video</button></div>
@@ -395,7 +395,9 @@ URL → outlier gate → download → transcribe → script → Kokoro VO  ┃  
 <td>6</td>
 <td>📺 YouTube</td>
 <td>free</td>
-<td>Claims, metadata, thumbnail, private upload, Studio check (§18)</td>
+<td>Claims, metadata, thumbnail, private upload, Studio check, then
+after the creator's approval: schedule + 🚀 release checklist (§18,
+§18.2)</td>
 </tr>
 </tbody>
 </table>
@@ -2429,6 +2431,68 @@ My DeepInfra figures are my current bot usage (mostly DeepSeek V4.1 Flash 1017);
 🤖 Made with AI: narration voice (ElevenLabs), background music (CassetteAI), the hook and rig motion (Nano Banana 2 + Kling) and concept illustrations (Canva AI) are AI-generated. Charts and animations are built in HyperFrames.
 
 🔁 Version: draft-v10, the 10th iteration (30 Nov 2026, 4:58). What changed in every version: https://rifaterdemsahin.github.io/local-ai-setup-plan/video/script.html</code></pre>
+<h3
+id="m-182-rocket-the-release-checklist-page-releasehtml-creators-rule-2026-11-30">18.2
+🚀 The release checklist page (<code>/release.html</code>, creator's
+rule 2026-11-30)</h3>
+<p><strong>When:</strong> the moment the creator approves the final
+("this version looks good", ideally after <strong>watching it on a
+TV</strong>). In the same turn: schedule it (release slot rule above,
+<code>update &lt;id&gt; --go --publish-at …</code>), write
+<code>perf/release.json</code>, run <code>make_release.py</code> (the
+build runs it whenever the file exists), <strong>open
+<code>/release.html</code> in Chrome</strong>, and add 🚀 Release as the
+last menu item (<code>nav.py</code>). Reference: <a
+href="https://rifaterdemsahin.github.io/local-ai-setup-plan/video/release.html">local-ai-vs-claude
+<code>/release.html</code></a>.</p>
+<p><strong>What it shows, top to bottom:</strong></p>
+<ol type="1">
+<li><strong>📍 You are here</strong>: the release date in UK time
+(<code>publish_at_uk</code>), the slot rule used, links to Studio and
+the private watch page, and a count of MUST items left.</li>
+<li><strong>The 7-step track:</strong> 🛠️ Built &amp; checked → 📺 You
+watched it on TV → 📅 Scheduled (private) → 🙋 Your Studio checks → 🌍
+Goes public → 📌 Launch day → 📈 After 48 h. Done steps are teal ✓, the
+current one has an amber ring (<code>you_are_here</code> in the
+JSON).</li>
+<li><strong>✅ Already done (agent)</strong>, ticked and fixed: delivery
+render (runtime vs cap, loudness) · content claims (N of M supported) ·
+YouTube copyright check · title + description blocks (§18.1) · thumbnail
++ captions · private upload (+ old uploads deleted) · the schedule.</li>
+<li><strong>📺 You: watch</strong>: watched on TV and approved
+(date).</li>
+<li><strong>🙋 You: in Studio before release</strong>, each a checkbox
+(ticks saved in the browser, <code>localStorage</code>), MUST ones
+flagged:
+<ul>
+<li><strong>MUST</strong> tick <em>Altered or synthetic content:
+Yes</em> (the API can't confirm it)</li>
+<li><strong>MUST</strong> read title + description: chapters, source
+credit, image credits, Skool link</li>
+<li><strong>MUST</strong> Visibility shows <em>Scheduled · <date>,
+19:00</em></li>
+<li>one English subtitle track (replacing uploads can leave a
+duplicate)</li>
+<li>thumbnail readable at phone and TV size</li>
+<li>any creator-stated claim: add a source or accept it as their own
+statement</li>
+<li>optional A/B test: ask for the kit, start Test &amp; Compare</li>
+</ul></li>
+<li><strong>📌 You: launch day</strong> (after it goes public):
+<strong>MUST</strong> post + pin the comment (📌 Comment page) · share
+on Skool · answer the first comments in the first hour.</li>
+<li><strong>📈 You: after 48 h</strong>: CTR, average view duration,
+drop-off points → send to the agent for the next video · apply the A/B
+winner.</li>
+</ol>
+<p><strong>Data:</strong> <code>perf/release.json</code> =
+<code>video {id, version, runtime, title, publish_at, publish_at_uk, slot_rule, studio, watch}</code>,
+<code>you_are_here</code> (a step id),
+<code>steps[] {id, label, emoji}</code>,
+<code>groups[] {title, who: agent|you, items[] {key, text, done?, must?, link?, when?}}</code>.
+Move <code>you_are_here</code> forward as things happen (e.g.
+<code>public</code> after the release time, <code>launch</code> once the
+comment is pinned) and rebuild.</p>
 <p><strong>Studio browser rules:</strong> read-only by default.
 Expanding a section can make Studio mark the form changed: never press
 Save for that; press <strong>Undo changes</strong>. "Start a new
@@ -2540,7 +2604,14 @@ type="checkbox" /><code>make_audio.py --paid --single</code> →
 <li><label><input type="checkbox" /><code>make_youtube_meta.py</code> →
 <code>publish_youtube.py check</code> → dry run →
 <code>upload --go</code> (<strong>private</strong>) → Studio claims
-check → creator ticks synthetic content and makes it public</label></li>
+check</label></li>
+<li><label><input type="checkbox" />Every later draft
+<strong>replaces</strong> the upload (§2 rule 7a)</label></li>
+<li><label><input type="checkbox" />🚀 Creator watches it on TV and
+approves → schedule (latest public/scheduled + 2 days) →
+<code>perf/release.json</code> → <strong>open
+<code>/release.html</code></strong> (§18.2) → creator works through the
+MUST items</label></li>
 </ul>
 <h2 id="m-21-books-lessons-log">21. 📚 Lessons log</h2>
 <p>Lessons from videos built on this kit. Each entry says whether the
