@@ -114,6 +114,7 @@ When the creator pastes a YouTube Studio **Ask Studio** review (paste the `.foun
 5. **Money:** nothing paid before the spend gate. After it: live prices → estimate → stay inside the cap → log every call → `/cost.html`. Keys only from Azure Key Vault into a session-only env file; never in git, docs, logs, prompts or chat. A key pasted in chat is used session-only and should be rotated.
 6. **Long jobs** run in the background with `set -o pipefail`; the creator is told what is running and what it costs.
 7. **After the fal.ai content generation, auto upload in private mode and check content claims** (before upload: every claim on `/claims.html`; after upload: the Studio claims page must say no claims) (creator's rule, 2026-11-29). Once the paid build passes QA: re-check every claim against its source (§9b step 0), render the delivery file, then upload it **private** without waiting for another go-ahead. **Going public, or scheduling a release, needs the creator's explicit say-so**; space releases at least **2 days** after the channel's last public video (`publish_youtube.py recent`).
+7b. **Two pages are standard on every video (creator-approved, 2026-11-30):** **`/prerequisites.html`**, opened at the start of every round (what's installed, what needs the creator's login, which gates are open), and **`/broll.html`**, updated in every B-roll round (shot list → created gallery, with sources and licences). Both are rebuilt by `build_composition.py` and linked in every top menu (✅ Prereqs · 🎞️ B-roll).
 8. **Every round ends with a report:** live URL, version, runtime, scene count, spend so far (paid stages), what changed, claims dropped or fixed, open questions. Then wait for review.
 9. **Update this MASTER_SPEC at the end of every task** with what was learned (§13), in this repo, and copy it into the video's repo.
 
@@ -256,6 +257,11 @@ Before every commit, scan for leaked keys: `grep -rIl "<key prefix>" . --exclude
 ├── transcripts/<id>.*      ← source-language transcript (mp3 ignored)
 ├── scripts/
 │   ├── vo.json             ← SOURCE OF TRUTH for the words: [{id, label, text}]
+│   ├── check_outlier.py    ← stage-0 gate: views ≥ 20× subs → perf/source.json
+│   ├── make_prereqs.py     ← /prerequisites.html: tools (live) + logins (/mcp, az, gh, fly) + gates
+│   ├── make_broll.py       ← /broll.html from perf/broll.json: shot list, sources, licences, gallery
+│   ├── make_sanity.py      ← /sanity.html: ~30 checks + perf/recommendations.json
+│   ├── make_studio_feedback.py ← /ai-studio-feedback.html from perf/ai_studio_feedback.json
 │   ├── make_vo.py          ← vo.json → assets/vo-NN.wav + vo.durations.json
 │   ├── scenes.py           ← scene markup + reveal cues + rule numbers (EDIT THIS for visuals)
 │   ├── build_composition.py← scenes.py + durations → index.html, scenes.json, player.html
@@ -267,6 +273,8 @@ Before every commit, scan for leaked keys: `grep -rIl "<key prefix>" . --exclude
 ├── player.html             ← GENERATED
 ├── review.html             ← timecoded feedback UI on the MP4
 ├── renders/draft-vN.mp4    ← renders (ignore renders/.* temp dirs)
+├── assets/broll/           ← B-roll stills (Commons/free stock restyled with local Flux), src/ = originals
+├── assets/media/sNN.mp4    ← B-roll footage per scene (own clips, Ken Burns, stock) + .sources.json
 ├── Dockerfile · nginx.conf · fly.toml · .dockerignore · .gitignore
 └── package.json · hyperframes.json · meta.json · CLAUDE.md · AGENTS.md
 ```
@@ -613,10 +621,12 @@ neon, glow, lens flares, particles · purple/blue gradients, glass cards · ever
 - [ ] **🚦 Outlier gate passed: views ≥ 20× subscribers** (`python3 -I scripts/check_outlier.py <url>` → exit 0, `perf/source.json`). Below 20×: stop and pick another video. This comes before the repo, the download and everything else.
 - [ ] New repo; copy `MASTER_SPEC.md`, `scripts/`, `player.template.html`, `review.html` + `versions.json` (from transformers, §10 step 0), `performance.html`, `thumbnails.html`, `nginx.conf`, `Dockerfile`, `.dockerignore`, `.gitignore`, `package.json`, `hyperframes.json`, `CLAUDE.md`; set the `fly.toml` app name
 - [ ] **Clean carried-over state immediately:** remove any scene-specific CSS at the bottom of `scripts/composition.css` (e.g. `#s02.scene,#s15.scene{background-color:transparent}`); reset `perf/cost_config.json` with `"cap": null` and `previous` set to the last video's breakdown; initialize `perf/stages.json` with `origin.repo` and `origin.repo_created` (`gh api repos/<owner>/<repo> --jq .created_at`)
+- [ ] **Open `/prerequisites.html` first**: every tool ✅, and every 🙋 login done (Canva: `/mcp` → *claude.ai Canva* → sign in → Allow; `az login`; `gh auth login`). A connector that needs `/mcp` blocks only its own branch: keep working on everything else and tell the creator
 - [ ] Download and transcribe the source (§1.1 steps 1–2)
 - [ ] Write `SPEC.md` (source, thesis, scene table, ASR fixes, sources to verify) and `perf/claims.json` (every claim mapped to scenes and primary source URLs)
 - [ ] Write `scripts/vo.json` (§4: numbers as words, `Şahin` with cedilla for Turkish pronunciation, core message in scene 2 + recap + CTA) → `make_vo.py` (Kokoro)
 - [ ] Write the scenes in `scripts/scenes.py` (§3.5 components: vary visual grammar across bars, count-ups, SVG paths, strike & replace, cards, and `.broll` placeholders; use `"w:word"` cues from the start so Phase 2 ElevenLabs word timings snap in automatically) → build
+- [ ] **Collect the initial B-roll in Phase 1** (§10a): write `perf/broll.json` (one row per shot: keywords, orientation, duration, source, why, licence watch-out, status), make the free ones (own footage, Commons/free stock + local Flux restyle, reuse), design the Canva ones once signed in, place them in `scenes.py`, and check `/broll.html` (gallery + 🔐/🙋 rows)
 - [ ] Log Stage 1 round start/end and machine job durations in `perf/stages.json` → re-run `build_composition.py` so `cost.html`, `claims.html`, and `pipeline.html` reflect exact telemetry
 - [ ] QA gate (§8, including telemetry gate §8.5) → render `draft-v1.mp4` → commit, push, `fly apps create`, `fly deploy`
 - [ ] Review loop (§10) until the script, structure and layout are approved
