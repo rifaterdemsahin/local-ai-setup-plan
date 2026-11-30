@@ -1,7 +1,7 @@
 {
  "verdict": "CHECK",
  "counts": {
-  "pass": 23,
+  "pass": 24,
   "warn": 4,
   "fail": 0,
   "info": 3
@@ -9,6 +9,13 @@
  "estimated_runtime": 285.8,
  "proposal": true,
  "checks": [
+  {
+   "group": "Source",
+   "name": "Outlier gate: views ≥ 20× subscribers",
+   "status": "pass",
+   "detail": "115,353 views ÷ 5,540 subs = 20.8× · checked 2026-11-30T00:01:47Z",
+   "fix": "Stop: pick a video that outperformed its channel (youtube-research Outlier Scout)."
+  },
   {
    "group": "Script",
    "name": "Scene count 12–20",
@@ -216,7 +223,7 @@
    "group": "Delivery",
    "name": "Working tree committed",
    "status": "info",
-   "detail": "18 uncommitted paths",
+   "detail": "5 uncommitted paths",
    "fix": ""
   }
  ],

@@ -11,7 +11,7 @@ Style and process: [MASTER_SPEC.md](MASTER_SPEC.md) (copied from [work-and-meani
 ## 1. Source
 
 - **Video:** "How Close Is Local AI To Claude?" by *Locally*. https://www.youtube.com/watch?v=MXze8s-7C7M
-- 13:34 long, uploaded 2026-11-23, 112,537 views on a 5,520-subscriber channel (≈ 20× outlier).
+- 13:34 long, uploaded 2026-11-23. **Outlier gate ✅ 20.8×**: 115,353 views ÷ 5,540 subscribers (`check_outlier.py`, 2026-11-30; 112,537 ÷ 5,520 = 20.4× at download). Evidence: `perf/source.json`.
 - The narration is synthesised. Sources and workings: https://locallyexplains.site/how-far-behind-claude-is-local-ai/
 - Transcript: `transcripts/MXze8s-7C7M.{txt,srt,vtt,json,tsv}` (Whisper small, English).
 
