@@ -1,13 +1,13 @@
 {
  "verdict": "CHECK",
  "counts": {
-  "pass": 24,
-  "warn": 4,
+  "pass": 27,
+  "warn": 3,
   "fail": 0,
-  "info": 3
+  "info": 1
  },
- "estimated_runtime": 285.8,
- "proposal": true,
+ "estimated_runtime": 296.9,
+ "proposal": false,
  "checks": [
   {
    "group": "Source",
@@ -20,7 +20,7 @@
    "group": "Script",
    "name": "Scene count 12–20",
    "status": "pass",
-   "detail": "15 scenes",
+   "detail": "16 scenes",
    "fix": "Merge or split scenes (§4 rule 1)."
   },
   {
@@ -69,35 +69,35 @@
    "group": "Runtime",
    "name": "Estimated runtime ≤ 5:00",
    "status": "pass",
-   "detail": "≈ 4:45.8 (estimated from words for unvoiced lines)",
+   "detail": "≈ 4:56.9 (from measured voice)",
    "fix": "Cut words: about 2.5 words = 1 s."
   },
   {
    "group": "Runtime",
    "name": "Headroom under the cap",
    "status": "warn",
-   "detail": "only 14 s left",
+   "detail": "only 3 s left",
    "fix": "Any new line needs a cut elsewhere."
   },
   {
    "group": "Sync",
    "name": "Every scene has a voice line",
    "status": "pass",
-   "detail": "15 WAV durations",
+   "detail": "16 WAV durations",
    "fix": "python3 scripts/make_vo.py --only sNN"
   },
   {
    "group": "Sync",
-   "name": "Script changed since the last voiced version (draft-v1)",
-   "status": "info",
-   "detail": "needs re-voice: s10, s11, s12, s13, s14 · expected while the script proposal awaits approval",
-   "fix": "After approval: make_vo.py --only each scene → build → render."
+   "name": "Voice matches the script",
+   "status": "pass",
+   "detail": "no unvoiced changes",
+   "fix": ""
   },
   {
    "group": "Sync",
    "name": "Every word cue (w:…) is spoken in its scene",
    "status": "pass",
-   "detail": "76 word cues resolve",
+   "detail": "89 word cues resolve",
    "fix": "Cue on a word that is in the line (§6.3)."
   },
   {
@@ -117,36 +117,36 @@
   {
    "group": "Build",
    "name": "index.html rebuilt after the last scene/CSS/voice change",
-   "status": "info",
-   "detail": "index.html is older than its sources",
+   "status": "pass",
+   "detail": "fresh",
    "fix": "python3 scripts/build_composition.py"
   },
   {
    "group": "Build",
-   "name": "Latest render draft-v1.mp4 matches the composition length",
+   "name": "Latest render draft-v4.mp4 matches the composition length",
    "status": "pass",
-   "detail": "MP4 274.4 s · composition 274.4 s",
+   "detail": "MP4 296.9 s · composition 296.9 s",
    "fix": ""
   },
   {
    "group": "Build",
    "name": "Latest render ≤ 5:00",
    "status": "pass",
-   "detail": "4:34.4",
+   "detail": "4:56.9",
    "fix": ""
   },
   {
    "group": "Build",
    "name": "Loudness ≈ −22 dB mean",
    "status": "pass",
-   "detail": "-22.1 dB",
+   "detail": "-22.0 dB",
    "fix": "VO_VOL in build_composition.py (§5)."
   },
   {
    "group": "Build",
    "name": "Last hyperframes check",
    "status": "pass",
-   "detail": "0 errors · 0.8 h ago",
+   "detail": "0 errors · 1.3 h ago",
    "fix": "node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs check"
   },
   {
@@ -181,7 +181,7 @@
    "group": "Process",
    "name": "Telemetry logged (perf/stages.json)",
    "status": "pass",
-   "detail": "1 rounds logged",
+   "detail": "2 rounds logged",
    "fix": "Append each round (§0b)."
   },
   {
@@ -201,8 +201,8 @@
   {
    "group": "Delivery",
    "name": "Pages work under a sub-path (GitHub Pages /…/video/)",
-   "status": "warn",
-   "detail": "root-absolute links in: pipeline.html",
+   "status": "pass",
+   "detail": "relative links only",
    "fix": "Use relative links so the site works on Fly (/) and on Pages (/<repo>/video/)."
   },
   {
@@ -223,16 +223,23 @@
    "group": "Delivery",
    "name": "Working tree committed",
    "status": "info",
-   "detail": "5 uncommitted paths",
+   "detail": "46 uncommitted paths",
    "fix": ""
   }
  ],
  "recommendations": [
   {
-   "priority": "must",
+   "priority": "should",
+   "scenes": "all",
+   "title": "Headroom: 4:57 of a 5:00 cap",
+   "why": "Any new line now needs a cut elsewhere. The sanity page warns below 15 s of headroom.",
+   "do": "Next trims, if needed: s09 (56 words) and s13 (60 words)."
+  },
+  {
+   "priority": "done",
    "scenes": "s13",
    "title": "Say what Jev is in five words",
-   "why": "Viewers have never heard of Jev. Right now it's a name with no job, so the most original part of your plan lands as noise.",
+   "why": "Applied in draft-v4: 'Jev, my routing layer'. Pronunciation still unconfirmed (Kokoro says 'jev').",
    "do": "e.g. 'Jev, my routing layer, decides…'. Also confirm how the voice should say it (rhymes with 'rev'?)."
   },
   {
@@ -243,24 +250,24 @@
    "do": "Either keep both conditions, or update the dashboard's KR1 and 'When to act' table to match."
   },
   {
-   "priority": "must",
+   "priority": "done",
    "scenes": "s12",
    "title": "Pick one token-volume figure",
-   "why": "s12 says ~20M tokens a month, but your dashboard's DeepInfra bill shows 3.34B tokens ($34.79), mostly Flash-class. Viewers who check your linked dashboard will see the mismatch.",
+   "why": "Applied in draft-v4: s12 uses the DeepInfra bill (3.34B tokens, $34.79, mostly Flash, break-even ≈ 56B/mo).",
    "do": "Use the measured DeepInfra figure and say which models it was on, or keep 20M and explain it means DeepSeek-class work only."
   },
   {
-   "priority": "should",
+   "priority": "done",
    "scenes": "s10",
    "title": "Spark vs EVO-X2: keep the number tied to what was measured",
-   "why": "The 49% of Opus was measured on the GMKtec EVO-X2 (AMD Strix Halo), not an NVIDIA DGX Spark. They're the same 128GB class, but the score isn't the Spark's.",
+   "why": "Applied in draft-v4.",
    "do": "Say 'a dedicated 128GB AI box, like an EVO-X2 or an NVIDIA Spark'. s09 already names the EVO-X2."
   },
   {
-   "priority": "should",
+   "priority": "done",
    "scenes": "s11",
    "title": "Use your real rig as B-roll (free)",
-   "why": "You own the strongest visual in the whole video: the open-air WRX80 frame with the 6900 XT. A real photo of it beats any chart for trust (§10b rung 4, your own image = no licence issue).",
+   "why": "Applied in draft-v4: rig photo behind s11 (Ken Burns).",
    "do": "Put images/open-air-gpu-rig-frame.webp from the plan repo behind s11 as a still with a slow zoom (kenburns.py), or film 10 s on your phone."
   },
   {
@@ -271,10 +278,10 @@
    "do": "Run llama-bench (ROCm) on Qwen3.6 35B-A3B Q4 and screen-record it (record_screen or ⌘⇧5). That answers one unknown and gives you the next video's hook."
   },
   {
-   "priority": "should",
+   "priority": "done",
    "scenes": "s14",
    "title": "Make the 'small build-ups' idea visible, not just said",
-   "why": "The new s14 line carries the plan's real wisdom (reliability is hard, adapt as models and cards change), but the recap row is the only place it appears.",
+   "why": "Applied in draft-v4: card ladder in s13.",
    "do": "In s13, show the card ladder (1 → 3 → 5 → 7 GPUs) that's already on your dashboard, each rung unlocked by a gate."
   },
   {

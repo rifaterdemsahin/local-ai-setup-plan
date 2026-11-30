@@ -39,7 +39,7 @@ S = [
   "done" if ncl else "todo", [L("Claims", "claims.html"), L("Spec", "SPEC.md")], [], "agent"),
  ("Phase 1 · free", "✍️", "Script", "vo.json: 16 scenes, 35–60 words each, hook ≤ 12 s, rules, interrupts, recap, CTA.", "done" if ex("scripts/vo.json") else "todo", [L("Script", "FINAL_SCRIPT.md")], [], "agent"),
  ("Phase 1 · free", "🎞️", "Draft rounds (Kokoro voice)", "Compose → QA gate → render → deploy → your notes (where your core message and own learning points come in) → next draft.", "done" if "draft-v2" in vers else ("done" if "draft-v1" in vers else "todo"),
-  [L(k, v["mp4"]) for k, v in vers.items() if k.startswith("draft-v") and k in ("draft-v1", "draft-v2")] + [L("Review tool", "/")], [], "agent + creator"),
+  [L(k, v["mp4"]) for k, v in vers.items() if k.startswith("draft-v") and k in ("draft-v1", "draft-v2")] + [L("Review tool", "review.html")], [], "agent + creator"),
  ("Gate", "💳", "Spend gate", f"Cap approved: ${CFG.get('cap', 0):.0f}; live prices checked; estimate given." if CFG.get("cap") else "Waiting for a budget and a key.",
   "done" if CFG.get("cap") else "todo", [L("Cost", "cost.html")], [], "creator"),
  ("Phase 2 · paid", "🎙️", "ElevenLabs voice + word timings", "One pass, exact word cues.", "done" if ex("assets/vo-*.words.json") else "todo", [], [], "agent"),

@@ -59,7 +59,7 @@ odd = [f'{s["id"]} ({len(s["text"].split())}w)' for s in vo if not wl <= len(s["
 odd_ok = [x for x in odd if x.split()[0] in ("s08", vo[-1]["id"] if vo else "")]   # pattern interrupt + CTA may be short
 odd = [x for x in odd if x not in odd_ok]
 add("Script", f"{wl}–{wh} words per scene", "pass" if not odd else "warn", ", ".join(odd) or f"all inside (short by design: {', '.join(odd_ok) or 'none'})", "Trim or expand those lines (§4 rule 2).")
-digits = [f'{s["id"]}: “{m}”' for s in vo for m in re.findall(r"[^\s]*\d[^\s]*", s["text"])]
+digits = [f'{s["id"]}: “{m}”' for s in vo for m in re.findall(r"[^\s]*\d[^\s]*", s["text"]) if not re.search(r"[A-Za-z]{2,}-?[A-Za-z]*\d|\d[A-Za-z]{1,3}\b", m)]  # product names (EVO-X2, 3995WX) are fine
 add("Script", "Numbers written as words (TTS)", "pass" if not digits else "fail", "; ".join(digits[:6]) or "no digits in narration", "Spell numbers out in vo.json (§4 rule 7).")
 core = lambda t: "build with it" in t.lower() and "fix it" in t.lower()
 ids = [s["id"] for s in vo]
@@ -212,7 +212,7 @@ for g in dict.fromkeys(c["group"] for c in checks):
     rows = "".join(f'<tr class="{c["status"]}"><td>{ICON[c["status"]]}</td><td><b>{E(c["name"])}</b><small>{E(c["detail"])}</small></td>'
                    f'<td class="fix">{E(c["fix"]) if c["status"] != "pass" else ""}</td></tr>' for c in checks if c["group"] == g)
     groups.append(f'<div class="card"><h2>{E(g)}</h2><table><thead><tr><th></th><th>CHECK</th><th>HOW TO FIX</th></tr></thead><tbody>{rows}</tbody></table></div>')
-PR = {"must": ("MUST", "#e5470e"), "should": ("SHOULD", "#f2c14e"), "nice": ("NICE", "#0bb5a4")}
+PR = {"must": ("MUST", "#e5470e"), "should": ("SHOULD", "#f2c14e"), "nice": ("NICE", "#0bb5a4"), "done": ("✅ DONE", "#8fa3b0")}
 rec_html = "".join(f'<li><span class="pr" style="border-color:{PR.get(r.get("priority"), PR["nice"])[1]};color:{PR.get(r.get("priority"), PR["nice"])[1]}">{PR.get(r.get("priority"), PR["nice"])[0]}</span>'
                    f'<b>{E(r["title"])}</b>{" <span class=sc>" + E(r["scenes"]) + "</span>" if r.get("scenes") else ""}<p>{E(r.get("why", ""))}</p><p class="do">→ {E(r.get("do", ""))}</p></li>' for r in recs)
 page = f"""<!DOCTYPE html>

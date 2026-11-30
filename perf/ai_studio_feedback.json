@@ -11,7 +11,7 @@
    "finding": "The opening (00:00–00:33) starts strong with a concrete contrast: a used graphics card vs a $22,000 Mac Studio. But a 19-second credential intro right after the hook (00:33) slows the momentum just before the data starts.",
    "action": "Cut the standalone bio at 00:33, or weave a one-sentence version into Part 4 when you introduce your rig.",
    "why": "Viewers who click for local AI vs Claude want the comparison now. Pushing the first chart to nearly the one-minute mark gives impatient viewers a reason to leave.",
-   "take": "Conflicts with MASTER_SPEC §4 rule 10 (intro right after the hook, ~15–20 s). Worth an A/B: shorten s03 to one line (~8 s) and move the employer list to the description. Your call, since it changes the house style.",
+   "take": "Conflicts with MASTER_SPEC §4 rule 10 (intro right after the hook, ~15–20 s). Worth an A/B: shorten s03 to one line (~8 s) and move the employer list to the description. Your call, since it changes the house style. draft-v4 shortened the intro to ~13 s and added the 300-bot R&D framing to the hook.",
    "status": "decide"
   },
   {
@@ -41,8 +41,8 @@
    "finding": "“Jev” and “three hundred bots” arrive in s13 with no reminder of what they are.",
    "action": "“…and Jev, my routing agent, decides where each of my three hundred automation bots runs.”",
    "why": "A three-word definition stops new viewers feeling lost.",
-   "take": "Agree. Same as sanity recommendation #1 (MUST). Confirm that “routing agent” is the right description for Jev, and how to say it.",
-   "status": "proposed"
+   "take": "Agree. Same as sanity recommendation #1 (MUST). Confirm that “routing agent” is the right description for Jev, and how to say it. ✅ Applied in draft-v4 as 'Jev, my routing layer'.",
+   "status": "applied"
   },
   {
    "emoji": "🎥",
@@ -51,7 +51,7 @@
    "finding": "Static cards feel abstract where you describe the physical Threadripper rig and the routing system.",
    "action": "Add a phone clip or photo of the rig in the storage unit (s11) and a short screen capture of Jev routing a task (s13).",
    "why": "Real hardware and live routing make the plan tangible and build trust with technical viewers.",
-   "take": "Agree, and both are free (B-roll ladder rungs 3–4). Matches sanity recommendation #5. The rig photo already exists in the plan repo (images/open-air-gpu-rig-frame.webp); the Jev capture needs a recording from you.",
+   "take": "Agree, and both are free (B-roll ladder rungs 3–4). Matches sanity recommendation #5. The rig photo already exists in the plan repo (images/open-air-gpu-rig-frame.webp); the Jev capture needs a recording from you. ✅ draft-v4: rig photo behind s11. Still open: a screen capture of Jev routing a task for s13.",
    "status": "needs-you"
   },
   {
@@ -103,6 +103,6 @@
   "risk": "⚠️ The channel is about building and fixing agentic systems, not PC hardware reviews. The risk is the first three minutes reading as a generic GPU buying guide before your architecture shows up.",
   "fix": "Keep almost the whole script, but say in the hook that you're running these numbers because you're deciding which of your 300 bots can move off Claude onto your own rig. That turns the benchmark into live R&D for your agent system.",
   "question": "Is the goal broader tech viewers searching for local AI benchmarks, or converting existing viewers into the Delivery Pilot community?",
-  "take": "Recommend the hook reframe: one added sentence in s01 (“I'm deciding which of my 300 bots can leave Claude”), costing ≈ 4 s. It makes the whole video yours. Combined with the s10 bridge, runtime ≈ 4:55: tight, so trim s04 or s07 by ~10 words."
+  "take": "Recommend the hook reframe: one added sentence in s01 (“I'm deciding which of my 300 bots can leave Claude”), costing ≈ 4 s. It makes the whole video yours. Combined with the s10 bridge, runtime ≈ 4:55: tight, so trim s04 or s07 by ~10 words. ✅ Applied in draft-v4 (s01)."
  }
 }

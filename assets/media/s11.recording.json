@@ -1,0 +1,8 @@
+{
+ "method": "Ken Burns fallback from stills (scripts/kenburns.py)",
+ "images": [
+  "assets/media/src/rig.jpg"
+ ],
+ "seconds": 30.0,
+ "note": "record each image's source/licence in <scene>.sources.json"
+}

@@ -26,8 +26,9 @@ S.append(dict(id="s01", dark=True, rule=0, kick="LOCAL AI vs CLAUDE · NOV 2026"
   <div class="num c2" style="font-size:150px;margin-top:24px;line-height:1;color:#E5470E">$22,299</div>
   <p style="font-size:32px;margin-top:20px;color:#EAF2F5">still scores below Claude's cheapest model.</p>
 </div>
+<div class="chip bots" style="left:96px;top:880px">🤖 Live R&amp;D: which of my 300 bots can move off Claude onto my own rig?</div>
 """, anims=[(".q1", "rise", "w:used", None), (".c1", "count", "w:eighteen", [18, "", "", 0]),
-            (".q2", "rise", "w:twenty", None), (".c2", "count", "w:mac", [22299, "$", "", 0])]))
+            (".q2", "rise", "w:twenty", None), (".c2", "count", "w:mac", [22299, "$", "", 0]), (".bots", "rise", "w:decide", None)]))
 
 # 02 ── REFRAME + CORE MESSAGE (dark) ─────────────────────────────────────────
 S.append(dict(id="s02", dark=True, rule=0, kick="THE HONEST ANSWER", html="""
@@ -64,10 +65,10 @@ S.append(dict(id="s03", dark=False, rule=0, kick="QUICK INTRO", html=f"""
 <div class="mission">Build and fix <strong>agentic systems</strong>.</div>
 <div class="own-views mono" data-layout-ignore>VIEWS ARE MY OWN</div>
 """, anims=[(".intro-card", "rise", 0.02, None), (".avatar", "pop", "w:rifat", None),
-            (".fullname", "fade", "w:united", .6), (".worked", "fade", "w:twenty", .5),
+            (".fullname", "fade", "w:based", .6), (".worked", "fade", "w:worked", .5),
             (".k1", "pop", "w:ibm", None), (".k2", "pop", "w:microsoft", None), (".k3", "pop", "w:goldman", None),
             (".k4", "pop", "w:accenture", None), (".k5", "pop", "w:capgemini", None), (".more", "pop", "w:capgemini", None),
-            (".c3", "riseX", "w:mission", None), (".mission", "rise", "w:agentic", None), (".own-views", "fade", "w:views", .6)]))
+            (".c3", "riseX", "w:help", None), (".mission", "rise", "w:agentic", None), (".own-views", "fade", "w:views", .6)]))
 
 # 04 ── THE SCOREBOARD (paper) ───────────────────────────────────────────────
 S.append(dict(id="s04", dark=False, rule=0, kick="ARTIFICIAL ANALYSIS INTELLIGENCE INDEX v5", html="""
@@ -147,23 +148,35 @@ S.append(dict(id="s10", dark=False, rule=3, kick="THE BUYER'S GUIDE", html="""
 <div class="receipt rc" style="left:96px;top:290px;width:1728px">
   <div class="line w1"><span>💬 Free chat</span><b style="font-size:48px">RTX 3060 12GB</b></div>
   <div class="line w2"><span>💻 Daily local coding</span><b style="font-size:48px">Used RTX 3090</b></div>
-  <div class="line w3"><span>🧠 Half of Claude's smarts</span><b style="font-size:48px">128GB AI box (Spark class)</b></div>
+  <div class="line w3"><span>🧠 Half of Claude's smarts</span><b style="font-size:48px">128GB AI box (EVO-X2 / Spark)</b></div>
   <div class="line w4"><span>🤖 Long agent jobs, whole codebase</span><b class="tl" style="font-size:48px">A Claude plan</b></div>
 </div>
 """, anims=[(".rc", "fade", 0.02, .4), (".w1", "riseX", "w:chat", None), (".w2", "riseX", "w:daily", None),
-            (".w3", "riseX", "w:dedicated", None), (".w4", "riseX", "w:agent", None)]))
+            (".w3", "riseX", "w:dedicated", None), (".w4", "riseX", "w:claude", None)]))
 
 # 11 ── PART 4 MY PLAN (dark) ────────────────────────────────────────────────
-S.append(dict(id="s11", dark=True, rule=4, kick="ALREADY RUNNING", html=rule_banner(4, "My local AI plan 🖥️") + """
-<div class="stats" style="top:340px">
+S.append(dict(id="s11", dark=True, rule=4, kick="ALREADY RUNNING", media={"kind": "bg"}, html=rule_banner(4, "My local AI plan 🖥️") + """
+<div class="bgshade" style="background:linear-gradient(180deg,rgba(10,16,32,.82) 0%,rgba(10,16,32,.55) 45%,rgba(10,16,32,.9) 100%)"></div>
+<div class="stats" style="top:620px">
   <div class="st s3"><div class="num c3" style="color:#E5470E">£450</div><p>a month: storage<br>unit (already paying)</p></div>
   <div class="st s4"><div class="num tl c4">£0</div><p>electricity<br>(for now ⚠️)</p></div>
   <div class="st s1"><div class="num tl c1" style="font-size:110px">3995WX</div><p>Threadripper Pro<br>on WRX80</p></div>
   <div class="st s2"><div class="num tl c2">1×</div><p>Radeon 6900 XT<br>→ goal 7 cards, 112GB</p></div>
 </div>
-<div class="chip cons" style="top:760px;left:96px">⚠️ Free power can end: a worse unit at £450 is still an option</div>
+<div class="chip cons" style="top:900px;left:96px;background:rgba(10,16,32,.9)">⚠️ Free power can end: a worse unit at £450 is still an option</div>
 """, anims=[(".s3", "rise", "w:fifty", None), (".s4", "rise", "w:free", None), (".cons", "fade", "w:leave", .8),
             (".s1", "rise", "w:threadripper", None), (".s2", "rise", "w:starting", None)]))
+
+# 11b ── RUNNING 24/7: the operation (paper) ─────────────────────────────────
+_m = lambda cls, left, e, t, b: f"""
+<div class="card {cls}" style="left:{left}px;top:560px;width:520px;height:300px;border-color:#08897C">
+  <div style="font-size:64px">{e}</div><h3 style="margin-top:14px">{t}</h3><p style="font-size:28px">{b}</p></div>"""
+S.append(dict(id="s11b", dark=False, rule=4, kick="24/7 OPERATIONS", html="""
+<div class="h">Agents are here to stay: <strong>run it like ops</strong>.</div>
+<div class="num tl big247" style="position:absolute;left:96px;top:300px;font-size:200px;line-height:1">24/7</div>
+<div class="sub lr" style="left:760px;top:350px;max-width:1060px">Built for the long run, not a weekend test. 🏗️</div>
+""" + _m("o1", 96, "🔥", "Heat", "Open-air frame, temps under 24/7 load") + _m("o2", 700, "🌐", "Internet", "The link every bot depends on") + _m("o3", 1304, "⚙️", "Workload", "Queues and GPU load across 300 bots"),
+    anims=[(".big247", "pop", "w:clock", None), (".lr", "fade", "w:long", .8), (".o1", "rise", "w:heat", None), (".o2", "rise", "w:internet", None), (".o3", "rise", "w:workload", None)]))
 
 # 12 ── MY UNKNOWNS (paper) ──────────────────────────────────────────────────
 _u = lambda cls, left, top, color, label, title, body: f"""
@@ -174,33 +187,42 @@ _u = lambda cls, left, top, color, label, title, body: f"""
 </div>"""
 S.append(dict(id="s12", dark=False, rule=4, kick="FOUR UNKNOWNS", html="""
 <div class="h">What I <em>don't know</em> yet. ❓</div>""" +
-    _u("u1", 96, 300, "#E5470E", "❓ 1 · VOLUME", "~20M tokens/mo vs 1.3B", "Break-even is about 65× away.") +
+    _u("u1", 96, 300, "#E5470E", "❓ 1 · VOLUME", "3.34B tokens for $34.79", "Mostly Flash: break-even ≈ 56B/mo.") +
     _u("u2", 984, 300, "#E5470E", "❓ 2 · AMD SPEED", "These benchmarks are NVIDIA", "RX 6800/6900 on ROCm: untested.") +
     _u("u3", 96, 620, "#E5470E", "❓ 3 · MODEL FIT", "What runs in 112GB?", "And how smart is it vs Claude?") +
     _u("u4", 984, 620, "#E5470E", "❓ 4 · CLIENTS", "Will businesses pay?", "Private email bots at £225/mo."),
     anims=[(".u1", "pop", "w:volume", None), (".u2", "pop", "w:amd", None), (".u3", "pop", "w:fits", None), (".u4", "pop", "w:gigabytes", None)]))
 
-# 13 ── WHAT NEEDS TO HAPPEN: hybrid router (paper) ───────────────────────────
+# 13 ── WHAT NEEDS TO HAPPEN: hybrid router + card ladder (paper) ──────────────
+_rungs = [("1 GPU", "16GB · now"), ("3 GPUs", "48GB"), ("5 GPUs", "80GB"), ("7 GPUs", "112GB")]
+_lad = "".join(f"""
+<div class="card g{i}" style="left:{96 + i * 440}px;top:640px;width:390px;height:170px;padding:26px 30px;border-color:{'#08897C' if i == 0 else 'rgba(14,22,38,.12)'}">
+  <div class="num {'tl' if i == 0 else ''}" style="font-size:64px;line-height:1">{t}</div><p style="font-size:28px;margin-top:8px">{s}</p></div>""" +
+  (f'<div class="gar{i}" style="position:absolute;left:{96 + i * 440 + 396}px;top:690px;font:800 48px Outfit,sans-serif;color:#5F6A7D">→</div>' if i < 3 else "")
+  for i, (t, s) in enumerate(_rungs))
 S.append(dict(id="s13", dark=False, rule=4, kick="WHAT NEEDS TO HAPPEN", html="""
-<div class="h">Go <strong>hybrid</strong>: Jev routes every bot. 🧭</div>
-<div class="card bots" style="left:96px;top:420px;width:400px;height:280px;text-align:center">
-  <div style="font-size:72px">🤖</div><div class="num" style="font-size:96px;line-height:1">300</div><p>bots</p></div>
-<div class="card jev" style="left:620px;top:440px;width:360px;height:240px;text-align:center;border-color:#08897C">
-  <div style="font-size:64px">🧭</div><h3 style="margin:8px 0 0">Jev</h3><p>decides where it runs</p></div>
+<div class="h">Go <strong>hybrid</strong>, then climb one card at a time.</div>
+<div class="card bots" style="left:96px;top:290px;width:330px;height:250px;text-align:center;padding:28px">
+  <div style="font-size:56px">🤖</div><div class="num" style="font-size:80px;line-height:1">300</div><p>bots</p></div>
+<div class="card jev" style="left:540px;top:310px;width:340px;height:210px;text-align:center;border-color:#08897C;padding:28px">
+  <div style="font-size:52px">🧭</div><h3 style="margin:6px 0 0">Jev</h3><p style="font-size:28px">routing layer</p></div>
 <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0" data-layout-ignore>
-  <path class="a1" pathLength="1" d="M496 560 L620 560" stroke="#0E1626" stroke-width="6" fill="none" stroke-linecap="round"/>
-  <path class="a2" pathLength="1" d="M980 520 C1060 520 1060 420 1120 420" stroke="#0E1626" stroke-width="6" fill="none" stroke-linecap="round"/>
-  <path class="a3" pathLength="1" d="M980 600 C1060 600 1060 700 1120 700" stroke="#08897C" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path class="a1" pathLength="1" d="M426 415 L540 415" stroke="#0E1626" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path class="a2" pathLength="1" d="M880 380 C940 380 940 340 1000 340" stroke="#0E1626" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path class="a3" pathLength="1" d="M880 450 C940 450 940 490 1000 490" stroke="#08897C" stroke-width="6" fill="none" stroke-linecap="round"/>
 </svg>
-<div class="card cloud" style="left:1120px;top:300px;width:704px;height:230px">
-  <div class="mono gr" style="font-size:28px">☁️ CLOUD · REASONING</div><h3 style="margin-top:14px;font-size:48px">Claude for hard thinking</h3></div>
-<div class="card local" style="left:1120px;top:590px;width:704px;height:230px;border-color:#08897C">
-  <div class="mono tl" style="font-size:28px">🖥️ LOCAL · EVERYDAY WORK</div><h3 style="margin-top:14px;font-size:48px">6900 XT rig</h3></div>
-<div class="chip gate" style="left:96px;top:880px">🔒 More cards only after 2 signed clients, or bots doing meaningful work</div>
+<div class="card cloud" style="left:1000px;top:270px;width:824px;height:140px;padding:26px 32px">
+  <div class="mono gr" style="font-size:28px">☁️ CLOUD · REASONING</div><div style="font:800 40px Outfit,sans-serif;margin-top:8px">Claude for hard thinking</div></div>
+<div class="card local" style="left:1000px;top:430px;width:824px;height:140px;padding:26px 32px;border-color:#08897C">
+  <div class="mono tl" style="font-size:28px">🖥️ LOCAL · EVERYDAY WORK</div><div style="font:800 40px Outfit,sans-serif;margin-top:8px">The 6900 XT rig</div></div>
+""" + _lad + """
+<div class="chip gate" style="left:96px;top:880px">🔒 Each step unlocked by 2 signed clients, or bots doing meaningful work</div>
 """, anims=[(".cloud", "rise", "w:reasoning", None), (".a2", "draw", "w:reasoning", 1.0),
             (".local", "rise", "w:everyday", None), (".a3", "draw", "w:everyday", 1.0),
-            (".bots", "pop", "w:hundred", None), (".jev", "pop", "w:jev", None), (".a1", "draw", "w:jev", .8),
-            (".gate", "rise", "w:cards", None)]))
+            (".bots", "pop", "w:jev", None), (".jev", "pop", "w:routing", None), (".a1", "draw", "w:routing", .8),
+            (".g0", "pop", "w:one#2", None), (".gar0", "fade", "w:three#2", .4), (".g1", "pop", "w:three#2", None),
+            (".gar1", "fade", "w:five", .4), (".g2", "pop", "w:five", None), (".gar2", "fade", "w:seven", .4), (".g3", "pop", "w:seven", None),
+            (".gate", "rise", "w:unlocked", None)]))
 
 # 14 ── RECAP (paper, centred) ───────────────────────────────────────────────
 S.append(dict(id="s14", dark=False, rule=5, kick="RECAP", html="""

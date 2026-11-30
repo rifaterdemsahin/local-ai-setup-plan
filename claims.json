@@ -139,8 +139,8 @@
   },
   {
    "n": 8,
-   "scenes": "s11-s13",
-   "claim": "Creator's plan: 7× used RX 6800/6900 XT on WRX80 (112GB), £450/mo storage unit with free electricity; ~20M tokens/mo today vs ~1.3B break-even; 2 clients × £225/mo covers rent; act after 3 months above break-even or 2 signed clients.",
+   "scenes": "s11–s13",
+   "claim": "Creator's plan: storage unit £450/mo (free electricity, for now); rig running there on Threadripper Pro 3995WX (WRX80) with 1× RX 6900 XT, goal 7 cards / 112GB; DeepInfra bill $34.79 for 3.34B tokens, mostly Flash, break-even ≈ 56B tokens/mo at that price; add cards after 2 signed clients or bots doing meaningful work.",
    "result": "supported",
    "detail": "The creator's own plan (local-ai-setup-plan README + dashboard).",
    "sources": [

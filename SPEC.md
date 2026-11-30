@@ -6,7 +6,9 @@ Style and process: [MASTER_SPEC.md](MASTER_SPEC.md) (copied from [work-and-meani
 
 | Version | Date | Runtime | Notes |
 |---|---|---|---|
-| draft-v1 | 2026-11-29 | see `versions.json` | Phase 1 (Kokoro `bm_george`, free). 15 scenes, ≤ 5 min |
+| draft-v1 | 2026-11-29 | 4:34 | Phase 1 (Kokoro `bm_george`, free). 15 scenes |
+| draft-v2, v3 | 2026-11-30 | script only | Plan updates (rig running, hybrid + Jev), 4 review notes |
+| draft-v4 | 2026-11-30 | 4:57 | 16 scenes (new s11b), AI Studio + sanity recommendations, rig photo B-roll |
 
 ## 1. Source
 
@@ -40,8 +42,9 @@ Core message (§0): AI raises the bar, so build with it and learn to fix it. It 
 | s09 | 3 Budget | 9:02, 10:01, 11:28 | EVO-X2 49%; Mac Studio 33 < Haiku; Kimi needs 1.5TB |
 | s10 | 3 Budget | 12:18 | Buyer's guide |
 | s11 | 4 My plan | (creator) | 7× AMD GPUs, 112GB, £450/mo, free power |
-| s12 | 4 My plan | (creator) | Four unknowns: volume, AMD speed, model fit, clients |
-| s13 | 4 My plan | (creator) | What needs to happen: wait → test → measure → 2 clients → act |
+| s11b | 4 My plan | (creator) | Runs 24/7, built for the long run; monitor heat, internet, workload |
+| s12 | 4 My plan | (creator) | Four unknowns: volume (3.34B tokens / $34.79, mostly Flash → break-even ≈ 56B/mo), AMD speed, model fit, clients |
+| s13 | 4 My plan | (creator) | Hybrid: cloud reasoning + local everyday work, Jev (routing layer) routes 300 bots; card ladder 1 → 3 → 5 → 7, each step after 2 clients or bots doing meaningful work |
 | s14 | Recap | – | 4 takeaways + comment question |
 | s15 | CTA | – | Delivery Pilot on Skool |
 
@@ -49,7 +52,7 @@ Core message (§0): AI raises the bar, so build with it and learn to fix it. It 
 
 See `perf/claims.json` → `/claims.html`. Claims 1–7 are reported by the source and are **pending** re-check against its workings page and Artificial Analysis. Claim 8 is the creator's own plan ([local-ai-setup-plan](https://github.com/rifaterdemsahin/local-ai-setup-plan)).
 
-**Open question for the creator:** the plan dashboard notes that the DeepInfra bill was $34.79 for 3.34B tokens, mostly Flash-class models. That conflicts with the "~20M tokens/mo" estimate used in s12. Which figure should the video use?
+**Resolved in draft-v4:** s12 uses the DeepInfra bill ($34.79 for 3.34B tokens, mostly Flash; break-even ≈ 56B/mo at that price), per the creator. The bill's period isn't stated on the dashboard, so the line says "my last DeepInfra bill".
 
 ## 6. ASR fixes
 
