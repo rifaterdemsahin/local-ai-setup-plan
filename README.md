@@ -25,7 +25,8 @@ A decision dashboard for one question: should AI workloads move from cloud subsc
 | 🎙️ Video script (scene diffs, 🎞️ screenplay view) | https://rifaterdemsahin.github.io/local-ai-setup-plan/video/script.html?view=play |
 | 🎬 AI Studio feedback on the script | https://rifaterdemsahin.github.io/local-ai-setup-plan/video/ai-studio-feedback.html |
 | 🩺 Video sanity check + recommendations | https://rifaterdemsahin.github.io/local-ai-setup-plan/video/sanity.html |
-| 🎞️ Draft MP4 (draft-v4, 4:57) | https://rifaterdemsahin.github.io/local-ai-setup-plan/video/renders/draft-v4.mp4 |
+| 🎞️ Draft MP4 (draft-v5, 4:54) | https://rifaterdemsahin.github.io/local-ai-setup-plan/video/renders/draft-v5.mp4 |
+| 🎞️ Video B-roll plan + created B-roll | https://rifaterdemsahin.github.io/local-ai-setup-plan/video/broll.html |
 
 ## 🎯 Objective & Key Results
 
