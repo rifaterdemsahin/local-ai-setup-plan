@@ -1,5 +1,5 @@
 {
- "current": "draft-v5",
+ "current": "draft-v6",
  "stage": 1,
  "stages": [
   {
@@ -52,6 +52,19 @@
   }
  ],
  "versions": [
+  {
+   "id": "draft-v6",
+   "date": "2026-11-30",
+   "runtime": "4:54",
+   "mp4": "renders/draft-v6.mp4",
+   "scenes": "renders/draft-v6.scenes.json",
+   "vo": "renders/draft-v6.vo.json",
+   "changes": [
+    "Canva B-roll placed (no script change): s02 icon trio opens full-frame then dims under the gap cards; s04 scoreboard texture; s08 hybrid-routing motif behind opaque Jev cards; s10 buyer's-guide illustration beside the receipt; s11b illustrative rig strip next to 24/7",
+    "Kickers always on top of full-frame B-roll",
+    "/broll.html: 'Why buy Canva + why hybrid' card; MASTER_SPEC §10a hybrid rule + placement patterns"
+   ]
+  },
   {
    "id": "draft-v5",
    "date": "2026-11-30",

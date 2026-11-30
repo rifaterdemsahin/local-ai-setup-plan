@@ -171,3 +171,6 @@ svg{overflow:visible}
 /* local-ai-vs-claude v4: real rig photo (Ken Burns) behind s11 (media kind "bg") */
 #s11.scene{background-color:transparent;background-image:none}
 #s11 .stats .st p{color:#EAF2F5}
+
+/* local-ai-vs-claude v6: kickers stay above full-frame Canva B-roll */
+.scene .kick{z-index:3}
