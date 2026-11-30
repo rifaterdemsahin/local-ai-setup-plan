@@ -130,7 +130,7 @@ S.append(dict(id="s08", dark=True, rule=2, kick="TOO MANY NUMBERS?", html="""
 <div class="card hl" style="left:700px;top:770px;width:1124px;height:120px;background:rgba(255,255,255,.05);padding:26px 34px;border-color:#0BB5A4">
   <div style="font:800 40px Outfit,sans-serif;color:#EAF2F5">🖥️ Everyday work → <span style="color:#0BB5A4">local rig</span></div></div>
 """, anims=[(".q1", "rise", "w:fast", None), (".q2", "rise", "w:hybrid", None), (".hj", "pop", "w:jev", None),
-            (".hc", "riseX", "w:hard", None), (".hl", "riseX", "w:everyday", None)]))
+            (".hc", "riseX", "w:sends", None), (".hl", "riseX", "w:hard", None)]))
 
 # 09 ── PART 3 BUDGET (paper) ────────────────────────────────────────────────
 S.append(dict(id="s09", dark=False, rule=3, kick="% OF OPUS 5.5 ON THE INDEX", html=rule_banner(3, "The budget 💷") + """
