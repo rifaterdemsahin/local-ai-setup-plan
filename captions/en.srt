@@ -323,209 +323,237 @@ And a Claude plan for long agent jobs across
 a codebase.
 
 82
-00:03:00,170 --> 00:03:01,051
+00:03:00,158 --> 00:03:01,064
 Part four:
 
 83
-00:03:01,075 --> 00:03:01,968
+00:03:01,064 --> 00:03:01,945
 my plan.
 
 84
-00:03:02,259 --> 00:03:04,349
+00:03:02,236 --> 00:03:04,268
 I already pay four hundred and fifty pounds
 
 85
-00:03:04,349 --> 00:03:05,963
+00:03:04,268 --> 00:03:05,892
 a month for a storage unit,
 
 86
-00:03:05,963 --> 00:03:07,773
+00:03:05,951 --> 00:03:07,808
 with free electricity for now.
 
 87
-00:03:08,064 --> 00:03:10,455
+00:03:08,262 --> 00:03:10,594
 They could ask me to leave if the bill climbs,
 
 88
-00:03:10,479 --> 00:03:12,487
+00:03:10,619 --> 00:03:12,615
 but I could do worse at that price.
 
 89
-00:03:12,941 --> 00:03:14,275
-The rig runs there:
+00:03:13,068 --> 00:03:15,018
+For starters, you need a motherboard:
 
 90
-00:03:14,450 --> 00:03:16,969
-a Threadripper Pro thirty nine ninety five
+00:03:15,147 --> 00:03:18,003
+mine is a WRX80 board with a Threadripper
 
 91
-00:03:16,969 --> 00:03:19,895
-WX, starting with one Radeon sixty nine
+00:03:18,003 --> 00:03:20,684
+Pro thirty nine ninety five WX.
 
 92
-00:03:19,895 --> 00:03:20,916
-hundred XT.
+00:03:20,975 --> 00:03:22,391
+Then the graphics cards,
 
 93
-00:03:22,466 --> 00:03:24,150
-This machine runs around the clock,
+00:03:22,391 --> 00:03:24,620
+starting with one Radeon sixty nine hundred
 
 94
-00:03:24,150 --> 00:03:25,915
-and I am building it for the long run,
+00:03:24,620 --> 00:03:25,455
+XT.
 
 95
-00:03:25,915 --> 00:03:27,829
-because agents are here to stay.
+00:03:27,046 --> 00:03:28,730
+This machine runs around the clock,
 
 96
-00:03:28,376 --> 00:03:30,314
-So the real job is operations:
+00:03:28,730 --> 00:03:30,495
+and I am building it for the long run,
 
 97
-00:03:30,338 --> 00:03:33,043
-heat, internet and workload are what I monitor,
+00:03:30,495 --> 00:03:32,409
+because agents are here to stay.
 
 98
-00:03:33,043 --> 00:03:34,052
-every day.
+00:03:32,956 --> 00:03:34,894
+So the real job is operations:
 
 99
-00:03:35,566 --> 00:03:36,819
-Four unknowns.
+00:03:34,918 --> 00:03:37,623
+heat, internet and workload are what I monitor,
 
 100
-00:03:37,111 --> 00:03:37,772
-Volume:
+00:03:37,623 --> 00:03:38,632
+every day.
 
 101
-00:03:37,772 --> 00:03:40,523
-three point three billion tokens on DeepInfra,
+00:03:40,146 --> 00:03:41,399
+Four unknowns.
 
 102
-00:03:40,547 --> 00:03:43,135
-mostly DeepSeek, for thirty five dollars,
+00:03:41,691 --> 00:03:42,352
+Volume:
 
 103
-00:03:43,229 --> 00:03:45,539
-so the rig only breaks even near fifty six
+00:03:42,352 --> 00:03:45,103
+three point three billion tokens on DeepInfra,
 
 104
-00:03:45,539 --> 00:03:46,607
-billion a month.
+00:03:45,127 --> 00:03:47,715
+mostly DeepSeek, for thirty five dollars,
 
 105
-00:03:47,060 --> 00:03:48,812
-Real AMD speed.
+00:03:47,809 --> 00:03:50,119
+so the rig only breaks even near fifty six
 
 106
-00:03:48,871 --> 00:03:51,124
-How many models can run at once in one hundred
+00:03:50,119 --> 00:03:51,187
+billion a month.
 
 107
-00:03:51,124 --> 00:03:53,272
-and twelve gigabytes, and does that make
+00:03:51,640 --> 00:03:53,392
+Real AMD speed.
 
 108
-00:03:53,272 --> 00:03:53,921
-sense?
+00:03:53,451 --> 00:03:55,704
+How many models can run at once in one hundred
 
 109
-00:03:54,096 --> 00:03:56,047
-And will clients pay for bots enough to
+00:03:55,704 --> 00:03:57,852
+and twelve gigabytes, and does that make
 
 110
-00:03:56,047 --> 00:03:57,636
-cover storage and hardware?
+00:03:57,852 --> 00:03:58,501
+sense?
 
 111
-00:03:59,220 --> 00:04:00,867
-So here is what needs to happen.
+00:03:58,676 --> 00:04:00,627
+And will clients pay for bots enough to
 
 112
-00:04:01,228 --> 00:04:03,504
-Jev routes each of my three hundred bots,
+00:04:00,627 --> 00:04:02,216
+cover storage and hardware?
 
 113
-00:04:03,504 --> 00:04:04,780
-cloud or local.
+00:04:03,800 --> 00:04:05,447
+So here is what needs to happen.
 
 114
-00:04:05,071 --> 00:04:06,974
-Cards come one step at a time:
+00:04:05,808 --> 00:04:08,084
+Jev routes each of my three hundred bots,
 
 115
-00:04:07,068 --> 00:04:09,134
-one, three, five, then seven,
+00:04:08,084 --> 00:04:09,360
+cloud or local.
 
 116
-00:04:09,193 --> 00:04:11,595
-each unlocked by two signed clients,
+00:04:09,651 --> 00:04:11,554
+Cards come one step at a time:
 
 117
-00:04:11,654 --> 00:04:13,603
-or bots doing meaningful work.
+00:04:11,648 --> 00:04:13,714
+one, three, five, then seven,
 
 118
-00:04:15,176 --> 00:04:16,023
-Recap.
+00:04:13,773 --> 00:04:16,175
+each unlocked by two signed clients,
 
 119
-00:04:16,570 --> 00:04:18,985
-Local AI is about eighteen months behind
+00:04:16,234 --> 00:04:18,183
+or bots doing meaningful work.
 
 120
-00:04:18,985 --> 00:04:21,526
-on coding, and already wins on speed.
+00:04:19,745 --> 00:04:20,151
+One:
 
 121
-00:04:21,655 --> 00:04:23,279
-Smarts cost memory.
+00:04:20,151 --> 00:04:22,775
+local AI codes like Claude did about eighteen
 
 122
-00:04:23,733 --> 00:04:26,473
-Running AI reliably on premise is hard,
+00:04:22,775 --> 00:04:23,610
+months ago.
 
 123
-00:04:26,473 --> 00:04:27,749
-so no big bang:
+00:04:23,843 --> 00:04:24,354
+Two:
 
 124
-00:04:27,982 --> 00:04:30,246
-small build ups, adapting as models and
+00:04:24,354 --> 00:04:25,386
+it is faster.
 
 125
-00:04:30,246 --> 00:04:31,488
-cards change.
+00:04:25,747 --> 00:04:26,339
+Three:
 
 126
-00:04:31,721 --> 00:04:33,774
-Build with it, and learn to fix it.
+00:04:26,339 --> 00:04:28,127
+smarter models need more memory,
 
 127
-00:04:34,135 --> 00:04:35,736
-Would you run AI at home?
+00:04:28,127 --> 00:04:29,717
+and memory costs money.
 
 128
-00:04:35,737 --> 00:04:36,955
-Tell me in the comments.
+00:04:30,171 --> 00:04:30,797
+Four:
 
 129
-00:04:38,845 --> 00:04:41,039
-If you want to build and fix AI systems
+00:04:30,821 --> 00:04:32,226
+I accept the unknowns,
 
 130
-00:04:41,039 --> 00:04:43,733
-with us, join Delivery Pilot on Skool,
+00:04:32,226 --> 00:04:34,606
+and build in small steps as models and cards
 
 131
-00:04:43,733 --> 00:04:44,916
-free for students.
+00:04:34,606 --> 00:04:35,383
+change.
 
 132
-00:04:44,917 --> 00:04:46,518
-The link is in the description.
+00:04:35,674 --> 00:04:37,577
+Build with it, and learn to fix it.
 
 133
-00:04:46,612 --> 00:04:47,853
+00:04:37,868 --> 00:04:39,528
+Would you run AI on premise,
+
+134
+00:04:39,528 --> 00:04:40,445
+or at home?
+
+135
+00:04:40,538 --> 00:04:41,826
+Tell me in the comments.
+
+136
+00:04:43,375 --> 00:04:45,569
+If you want to build and fix AI systems
+
+137
+00:04:45,569 --> 00:04:48,263
+with us, join Delivery Pilot on Skool,
+
+138
+00:04:48,263 --> 00:04:49,446
+free for students.
+
+139
+00:04:49,447 --> 00:04:51,048
+The link is in the description.
+
+140
+00:04:51,142 --> 00:04:52,383
 See you in the cockpit.
