@@ -1,12 +1,12 @@
 {
  "verdict": "CHECK",
  "counts": {
-  "pass": 27,
-  "warn": 3,
+  "pass": 26,
+  "warn": 4,
   "fail": 0,
   "info": 1
  },
- "estimated_runtime": 294.5,
+ "estimated_runtime": 291.9,
  "proposal": false,
  "checks": [
   {
@@ -69,14 +69,14 @@
    "group": "Runtime",
    "name": "Estimated runtime ≤ 5:00",
    "status": "pass",
-   "detail": "≈ 4:54.5 (from measured voice)",
+   "detail": "≈ 4:51.9 (from measured voice)",
    "fix": "Cut words: about 2.5 words = 1 s."
   },
   {
    "group": "Runtime",
    "name": "Headroom under the cap",
    "status": "warn",
-   "detail": "only 6 s left",
+   "detail": "only 8 s left",
    "fix": "Any new line needs a cut elsewhere."
   },
   {
@@ -123,23 +123,23 @@
   },
   {
    "group": "Build",
-   "name": "Latest render draft-v6.mp4 matches the composition length",
+   "name": "Latest render draft-v7.mp4 matches the composition length",
    "status": "pass",
-   "detail": "MP4 294.5 s · composition 294.5 s",
+   "detail": "MP4 292.0 s · composition 291.9 s",
    "fix": ""
   },
   {
    "group": "Build",
    "name": "Latest render ≤ 5:00",
    "status": "pass",
-   "detail": "4:54.5",
+   "detail": "4:52.0",
    "fix": ""
   },
   {
    "group": "Build",
    "name": "Loudness ≈ −22 dB mean",
-   "status": "pass",
-   "detail": "-22.0 dB",
+   "status": "warn",
+   "detail": "-19.6 dB",
    "fix": "VO_VOL in build_composition.py (§5)."
   },
   {
@@ -167,21 +167,21 @@
    "group": "Money",
    "name": "No spend cap before the spend gate",
    "status": "pass",
-   "detail": "stage 1 · cap None",
+   "detail": "stage 3 · cap 3.0",
    "fix": "Keep \"cap\": null in Phase 1 (§8.5)."
   },
   {
    "group": "Money",
    "name": "No paid calls in Phase 1",
    "status": "pass",
-   "detail": "0 fal calls logged",
+   "detail": "20 fal calls logged",
    "fix": ""
   },
   {
    "group": "Process",
    "name": "Telemetry logged (perf/stages.json)",
    "status": "pass",
-   "detail": "4 rounds logged",
+   "detail": "6 rounds logged",
    "fix": "Append each round (§0b)."
   },
   {
@@ -223,7 +223,7 @@
    "group": "Delivery",
    "name": "Working tree committed",
    "status": "info",
-   "detail": "23 uncommitted paths",
+   "detail": "74 uncommitted paths",
    "fix": ""
   }
  ],

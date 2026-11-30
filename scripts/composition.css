@@ -174,3 +174,7 @@ svg{overflow:visible}
 
 /* local-ai-vs-claude v6: kickers stay above full-frame Canva B-roll */
 .scene .kick{z-index:3}
+
+/* local-ai-vs-claude paid build: hero footage behind s01 (Kling) and s15 (reused cockpit) */
+#s01.scene,#s15.scene{background-color:transparent;background-image:none}
+#s15 .cta{background:rgba(10,16,32,.86);box-shadow:0 30px 80px rgba(0,0,0,.6)}

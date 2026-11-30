@@ -1,10 +1,21 @@
 [
- {"id": "s01", "seconds": "5",
-  "image_prompt": "cinematic wide photograph of a modern glass skyscraper office floor at night, rows of empty ergonomic desks with glowing teal and burnt-orange data charts on ultra-wide monitors, deep navy shadows, moody atmospheric lighting, calm and serious documentary still, 16:9, no people, no text, no logos",
-  "video_prompt": "very slow smooth camera push forward down the dark office aisle, monitor light reflecting softly on the glass and desks, calm cinematic motion, no people"},
- {"id": "s09", "seconds": "5",
-  "image_prompt": "cinematic photograph of an empty dark studio room at night illuminated by a single glowing ultra-wide monitor and a warm amber desk lamp, an empty chair facing the screen, deep navy shadows with subtle teal rim lighting, quiet contemplative documentary still, 16:9, no people, no text, no logos",
-  "video_prompt": "slow gentle camera drift toward the glowing desk and empty chair, soft light flicker on the desk surface, calm atmospheric motion, no people"},
- {"id": "s16", "seconds": "10", "reuse": "../november-2026-last-video/assets/media/s09.mp4",
-  "note": "cockpit above clouds at dusk, Kling v2.1 standard, paid in november-2026-last-video; reused free"}
+ {
+  "id": "s01",
+  "seconds": "5",
+  "image_prompt": "cinematic close-up photograph of a single used gaming graphics card with three fans lying on a dark wooden desk at night, soft teal rim light on the heatsink, warm orange bokeh of a desk lamp far behind, deep navy shadows, moody documentary still, 16:9, no people, no text, no logos, no brand names",
+  "video_prompt": "very slow smooth camera push in toward the graphics card, the fans begin to spin slowly, soft light shimmer on the heatsink, calm cinematic motion, no people, no text"
+ },
+ {
+  "id": "s11",
+  "seconds": "5",
+  "own_photo": "assets/media/src/rig.jpg",
+  "video_prompt": "slow gentle camera push into the open-air steel GPU rig frame, subtle dust motes in the air, soft light moving across the metal rails, calm documentary motion, no people, no text",
+  "note": "creator's own rig photo animated (no still generated)"
+ },
+ {
+  "id": "s15",
+  "seconds": "10",
+  "reuse": "../november-2026-last-video/assets/media/s09.mp4",
+  "note": "cockpit above clouds at dusk, paid in november-2026-last-video; reused free"
+ }
 ]

@@ -1,0 +1,531 @@
+1
+00:00:00,446 --> 00:00:03,186
+A used graphics card now runs a coding model
+
+2
+00:00:03,186 --> 00:00:04,998
+that matches Claude from eighteen months
+
+3
+00:00:04,998 --> 00:00:05,624
+ago.
+
+4
+00:00:05,857 --> 00:00:07,981
+But a twenty two thousand dollar Mac still
+
+5
+00:00:07,981 --> 00:00:10,198
+scores below Claude's cheapest model.
+
+6
+00:00:10,559 --> 00:00:12,556
+I am running these numbers to decide which
+
+7
+00:00:12,556 --> 00:00:14,669
+of my three hundred bots can move off Claude
+
+8
+00:00:14,669 --> 00:00:15,945
+onto my own rig.
+
+9
+00:00:17,570 --> 00:00:19,635
+The honest answer is three gaps:
+
+10
+00:00:19,694 --> 00:00:21,667
+coding, reasoning and speed.
+
+11
+00:00:22,121 --> 00:00:24,372
+AI is raising the bar for all of us,
+
+12
+00:00:24,373 --> 00:00:26,010
+so we need to build with it and learn to
+
+13
+00:00:26,010 --> 00:00:26,717
+fix it.
+
+14
+00:00:27,264 --> 00:00:28,100
+Four parts:
+
+15
+00:00:28,100 --> 00:00:29,331
+the gap, the speed,
+
+16
+00:00:29,331 --> 00:00:31,176
+the budget, and my own plan.
+
+17
+00:00:32,760 --> 00:00:33,757
+Quick intro.
+
+18
+00:00:33,932 --> 00:00:35,534
+I am Rifat Erdem Şahin,
+
+19
+00:00:35,534 --> 00:00:36,880
+based in the UK.
+
+20
+00:00:37,171 --> 00:00:38,681
+I have worked with IBM,
+
+21
+00:00:38,681 --> 00:00:41,456
+Microsoft, Goldman Sachs, Accenture and
+
+22
+00:00:41,456 --> 00:00:44,021
+Capgemini, and I help people build and fix
+
+23
+00:00:44,021 --> 00:00:45,321
+agentic systems.
+
+24
+00:00:45,774 --> 00:00:46,969
+Views are my own.
+
+25
+00:00:48,476 --> 00:00:49,915
+First, the scoreboard.
+
+26
+00:00:50,206 --> 00:00:52,911
+On the independent Artificial Analysis Intelligence
+
+27
+00:00:52,911 --> 00:00:56,058
+Index, Claude Opus five point five scores
+
+28
+00:00:56,058 --> 00:00:57,753
+fifty nine, and Haiku,
+
+29
+00:00:57,753 --> 00:00:59,958
+the cheapest, scores thirty six.
+
+30
+00:01:00,411 --> 00:01:02,536
+Coding is measured by the month Claude first
+
+31
+00:01:02,536 --> 00:01:05,681
+reached each local model's SWE-bench score.
+
+32
+00:01:07,270 --> 00:01:08,071
+Part one:
+
+33
+00:01:08,071 --> 00:01:08,883
+the gap.
+
+34
+00:01:09,243 --> 00:01:12,006
+A twelve gigabyte RTX thirty sixty,
+
+35
+00:01:12,099 --> 00:01:14,084
+about four hundred and sixty dollars,
+
+36
+00:01:14,108 --> 00:01:16,522
+handles free chat and small scripts.
+
+37
+00:01:16,813 --> 00:01:19,019
+A sixteen gigabyte card at eight hundred
+
+38
+00:01:19,019 --> 00:01:21,503
+dollars codes about twenty one months behind
+
+39
+00:01:21,503 --> 00:01:22,153
+Claude.
+
+40
+00:01:23,740 --> 00:01:26,758
+The sweet spot is a used RTX thirty ninety
+
+41
+00:01:26,758 --> 00:01:28,499
+with twenty four gigabytes.
+
+42
+00:01:28,860 --> 00:01:30,774
+Running Qwen three point six,
+
+43
+00:01:30,799 --> 00:01:34,048
+it scores seventy three point four on SWE-bench,
+
+44
+00:01:34,223 --> 00:01:36,801
+just past Claude Sonnet four from May twenty
+
+45
+00:01:36,801 --> 00:01:37,880
+twenty five.
+
+46
+00:01:38,241 --> 00:01:40,249
+But on reasoning, it reaches only about
+
+47
+00:01:40,249 --> 00:01:41,514
+a third of Opus.
+
+48
+00:01:43,110 --> 00:01:43,956
+Part two:
+
+49
+00:01:43,980 --> 00:01:46,336
+speed, where local already wins.
+
+50
+00:01:46,627 --> 00:01:48,694
+The used thirty ninety writes about one
+
+51
+00:01:48,694 --> 00:01:50,562
+hundred and two tokens a second,
+
+52
+00:01:50,691 --> 00:01:52,919
+close to Opus at one hundred and ten.
+
+53
+00:01:53,466 --> 00:01:56,020
+An RTX fifty ninety hits two hundred and
+
+54
+00:01:56,020 --> 00:01:58,956
+seventy one, faster than any Claude model.
+
+55
+00:02:00,496 --> 00:02:01,610
+Too many numbers?
+
+56
+00:02:01,739 --> 00:02:02,910
+Remember one thing.
+
+57
+00:02:03,202 --> 00:02:05,024
+Local AI is already fast,
+
+58
+00:02:05,024 --> 00:02:06,393
+but not yet as smart.
+
+59
+00:02:06,685 --> 00:02:08,669
+So can a hybrid make it smarter?
+
+60
+00:02:08,960 --> 00:02:10,155
+That is my bet:
+
+61
+00:02:10,330 --> 00:02:11,793
+Jev, my routing layer,
+
+62
+00:02:11,793 --> 00:02:13,941
+sends the hard thinking to Claude and keeps
+
+63
+00:02:13,941 --> 00:02:15,647
+the everyday work local.
+
+64
+00:02:17,280 --> 00:02:18,092
+Part three:
+
+65
+00:02:18,092 --> 00:02:18,985
+the budget.
+
+66
+00:02:19,532 --> 00:02:21,343
+A one hundred and twenty eight gigabyte
+
+67
+00:02:21,343 --> 00:02:23,781
+mini PC, about three and a half thousand
+
+68
+00:02:23,781 --> 00:02:26,741
+dollars, reaches forty nine percent of Opus.
+
+69
+00:02:27,032 --> 00:02:29,307
+A twenty two thousand dollar Mac Studio
+
+70
+00:02:29,331 --> 00:02:31,943
+with five hundred and twelve gigabytes scores
+
+71
+00:02:31,943 --> 00:02:33,997
+thirty three, below Haiku.
+
+72
+00:02:34,288 --> 00:02:36,772
+The open model closest to Claude needs about
+
+73
+00:02:36,772 --> 00:02:38,490
+one point four terabytes.
+
+74
+00:02:40,058 --> 00:02:41,311
+So who buys what?
+
+75
+00:02:41,672 --> 00:02:44,051
+A twelve gigabyte card for free chat.
+
+76
+00:02:44,226 --> 00:02:46,744
+A used thirty ninety for daily coding.
+
+77
+00:02:47,036 --> 00:02:48,986
+A dedicated one hundred and twenty eight
+
+78
+00:02:48,986 --> 00:02:52,632
+gigabyte AI box, like an EVO-X2 or an NVIDIA
+
+79
+00:02:52,632 --> 00:02:54,918
+Spark, for half of Claude's smarts.
+
+80
+00:02:55,279 --> 00:02:57,694
+And a Claude plan for long agent jobs across
+
+81
+00:02:57,694 --> 00:02:58,610
+a codebase.
+
+82
+00:03:00,170 --> 00:03:01,051
+Part four:
+
+83
+00:03:01,075 --> 00:03:01,968
+my plan.
+
+84
+00:03:02,259 --> 00:03:04,349
+I already pay four hundred and fifty pounds
+
+85
+00:03:04,349 --> 00:03:05,963
+a month for a storage unit,
+
+86
+00:03:05,963 --> 00:03:07,773
+with free electricity for now.
+
+87
+00:03:08,064 --> 00:03:10,455
+They could ask me to leave if the bill climbs,
+
+88
+00:03:10,479 --> 00:03:12,487
+but I could do worse at that price.
+
+89
+00:03:12,941 --> 00:03:14,275
+The rig runs there:
+
+90
+00:03:14,450 --> 00:03:16,969
+a Threadripper Pro thirty nine ninety five
+
+91
+00:03:16,969 --> 00:03:19,895
+WX, starting with one Radeon sixty nine
+
+92
+00:03:19,895 --> 00:03:20,916
+hundred XT.
+
+93
+00:03:22,466 --> 00:03:24,150
+This machine runs around the clock,
+
+94
+00:03:24,150 --> 00:03:25,915
+and I am building it for the long run,
+
+95
+00:03:25,915 --> 00:03:27,829
+because agents are here to stay.
+
+96
+00:03:28,376 --> 00:03:30,314
+So the real job is operations:
+
+97
+00:03:30,338 --> 00:03:33,043
+heat, internet and workload are what I monitor,
+
+98
+00:03:33,043 --> 00:03:34,052
+every day.
+
+99
+00:03:35,566 --> 00:03:36,819
+Four unknowns.
+
+100
+00:03:37,111 --> 00:03:37,772
+Volume:
+
+101
+00:03:37,772 --> 00:03:40,523
+three point three billion tokens on DeepInfra,
+
+102
+00:03:40,547 --> 00:03:43,135
+mostly DeepSeek, for thirty five dollars,
+
+103
+00:03:43,229 --> 00:03:45,539
+so the rig only breaks even near fifty six
+
+104
+00:03:45,539 --> 00:03:46,607
+billion a month.
+
+105
+00:03:47,060 --> 00:03:48,812
+Real AMD speed.
+
+106
+00:03:48,871 --> 00:03:51,124
+How many models can run at once in one hundred
+
+107
+00:03:51,124 --> 00:03:53,272
+and twelve gigabytes, and does that make
+
+108
+00:03:53,272 --> 00:03:53,921
+sense?
+
+109
+00:03:54,096 --> 00:03:56,047
+And will clients pay for bots enough to
+
+110
+00:03:56,047 --> 00:03:57,636
+cover storage and hardware?
+
+111
+00:03:59,220 --> 00:04:00,867
+So here is what needs to happen.
+
+112
+00:04:01,228 --> 00:04:03,504
+Jev routes each of my three hundred bots,
+
+113
+00:04:03,504 --> 00:04:04,780
+cloud or local.
+
+114
+00:04:05,071 --> 00:04:06,974
+Cards come one step at a time:
+
+115
+00:04:07,068 --> 00:04:09,134
+one, three, five, then seven,
+
+116
+00:04:09,193 --> 00:04:11,595
+each unlocked by two signed clients,
+
+117
+00:04:11,654 --> 00:04:13,603
+or bots doing meaningful work.
+
+118
+00:04:15,176 --> 00:04:16,023
+Recap.
+
+119
+00:04:16,570 --> 00:04:18,985
+Local AI is about eighteen months behind
+
+120
+00:04:18,985 --> 00:04:21,526
+on coding, and already wins on speed.
+
+121
+00:04:21,655 --> 00:04:23,279
+Smarts cost memory.
+
+122
+00:04:23,733 --> 00:04:26,473
+Running AI reliably on premise is hard,
+
+123
+00:04:26,473 --> 00:04:27,749
+so no big bang:
+
+124
+00:04:27,982 --> 00:04:30,246
+small build ups, adapting as models and
+
+125
+00:04:30,246 --> 00:04:31,488
+cards change.
+
+126
+00:04:31,721 --> 00:04:33,774
+Build with it, and learn to fix it.
+
+127
+00:04:34,135 --> 00:04:35,736
+Would you run AI at home?
+
+128
+00:04:35,737 --> 00:04:36,955
+Tell me in the comments.
+
+129
+00:04:38,845 --> 00:04:41,039
+If you want to build and fix AI systems
+
+130
+00:04:41,039 --> 00:04:43,733
+with us, join Delivery Pilot on Skool,
+
+131
+00:04:43,733 --> 00:04:44,916
+free for students.
+
+132
+00:04:44,917 --> 00:04:46,518
+The link is in the description.
+
+133
+00:04:46,612 --> 00:04:47,853
+See you in the cockpit.
