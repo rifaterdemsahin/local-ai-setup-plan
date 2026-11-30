@@ -1,7 +1,7 @@
 {
  "verdict": "CHECK",
  "counts": {
-  "pass": 25,
+  "pass": 26,
   "warn": 4,
   "fail": 0,
   "info": 2
@@ -15,6 +15,13 @@
    "status": "pass",
    "detail": "115,353 views ÷ 5,540 subs = 20.8× · checked 2026-11-30T00:01:47Z",
    "fix": "Stop: pick a video that outperformed its channel (youtube-research Outlier Scout)."
+  },
+  {
+   "group": "Delivery",
+   "name": "YouTube description blocks (MASTER_SPEC §18.1)",
+   "status": "pass",
+   "detail": "chapters · sources · credit · image credits · made with AI · version (draft-v10)",
+   "fix": "Run make_youtube_meta.py, then publish_youtube.py update <id> --go."
   },
   {
    "group": "Script",
@@ -146,7 +153,7 @@
    "group": "Build",
    "name": "Last hyperframes check",
    "status": "pass",
-   "detail": "0 errors · 0.2 h ago",
+   "detail": "0 errors · 0.3 h ago",
    "fix": "node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs check"
   },
   {
@@ -223,7 +230,7 @@
    "group": "Delivery",
    "name": "Working tree committed",
    "status": "info",
-   "detail": "27 uncommitted paths",
+   "detail": "8 uncommitted paths",
    "fix": ""
   }
  ],

@@ -53,6 +53,16 @@ else:
 # ── 1 · Script rules (MASTER_SPEC §4)
 n = len(vo)
 lo, hi = SC["scenes"]
+_yt = (root / "youtube.json")
+if _yt.exists():
+    _d = json.load(open(_yt)).get("description", "")
+    _need = ["⏱️ Chapters", "📚 Sources (figures as published by the source", "🎬 Credit:", "🖼️ Image credits", "🤖 Made with AI:", "🔁 Version:"]
+    _miss = [h for h in _need if h not in _d]
+    _cur = json.load(open(root / "versions.json")).get("current", "") if (root / "versions.json").exists() else ""
+    if _cur and f"Version: {_cur}," not in _d: _miss.append(f"version line for {_cur}")
+    add("Delivery", "YouTube description blocks (MASTER_SPEC §18.1)", "pass" if not _miss else "warn",
+        "missing: " + ", ".join(_miss) if _miss else "chapters · sources · credit · image credits · made with AI · version (" + _cur + ")",
+        "Run make_youtube_meta.py, then publish_youtube.py update <id> --go.")
 add("Script", f"Scene count {lo}–{hi}", "pass" if lo <= n <= hi else "warn", f"{n} scenes", "Merge or split scenes (§4 rule 1).")
 wl, wh = SC["words"]
 odd = [f'{s["id"]} ({len(s["text"].split())}w)' for s in vo if not wl <= len(s["text"].split()) <= wh]

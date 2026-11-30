@@ -34,6 +34,14 @@ SOURCES = [
     ("Kimi K3 model card (2.8T parameters)", "https://huggingface.co/moonshotai/Kimi-K3"),
     ("MacRumors: Mac Studio M5 Ultra 512GB", "https://macrumors.com/2026/10/28/mac-studio-m5-ultra-512gb-ram/"),
 ]
+# 🔁 which iteration this upload is (MASTER_SPEC §18: every description says its version)
+_V = json.load(open(root / "versions.json"))
+_cur = next(v for v in _V["versions"] if v["id"] == _V["current"])
+_n = int(_cur["id"].rsplit("v", 1)[1])
+_ord = lambda n: f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+import datetime as _dt
+VERSION_LINE = (f"🔁 Version: {_cur['id']}, the {_ord(_n)} iteration ({_dt.date.fromisoformat(_cur['date']).strftime('%-d %b %Y')}, {_cur.get('runtime', '')}). "
+                f"What changed in every version: https://rifaterdemsahin.github.io/local-ai-setup-plan/video/script.html")
 sc = json.load(open(root / "scenes.json"))
 mmss = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"
 ch = [f"{mmss(s['start'])} {CHAPTERS[s['id']]}" for s in sc["scenes"] if s["id"] in CHAPTERS]
@@ -61,7 +69,8 @@ My DeepInfra figures are my current bot usage (mostly DeepSeek V4.1 Flash 1017);
 🖼️ Image credits (modified: restyled with FLUX.2-klein): GPU photo by PantheraLeo1359531, CC BY 4.0; Mac Studio by KKPCW, CC BY-SA 4.0; mini PC by Nemo bis, CC BY-SA 3.0, all via Wikimedia Commons. The rig photo is my own.
 
 🤖 Made with AI: narration voice (ElevenLabs), background music (CassetteAI), the hook and rig motion (Nano Banana 2 + Kling) and concept illustrations (Canva AI) are AI-generated. Charts and animations are built in HyperFrames.
-"""
+
+""" + VERSION_LINE + "\n"
 tags = ["local AI", "Claude", "local LLM", "RTX 3090", "RTX 5090", "Mac Studio", "AI hardware", "self-hosted AI", "hybrid AI",
         "AI agents", "Qwen", "DeepSeek", "Threadripper", "GPU rig", "build with AI", "Delivery Pilot", "Rifat Erdem Sahin"]
 (root / "youtube.json").write_text(json.dumps({"title": TITLE, "description": desc, "tags": tags, "categoryId": "27",
