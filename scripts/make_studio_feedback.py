@@ -72,7 +72,7 @@ ul.tl li{{display:flex;justify-content:space-between;align-items:center;gap:8px;
 @media (max-width:760px){{.row,.tcols{{grid-template-columns:1fr}}}}
 </style></head><body>
 <header><div class="brand">🎬 AI Studio Feedback · {E(TITLE)}</div>
-<div class="links"><a href="review.html">📝 Review</a><a href="player.html">▶️ Player</a><a href="script.html">🎙️ Script</a><a class="on" href="ai-studio-feedback.html">🎬 AI Studio</a><a href="pipeline.html">🛤️ Pipeline</a><a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a><a href="cost.html">💸 Cost</a></div></header>
+<div class="links"><a href="review.html">📝 Review</a><a href="player.html">▶️ Player</a><a href="script.html">🎙️ Script</a><a class="on" href="ai-studio-feedback.html">🎬 AI Studio</a><a href="broll.html">🎞️ B-roll</a><a href="pipeline.html">🛤️ Pipeline</a><a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a><a href="cost.html">💸 Cost</a></div></header>
 <main>
 <div><h1>🎬 AI Studio feedback</h1>
 <p class="lead">🤖 {E(D.get("source", ""))} · 📄 reviewed {E(D.get("reviewed_version", ""))} · 📅 {E(D.get("received", ""))}</p></div>

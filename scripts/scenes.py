@@ -83,12 +83,12 @@ S.append(dict(id="s04", dark=False, rule=0, kick="ARTIFICIAL ANALYSIS INTELLIGEN
 
 # 05 ── PART 1 GAP: cheap cards (paper) ──────────────────────────────────────
 S.append(dict(id="s05", dark=False, rule=1, kick="ENTRY CARDS · US STREET PRICES, NOV 2026", html=rule_banner(1, "The gap 📏") + """
-<div class="receipt rc" style="left:96px;top:320px;width:1728px">
+<div class="receipt rc" style="left:96px;top:320px;width:1040px">
   <div class="mono gr" style="font-size:28px">🧾 WHAT YOUR MONEY BUYS</div>
-  <div class="line l1"><span>RTX 3060 · 12GB · <span class="tl">free chat + small scripts</span></span><b>$460</b></div>
-  <div class="line l2"><span>RTX 5060 Ti · 16GB · <span class="or">≈ 21 months behind Claude</span></span><b>$800</b></div>
+  <div class="line l1"><span>RTX 3060 · 12GB<br><span class="tl" style="font-size:28px">free chat + small scripts</span></span><b>$460</b></div>
+  <div class="line l2"><span>RTX 5060 Ti · 16GB<br><span class="or" style="font-size:28px">≈ 21 months behind Claude</span></span><b>$800</b></div>
 </div>
-""", anims=[(".rc", "rise", "w:twelve", None), (".l1", "riseX", "w:thirty", None), (".l2", "riseX", "w:sixteen", None)]))
+""" + '<img class="gpu" src="assets/broll/gpu.png" style="position:absolute;left:1184px;top:320px;width:640px;height:480px;object-fit:cover;border-radius:24px;box-shadow:0 24px 60px rgba(14,22,38,.18)">', anims=[(".rc", "rise", "w:twelve", None), (".gpu", "riseX", "w:gap", None), (".l1", "riseX", "w:thirty", None), (".l2", "riseX", "w:sixteen", None)]))
 
 # 06 ── PART 1 GAP: the used 3090 (paper) ────────────────────────────────────
 S.append(dict(id="s06", dark=False, rule=1, kick="SWE-BENCH VERIFIED", html="""
@@ -110,32 +110,40 @@ S.append(dict(id="s06", dark=False, rule=1, kick="SWE-BENCH VERIFIED", html="""
 S.append(dict(id="s07", dark=True, rule=2, kick="TOKENS PER SECOND", html=rule_banner(2, "Speed: local wins ⚡") + """
 <div class="hbars" style="left:96px;top:300px;width:1728px;gap:30px">
   <div class="row r1"><span>RTX 5090 · local</span><div style="display:flex;align-items:center;gap:24px"><div class="hb b1" style="width:1300px;height:44px;background:#0BB5A4"></div><b class="tl n1" style="font-size:52px">271</b></div></div>
-  <div class="row r2"><span>Claude Haiku 5.5</span><div style="display:flex;align-items:center;gap:24px"><div class="hb b2" style="width:1219px;height:44px;background:#9FB3BD"></div><b style="font-size:52px">254</b></div></div>
-  <div class="row r3"><span>Claude Opus 5.5</span><div style="display:flex;align-items:center;gap:24px"><div class="hb b3" style="width:528px;height:44px;background:#9FB3BD"></div><b style="font-size:52px">~110</b></div></div>
+  <div class="row r2"><span>Claude Haiku 5.5</span><div style="display:flex;align-items:center;gap:24px"><div class="hb b2" style="width:1219px;height:44px;background:#9FB3BD"></div><b class="n2" style="font-size:52px">254</b></div></div>
+  <div class="row r3"><span>Claude Opus 5.5</span><div style="display:flex;align-items:center;gap:24px"><div class="hb b3" style="width:528px;height:44px;background:#9FB3BD"></div><b class="n3" style="font-size:52px">~110</b></div></div>
   <div class="row r4"><span>Used RTX 3090 · local</span><div style="display:flex;align-items:center;gap:24px"><div class="hb b4" style="width:488px;height:44px;background:#0BB5A4"></div><b class="tl n4" style="font-size:52px">102</b></div></div>
 </div>
 """, anims=[(".b4", "growX", "w:used", None), (".n4", "count", "w:hundred", [102, "", "", 0]),
-            (".b3", "growX", "w:opus", None), (".b1", "growX", "w:fifty", None), (".n1", "count", "w:fifty", [271, "", "", 0]),
-            (".b2", "growX", "w:faster", None)]))
+            (".b3", "growX", "w:opus", None), (".n3", "fade", "w:opus", .6), (".b1", "growX", "w:fifty", None), (".n1", "count", "w:fifty", [271, "", "", 0]),
+            (".b2", "growX", "w:faster", None), (".n2", "fade", "w:faster", .6)]))
 
-# 08 ── PATTERN INTERRUPT (dark) ────────────────────────────────────────────
+# 08 ── PATTERN INTERRUPT: fast, not smart → hybrid (dark) ─────────────────────
 S.append(dict(id="s08", dark=True, rule=2, kick="TOO MANY NUMBERS?", html="""
 <div class="h center">Remember <strong>one</strong> thing.</div>
-<div class="quote q1" style="left:96px;width:1728px;max-width:none;text-align:center;top:400px;font-size:110px">⚡ Local is <strong>fast</strong>.</div>
-<div class="quote q2" style="left:96px;width:1728px;max-width:none;text-align:center;top:560px;font-size:110px">🧠 It is not yet <span style="color:#E5470E">smart</span>.</div>
-<div class="chip mem" style="left:50%;transform:translateX(-50%);top:800px">💾 Smarts = memory = price</div>
-""", anims=[(".q1", "rise", "w:fast", None), (".q2", "rise", "w:smart", None), (".mem", "pop", "w:memory", None)]))
+<div class="quote q1" style="left:96px;width:1728px;max-width:none;text-align:center;top:300px;font-size:96px">⚡ Local is <strong>fast</strong>. 🧠 Not yet <span style="color:#E5470E">smart</span>.</div>
+<div class="quote q2" style="left:96px;width:1728px;max-width:none;text-align:center;top:450px;font-size:80px">Can a <strong>hybrid</strong> make it smarter? 🤔</div>
+<div class="card hj" style="left:96px;top:640px;width:500px;height:230px;text-align:center;border-color:#0BB5A4;background:rgba(255,255,255,.05)">
+  <div style="font-size:56px">🧭</div><h3 style="color:#EAF2F5;margin:6px 0 0">Jev</h3><p style="color:#9FB3BD;font-size:28px">routing layer</p></div>
+<div class="card hc" style="left:700px;top:620px;width:1124px;height:120px;background:rgba(255,255,255,.05);padding:26px 34px">
+  <div style="font:800 40px Outfit,sans-serif;color:#EAF2F5">☁️ Hard thinking → <span style="color:#0BB5A4">Claude</span></div></div>
+<div class="card hl" style="left:700px;top:770px;width:1124px;height:120px;background:rgba(255,255,255,.05);padding:26px 34px;border-color:#0BB5A4">
+  <div style="font:800 40px Outfit,sans-serif;color:#EAF2F5">🖥️ Everyday work → <span style="color:#0BB5A4">local rig</span></div></div>
+""", anims=[(".q1", "rise", "w:fast", None), (".q2", "rise", "w:hybrid", None), (".hj", "pop", "w:jev", None),
+            (".hc", "riseX", "w:hard", None), (".hl", "riseX", "w:everyday", None)]))
 
 # 09 ── PART 3 BUDGET (paper) ────────────────────────────────────────────────
 S.append(dict(id="s09", dark=False, rule=3, kick="% OF OPUS 5.5 ON THE INDEX", html=rule_banner(3, "The budget 💷") + """
 <div class="card m1" style="left:96px;top:300px;width:820px;height:480px;border-color:#08897C">
-  <div class="mono tl" style="font-size:28px">📦 GMKTEC EVO-X2 · 128GB · $3,500</div>
+  <div class="mono tl" style="font-size:28px">📦 128GB MINI PC (EVO-X2) · $3,500</div>
   <div class="num tl c1" style="font-size:180px;margin-top:30px;line-height:1">49%</div>
+  <img src="assets/broll/mini-pc.png" style="position:absolute;right:36px;top:96px;width:260px;height:180px;object-fit:cover;border-radius:18px">
   <p>of Opus: about half of Claude's general smarts.</p>
 </div>
 <div class="card m2" style="left:1004px;top:300px;width:820px;height:480px;border-color:#E5470E">
   <div class="mono or" style="font-size:28px">🍎 MAC STUDIO · 512GB · $22,299</div>
   <div class="num or c2" style="font-size:180px;margin-top:30px;line-height:1">33</div>
+  <img src="assets/broll/mac-studio.png" style="position:absolute;right:36px;top:96px;width:260px;height:180px;object-fit:cover;border-radius:18px">
   <p>on the index: below Claude Haiku's 36.</p>
 </div>
 <div class="chip kimi" style="left:96px;top:830px">🏔️ Closest open model (Kimi K3.1 Pro, 78% of Opus) needs ~1.4 TB at 4-bit</div>
@@ -161,7 +169,7 @@ S.append(dict(id="s11", dark=True, rule=4, kick="ALREADY RUNNING", media={"kind"
   <div class="st s3"><div class="num c3" style="color:#E5470E">£450</div><p>a month: storage<br>unit (already paying)</p></div>
   <div class="st s4"><div class="num tl c4">£0</div><p>electricity<br>(for now ⚠️)</p></div>
   <div class="st s1"><div class="num tl c1" style="font-size:110px">3995WX</div><p>Threadripper Pro<br>on WRX80</p></div>
-  <div class="st s2"><div class="num tl c2">1×</div><p>Radeon 6900 XT<br>→ goal 7 cards, 112GB</p></div>
+  <div class="st s2"><div class="num tl c2">1×</div><p>Radeon 6900 XT<br>→ goal 7 cards, 112GB+</p></div>
 </div>
 <div class="chip cons" style="top:900px;left:96px;background:rgba(10,16,32,.9)">⚠️ Free power can end: a worse unit at £450 is still an option</div>
 """, anims=[(".s3", "rise", "w:fifty", None), (".s4", "rise", "w:free", None), (".cons", "fade", "w:leave", .8),
@@ -187,21 +195,21 @@ _u = lambda cls, left, top, color, label, title, body: f"""
 </div>"""
 S.append(dict(id="s12", dark=False, rule=4, kick="FOUR UNKNOWNS", html="""
 <div class="h">What I <em>don't know</em> yet. ❓</div>""" +
-    _u("u1", 96, 300, "#E5470E", "❓ 1 · VOLUME", "3.34B tokens for $34.79", "Mostly Flash: break-even ≈ 56B/mo.") +
+    _u("u1", 96, 300, "#E5470E", "❓ 1 · VOLUME", "3.34B tokens · $34.79", "DeepInfra, mostly DeepSeek: break-even ≈ 56B/mo.") +
     _u("u2", 984, 300, "#E5470E", "❓ 2 · AMD SPEED", "These benchmarks are NVIDIA", "RX 6800/6900 on ROCm: untested.") +
-    _u("u3", 96, 620, "#E5470E", "❓ 3 · MODEL FIT", "What runs in 112GB?", "And how smart is it vs Claude?") +
-    _u("u4", 984, 620, "#E5470E", "❓ 4 · CLIENTS", "Will businesses pay?", "Private email bots at £225/mo."),
-    anims=[(".u1", "pop", "w:volume", None), (".u2", "pop", "w:amd", None), (".u3", "pop", "w:fits", None), (".u4", "pop", "w:gigabytes", None)]))
+    _u("u3", 96, 620, "#E5470E", "❓ 3 · MODELS AT ONCE", "How many run in 112GB+?", "And does running several make sense?") +
+    _u("u4", 984, 620, "#E5470E", "❓ 4 · CLIENTS", "Pay for storage + hardware?", "Any bots, not just £225 email bots."),
+    anims=[(".u1", "pop", "w:volume", None), (".u2", "pop", "w:amd", None), (".u3", "pop", "w:models", None), (".u4", "pop", "w:sense", None)]))
 
 # 13 ── WHAT NEEDS TO HAPPEN: hybrid router + card ladder (paper) ──────────────
-_rungs = [("1 GPU", "16GB · now"), ("3 GPUs", "48GB"), ("5 GPUs", "80GB"), ("7 GPUs", "112GB")]
+_rungs = [("1 GPU", "16GB · now"), ("3 GPUs", "48GB+"), ("5 GPUs", "80GB+"), ("7 GPUs", "112GB+")]
 _lad = "".join(f"""
 <div class="card g{i}" style="left:{96 + i * 440}px;top:640px;width:390px;height:170px;padding:26px 30px;border-color:{'#08897C' if i == 0 else 'rgba(14,22,38,.12)'}">
   <div class="num {'tl' if i == 0 else ''}" style="font-size:64px;line-height:1">{t}</div><p style="font-size:28px;margin-top:8px">{s}</p></div>""" +
   (f'<div class="gar{i}" style="position:absolute;left:{96 + i * 440 + 396}px;top:690px;font:800 48px Outfit,sans-serif;color:#5F6A7D">→</div>' if i < 3 else "")
   for i, (t, s) in enumerate(_rungs))
 S.append(dict(id="s13", dark=False, rule=4, kick="WHAT NEEDS TO HAPPEN", html="""
-<div class="h">Go <strong>hybrid</strong>, then climb one card at a time.</div>
+<div class="h">Jev routes, then I <strong>climb one card at a time</strong>.</div>
 <div class="card bots" style="left:96px;top:290px;width:330px;height:250px;text-align:center;padding:28px">
   <div style="font-size:56px">🤖</div><div class="num" style="font-size:80px;line-height:1">300</div><p>bots</p></div>
 <div class="card jev" style="left:540px;top:310px;width:340px;height:210px;text-align:center;border-color:#08897C;padding:28px">
@@ -217,9 +225,9 @@ S.append(dict(id="s13", dark=False, rule=4, kick="WHAT NEEDS TO HAPPEN", html=""
   <div class="mono tl" style="font-size:28px">🖥️ LOCAL · EVERYDAY WORK</div><div style="font:800 40px Outfit,sans-serif;margin-top:8px">The 6900 XT rig</div></div>
 """ + _lad + """
 <div class="chip gate" style="left:96px;top:880px">🔒 Each step unlocked by 2 signed clients, or bots doing meaningful work</div>
-""", anims=[(".cloud", "rise", "w:reasoning", None), (".a2", "draw", "w:reasoning", 1.0),
-            (".local", "rise", "w:everyday", None), (".a3", "draw", "w:everyday", 1.0),
-            (".bots", "pop", "w:jev", None), (".jev", "pop", "w:routing", None), (".a1", "draw", "w:routing", .8),
+""", anims=[(".jev", "pop", "w:jev", None), (".bots", "pop", "w:hundred", None), (".a1", "draw", "w:hundred", .8),
+            (".cloud", "rise", "w:cloud", None), (".a2", "draw", "w:cloud", 1.0),
+            (".local", "rise", "w:local", None), (".a3", "draw", "w:local", 1.0),
             (".g0", "pop", "w:one#2", None), (".gar0", "fade", "w:three#2", .4), (".g1", "pop", "w:three#2", None),
             (".gar1", "fade", "w:five", .4), (".g2", "pop", "w:five", None), (".gar2", "fade", "w:seven", .4), (".g3", "pop", "w:seven", None),
             (".gate", "rise", "w:unlocked", None)]))

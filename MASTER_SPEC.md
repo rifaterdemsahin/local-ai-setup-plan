@@ -126,6 +126,7 @@ When the creator pastes a YouTube Studio **Ask Studio** review (paste the `.foun
 | Spec, feedback log | `/SPEC.md`, `/FEEDBACK.md` | every round |
 | Cost page (time and money per stage, spend vs cap, every call) | `/cost.html`, `/cost.json` | always, from the first draft |
 | **AI Studio feedback page**: YouTube Studio *Ask Studio* review of the script (paste it in), reformatted with emojis: overview, one card per note (🔍 finding · ✅ action · 💡 why · 🛠️ our take · status 📝 proposed / 🤔 your call / 🙋 needs you / ✅ applied), 🏷️ title ideas with copy buttons, 📺 channel fit, ⚠️ risk and ❓ Studio's question | `/ai-studio-feedback.html` (`perf/ai_studio_feedback.json` → `scripts/make_studio_feedback.py`) | after every Ask Studio review, in every top menu |
+| **B-roll page**: scene-by-scene shot list (keywords, orientation, duration), source per shot (📷 own · 🎨 Canva Pro · 🆓 free stock · 🖼️ Commons + Flux · ♻️ reuse · 🤖 AI), why, licensing watch-outs, status, and a gallery of every B-roll created | `/broll.html` (`perf/broll.json` → `scripts/make_broll.py`) | from the first B-roll round, in every top menu |
 | **Sanity check page**: verdict (PASS / CHECK / FAIL) + ~30 automated checks (script rules, ≤ runtime cap, voice vs script sync, word cues, late cues, build freshness, render length, loudness, claims, spend gate, secrets scan, relative links, Dockerfile sources, git) + ranked recommendations | `/sanity.html`, `/sanity.json` | always, in every top menu |
 | Claims page (content claims + sources, YouTube copyright check, link to Studio claims) | `/claims.html`, `/claims.json` | always; YouTube check after upload |
 | **Pipeline page**: every step from research to the A/B test, done / scheduled / remaining, with links, stills and the A/B kit | `/pipeline.html` | always |
@@ -560,6 +561,21 @@ Channel guard: the uploader **refuses** any channel whose title doesn't contain 
 
 ---
 
+## 10a. B-roll sourcing: cost-first (creator's rule, 2026-11-30)
+
+Collect the initial B-roll **in Phase 1**, scene by scene, cheapest and most trusted first. Avoid leaning on expensive AI video:
+
+| Order | Source | Use it for | Licensing / workflow |
+|---|---|---|---|
+| 1 | **📷 Own footage**: the creator's photos, phone clips, screen recordings (`record_screen`, ⌘⇧5) | the creator's real setup (rig, dashboards, their own tools running) | free, most trusted. Crop out hostnames, keys, client data |
+| 2 | **🎨 Canva Pro** (account **info@pexabo.com**, via the Canva connector: `/mcp` → *claude.ai Canva*; OAuth app creds `canva-mcp-CANVA-CLIENT-ID/SECRET` in Key Vault `dp-kv-deliverypilot`) | design-led overlays, icon cutaways, motion-graphic backgrounds, stock assembled into a finished design | export the **composed design** (MP4/PNG). Never extract a raw Canva stock element as a standalone file. Flag anything marked personal-use only, and check audio licences |
+| 3 | **🆓 Free no-watermark stock**: Pexels, Pixabay, Mixkit, Coverr | clean standalone MP4s of everyday scenes (coding at night, server fans, light streaks) | free for commercial video, no attribution required. Don't resell unaltered clips. Avoid recognisable faces and brand UIs |
+| 4 | **🖼️ Real product photos → local Flux restyle**: find a photo (Wikimedia Commons API, no key needed, or **Google Images with *Tools → Usage rights → Creative Commons***), then restyle it with **local FLUX.2-klein** (`mflux-generate-flux2-edit --image-paths src.jpg --prompt "…same object on deep navy #0A1020, soft teal rim light, no text, no logos" --steps 4 --width 1024 --height 768`, ≈ 1 min each on a 64 GB Mac, free) | real hardware/products that must look *original* and on-brand (a GPU, a Mac Studio, a mini PC) | **restyling does not create a licence**: start from a CC/free-licensed image, log author + licence in `perf/broll.json`, and credit it in the description (CC BY / BY-SA: “Author, licence, via Wikimedia Commons (modified)”; BY-SA edits stay BY-SA). An image search result without a usage-rights filter is **not** cleared. Flux usually removes small logos, which helps keep frames brand-neutral |
+| 5 | **♻️ Reuse** a clip already paid for in another video | the CTA cockpit, recurring motifs | free (§1.3b rule 3) |
+| 6 | **🤖 AI video** (fal, after the spend gate) | only bespoke concepts nothing else covers | paid: estimate first, 5 s max per clip |
+
+Process: write `perf/broll.json` (`principles[]`, `shots[] {scene, shot, keywords, orient, dur, source, site, why, watch, status, file}`), fetch and make what's free, place it in `scenes.py` (stills as `<img src="assets/broll/…">` inside the scene, footage as `media={…}`), and build `/broll.html`. Shots that need a sign-in (Canva) or the creator (own recordings) stay listed with status 🔐 / 🙋 until done.
+
 ## 10b. Real footage: the B-roll strategy ladder
 
 Every `.broll` slot gets **real** footage of the real product. Work down the ladder and stop at the first rung that works; record the method in `assets/media/<scene>.recording.json`.
@@ -685,3 +701,8 @@ Lessons from later videos built on this kit. Each entry says whether this repo's
 - **Sanity page (`/sanity.html`, draft-v3):** added after the creator asked for a claims-style page. On its first run it caught three real issues: two reveals cued in the last 10 % of a line, a scene one word over the limit, and root-absolute links on six pages that would break on GitHub Pages. Recommendations are a standing agent deliverable per round (`perf/recommendations.json`).
 - **Hosting inside another repo:** the creator asked to push the video into the plan repo (`rifaterdemsahin/local-ai-setup-plan`). It goes in with `git subtree` under `video/`, which keeps the history, and is served by that repo's GitHub Pages at `/local-ai-setup-plan/video/`. Hence the relative-links rule.
 - **Outlier gate made a hard first step (creator's rule, 2026-11-30):** views ≥ 20× subscribers before any reverse-engineering. This source passed narrowly (20.4× at download, 20.8× a day later), which shows why the factor is re-checked and logged with a date: a borderline video can cross the line in either direction.
+- **draft-v4 → v5 notes:**
+  - **Count-ups showed “0” before their cue** (s04, s07). `count()` now fades the number in at its cue (`build_composition.py`). Static numbers next to animated bars get their own `fade` on the bar's cue. **Rule: no number on screen before the animation that reveals it.**
+  - **Initial B-roll collected in Phase 1** (§10a): a GPU, a mini PC and a Mac Studio from Wikimedia Commons (CC BY / BY-SA), restyled with local FLUX.2-klein edit (≈ 1 min each, $0), plus the creator's own rig photo. Canva shots are listed and waiting for the Canva sign-in (`/mcp`): the connector refused the stored sign-in.
+  - **Secrets:** all keys are in Key Vault `dp-kv-deliverypilot`. List **names only** (`az keyvault secret list --query "[].name"`) to see what exists; never print values.
+

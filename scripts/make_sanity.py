@@ -180,7 +180,7 @@ for p in root.rglob("*"):
 add("Secrets", "No API keys or tokens in the repo", "pass" if not hits else "fail", ", ".join(hits) or "scanned text files: fal, OpenAI-style, Google, GitHub, OAuth refresh, private keys", "Remove, rotate the key, rewrite history.")
 
 # ── 8 · Delivery
-pages = ["review.html", "player.html", "script.html", "claims.html", "cost.html", "pipeline.html", "comment.html", "ai-studio-feedback.html", "sanity.html"]
+pages = ["review.html", "player.html", "script.html", "claims.html", "cost.html", "pipeline.html", "comment.html", "ai-studio-feedback.html", "broll.html", "sanity.html"]
 missing = [p for p in pages[:-1] if not (root / p).exists()]
 add("Delivery", "Every page is built", "pass" if not missing else "warn", ", ".join(missing) or ", ".join(pages))
 absl = [p for p in pages if (root / p).exists() and re.search(r'(href|src)="/(?!/)|fetch\("/', (root / p).read_text())]
@@ -247,7 +247,7 @@ tr.fail td b{{color:var(--orange)}} tr.warn td b{{color:var(--amber)}}
 .note{{font-size:12px;color:var(--muted)}}
 </style></head><body>
 <header><div class="brand">🩺 Sanity · {E(TITLE)}</div>
-<div class="links"><a href="review.html">📝 Review</a><a href="player.html">▶️ Player</a><a href="script.html">🎙️ Script</a><a href="ai-studio-feedback.html">🎬 AI Studio</a><a href="comment.html">📌 Comment</a><a href="pipeline.html">🛤️ Pipeline</a><a href="claims.html">🔎 Claims</a><a class="on" href="sanity.html">🩺 Sanity</a><a href="cost.html">💸 Cost</a><a href="SPEC.md" target="_blank">📐 Spec</a></div></header>
+<div class="links"><a href="review.html">📝 Review</a><a href="player.html">▶️ Player</a><a href="script.html">🎙️ Script</a><a href="ai-studio-feedback.html">🎬 AI Studio</a><a href="broll.html">🎞️ B-roll</a><a href="comment.html">📌 Comment</a><a href="pipeline.html">🛤️ Pipeline</a><a href="claims.html">🔎 Claims</a><a class="on" href="sanity.html">🩺 Sanity</a><a href="cost.html">💸 Cost</a><a href="SPEC.md" target="_blank">📐 Spec</a></div></header>
 <main>
 <div><h1>Sanity check: is this round safe to ship?</h1>
 <p class="lead">Automated checks on what quietly drifts between rounds: script rules, the runtime cap, voice vs script, cues, build and render, loudness, facts, money, secrets and delivery. Then ranked recommendations. Rebuilt on every build.</p></div>

@@ -224,6 +224,7 @@ const count=(s,at,d,to,pre,suf,dec,frm)=>{{
   const el=document.querySelector(s);const o={{v:frm||0}};
   const f=v=>pre+(v<0?"−":"")+Math.abs(v).toLocaleString("en-US",{{minimumFractionDigits:dec,maximumFractionDigits:dec}})+suf;
   if(!frm) el.textContent=f(0);
+  tl.fromTo(el,{{opacity:0}},{{opacity:1,duration:.25,ease:"power1.out"}},at);  // hidden until its cue: no "0" sitting on screen before the count (draft-v4 note)
   tl.to(o,{{v:to,duration:d,ease:"power2.out",onUpdate:()=>{{el.textContent=f(o.v)}}}},at);
 }};
 const ride=(s,path,at,d,rot)=>{{
@@ -267,6 +268,7 @@ try:
     runpy.run_path(str(root / "scripts/make_script.py"))    # interactive /script.html page with diff + feedback
     runpy.run_path(str(root / "scripts/make_comment.py"))   # pinned comment kit (/comment.html)
     runpy.run_path(str(root / "scripts/make_studio_feedback.py"))  # AI Studio feedback page
+    runpy.run_path(str(root / "scripts/make_broll.py"))     # B-roll page (/broll.html)
     runpy.run_path(str(root / "scripts/make_sanity.py"))    # sanity check page (/sanity.html), last: it checks the others
 except Exception as _e:
     print("  ! cost page not built:", _e)

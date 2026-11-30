@@ -54,6 +54,13 @@ See `perf/claims.json` → `/claims.html`. Claims 1–7 are reported by the sour
 
 **Resolved in draft-v4:** s12 uses the DeepInfra bill ($34.79 for 3.34B tokens, mostly Flash; break-even ≈ 56B/mo at that price), per the creator. The bill's period isn't stated on the dashboard, so the line says "my last DeepInfra bill".
 
+### Image credits (B-roll, for the YouTube description)
+
+- GPU (s05): “Gigabyte GeForce RTX 3090 Eagle OC 24G” by PantheraLeo1359531, CC BY 4.0, via Wikimedia Commons (modified: restyled with FLUX.2-klein).
+- Mac Studio (s09): “Mac Studio - 1” by KKPCW, CC BY-SA 4.0, via Wikimedia Commons (modified; the edit is CC BY-SA 4.0).
+- Mini PC (s09): “Antec ISK110 mini-PC” by Nemo bis, CC BY-SA 3.0, via Wikimedia Commons (modified; the edit is CC BY-SA 3.0). Illustrative of the 128GB mini-PC class, not the EVO-X2.
+- Rig (s11): the creator's own photo.
+
 ## 6. ASR fixes
 
 | Whisper heard | Fixed to |
