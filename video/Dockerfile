@@ -1,0 +1,10 @@
+FROM nginx:alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY player.html review.html script.html comment.html thumbnail.html index.html README.md MASTER_SPEC.md SPEC.md FINAL_SCRIPT.md FEEDBACK.md scenes.json versions.json cost.html cost.json claims.html claims.json pipeline.html sanity.html sanity.json ai-studio-feedback.html /usr/share/nginx/html/
+COPY scripts/vo.json /usr/share/nginx/html/scripts/
+COPY assets/vo-*.wav assets/me.jpg assets/vo.durations.json /usr/share/nginx/html/assets/
+COPY docs/ /usr/share/nginx/html/docs/
+COPY transcripts/MXze8s-7C7M.txt transcripts/MXze8s-7C7M.srt /usr/share/nginx/html/transcripts/
+COPY renders/ /usr/share/nginx/html/renders/
+EXPOSE 8080
+CMD ["nginx", "-g", "daemon off;"]

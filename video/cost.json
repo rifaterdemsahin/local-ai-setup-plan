@@ -1,0 +1,121 @@
+{
+ "title": "How Close Is Local AI to Claude? + My Local AI Plan",
+ "version": "draft-v3",
+ "cap": null,
+ "total": 0,
+ "calls": 0,
+ "per_minute": 0.0,
+ "origin": {
+  "repo": "rifaterdemsahin/local-ai-vs-claude",
+  "repo_created": "2026-11-29T23:04:00",
+  "first_commit": "",
+  "brief_committed": "2026-11-29T23:04:00",
+  "agent_started": "2026-11-29T23:04:00",
+  "public_release": "",
+  "research_url": "https://www.youtube.com/watch?v=MXze8s-7C7M",
+  "note": "No GitHub repo yet; clock zero = the creator's brief in chat (local folder created 23:12 UTC)."
+ },
+ "elapsed_from_repo_min": 55.0,
+ "runtime_s": 274.4,
+ "by_category": [],
+ "stages": [
+  {
+   "n": 0,
+   "stage": "Research \u00b7 reverse response marketing",
+   "rounds": [],
+   "agent_min": 0.0,
+   "machine_min": 0.0,
+   "usd": 0,
+   "done": false,
+   "unknown": true,
+   "elapsed_min": null,
+   "what": "Source picked by the creator: 'How Close Is Local AI To Claude? | Locally' (MXze8s-7C7M, 13:34, 112,537 views on a 5,520-subscriber channel \u2248 20\u00d7 outlier). Not timed."
+  },
+  {
+   "n": 1,
+   "stage": "Draft rounds",
+   "rounds": [
+    "draft-v1"
+   ],
+   "agent_min": 55.0,
+   "machine_min": 26.1,
+   "usd": 0,
+   "done": true,
+   "unknown": false,
+   "elapsed_min": 55.0,
+   "what": "brief \u2192 download + whisper (MXze8s-7C7M, 13:34), condense to 15 scenes / 4:34, add creator's local AI plan (s11\u2013s13), Kokoro voice, compose, QA (0 errors, \u221222.1 dB), render draft-v1.mp4"
+  },
+  {
+   "n": 2,
+   "stage": "Spend gate",
+   "rounds": [],
+   "agent_min": 0.0,
+   "machine_min": 0.0,
+   "usd": 0,
+   "done": false,
+   "unknown": false,
+   "elapsed_min": null,
+   "what": ""
+  },
+  {
+   "n": 3,
+   "stage": "Paid build",
+   "rounds": [],
+   "agent_min": 0.0,
+   "machine_min": 0.0,
+   "usd": 0,
+   "done": false,
+   "unknown": false,
+   "elapsed_min": null,
+   "what": ""
+  },
+  {
+   "n": 4,
+   "stage": "Polish review",
+   "rounds": [],
+   "agent_min": 0.0,
+   "machine_min": 0.0,
+   "usd": 0,
+   "done": false,
+   "unknown": false,
+   "elapsed_min": null,
+   "what": ""
+  },
+  {
+   "n": 5,
+   "stage": "Delivery render",
+   "rounds": [],
+   "agent_min": 0.0,
+   "machine_min": 0.0,
+   "usd": 0,
+   "done": false,
+   "unknown": false,
+   "elapsed_min": null,
+   "what": ""
+  },
+  {
+   "n": 6,
+   "stage": "YouTube (private, scheduled)",
+   "rounds": [],
+   "agent_min": 0.0,
+   "machine_min": 0.0,
+   "usd": 0,
+   "done": false,
+   "unknown": false,
+   "elapsed_min": null,
+   "what": ""
+  }
+ ],
+ "agent_minutes": 55.0,
+ "review_wait_minutes": 0,
+ "previous": {
+  "Video": 0.7,
+  "Voice": 0.47,
+  "Stills": 0.16,
+  "Music + other": 0.06
+ },
+ "previous_total": 1.39,
+ "savings": [],
+ "log": [],
+ "generated": "2026-11-29"
+}

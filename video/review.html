@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>📝 Review · How Close Is Local AI to Claude? + My Local AI Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#070b14;--panel:#0e1626;--panel2:#121c30;--border:rgba(11,181,164,.25);--teal:#0bb5a4;--orange:#e5470e;--ink:#eaf2f5;--muted:#8fa3b0;--line:rgba(255,255,255,.1)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+  body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:rgba(14,22,38,.92);border-bottom:1px solid var(--border);flex-shrink:0}
+  .brand{font:800 16px Outfit,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .links{display:flex;gap:8px;flex-shrink:0}
+  .links a{color:var(--ink);text-decoration:none;font:500 12px 'JetBrains Mono',monospace;padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+  .links a:hover{border-color:var(--teal)}
+  main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 420px;min-height:0}
+  .left{display:flex;flex-direction:column;min-height:0;padding:16px;gap:12px;overflow:auto}
+  video{width:100%;max-height:calc(100vh - 300px);background:#000;border-radius:12px;box-shadow:0 0 0 1px var(--border)}
+  .now{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .tc{font:600 22px 'JetBrains Mono',monospace;color:var(--teal)}
+  .scene-name{font:700 16px Outfit,sans-serif}
+  .vo-line{font-size:14px;line-height:1.5;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  /* timeline */
+  .tl{position:relative;height:46px;background:var(--panel);border:1px solid var(--line);border-radius:10px;cursor:pointer;flex-shrink:0;overflow:hidden}
+  .tl .seg{position:absolute;top:0;bottom:0;border-right:1px solid rgba(255,255,255,.08);font:500 10px 'JetBrains Mono',monospace;color:var(--muted);padding:4px 5px;overflow:hidden;white-space:nowrap}
+  .tl .seg:nth-child(odd){background:rgba(255,255,255,.025)}
+  .tl .head{position:absolute;top:0;bottom:0;width:2px;background:var(--teal);pointer-events:none}
+  .tl .mk{position:absolute;bottom:4px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid #070b14;cursor:pointer}
+  .keys{font:500 12px 'JetBrains Mono',monospace;color:var(--muted)}
+  .keys b{color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin:0 2px}
+  /* panel */
+  aside{background:var(--panel);border-left:1px solid var(--border);display:flex;flex-direction:column;min-height:0}
+  .form{padding:16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+  .form-top{display:flex;gap:8px;align-items:center}
+  .stamp{font:600 14px 'JetBrains Mono',monospace;color:#070b14;background:var(--teal);border-radius:6px;padding:4px 8px;cursor:pointer;white-space:nowrap}
+  .stamp.indep{background:rgba(255,255,255,.12);color:var(--ink);border:1px dashed var(--teal)}
+  .stamp[title]{cursor:pointer}
+  .indep-lbl{display:inline-flex;align-items:center;gap:5px;font:600 12px 'JetBrains Mono',monospace;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--panel2)}
+  .indep-lbl:hover{border-color:var(--teal);color:var(--ink)}
+  .indep-lbl input{accent-color:var(--teal);cursor:pointer}
+  select,textarea,button{font:inherit;color:var(--ink)}
+  select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13px}
+  textarea{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px;line-height:1.45;resize:vertical;min-height:84px}
+  textarea:focus,select:focus{outline:2px solid var(--teal);outline-offset:-1px}
+  .btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:7px 12px;font:600 12px 'JetBrains Mono',monospace;cursor:pointer}
+  .btn:hover{border-color:var(--teal)}
+  .btn.primary{background:var(--teal);color:#070b14;border-color:var(--teal)}
+  .btn.danger:hover{border-color:var(--orange);color:var(--orange)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .list-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 6px;font:600 12px 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:.08em}
+  .list{flex:1;overflow:auto;padding:4px 12px 12px;display:flex;flex-direction:column;gap:8px}
+  .note{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:10px 12px;cursor:pointer}
+  .note:hover{border-color:var(--teal)}
+  .note.active{box-shadow:0 0 0 2px var(--teal)}
+  .note .meta{display:flex;gap:8px;align-items:center;font:600 12px 'JetBrains Mono',monospace;color:var(--muted);margin-bottom:6px}
+  .note .meta .t{color:var(--teal)}
+  .note .meta .cat{border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:11px}
+  .note .meta .x{margin-left:auto;display:flex;gap:4px}
+  .note .meta .x button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;padding:0 4px}
+  .note .meta .x button:hover{color:var(--ink)}
+  .note .txt{font-size:14px;line-height:1.45;white-space:pre-wrap}
+  .empty{color:var(--muted);font-size:14px;text-align:center;padding:30px 10px;line-height:1.6}
+  .foot{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--teal);color:#070b14;font:600 13px 'JetBrains Mono',monospace;padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+  .c-visual{border-left-color:#0bb5a4}.c-voice{border-left-color:#7aa2ff}.c-script{border-left-color:#f2c14e}.c-timing{border-left-color:#e5470e}.c-fact{border-left-color:#ff7ab6}.c-other{border-left-color:#8fa3b0}
+  .vsel{font:600 12px 'JetBrains Mono',monospace}
+  .chg{font-size:13px;line-height:1.5;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:8px 14px}
+  .chg b{color:var(--ink)}
+  .modal{position:fixed;inset:0;background:rgba(3,6,12,.72);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal[hidden]{display:none}
+  .mbox{background:var(--panel);border:1px solid var(--border);border-radius:16px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .mbox h2{font:800 22px Outfit,sans-serif;margin-bottom:4px}
+  .mbox .lead{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .stage{display:flex;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;opacity:.75}
+  .stage.done{opacity:.55}
+  .stage.cur{opacity:1;border-color:var(--teal);box-shadow:0 0 0 1px var(--teal);background:rgba(11,181,164,.06)}
+  .stage .ic{font-size:22px;line-height:1}
+  .stage .nm{font:700 15px Outfit,sans-serif}
+  .stage .ph{font:600 11px 'JetBrains Mono',monospace;color:var(--muted);margin-left:6px}
+  .stage .tag{font:600 11px 'JetBrains Mono',monospace;color:#070b14;background:var(--teal);border-radius:999px;padding:1px 8px;margin-left:6px}
+  .stage p{font-size:13px;line-height:1.45;color:var(--muted);margin-top:3px}
+  .mbox .close{float:right}
+  .stage .pbtn{margin-top:6px;font-size:11px;padding:4px 10px}
+  .hist{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .hist summary{cursor:pointer;font:700 14px Outfit,sans-serif}
+  .hist .v{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+  .hist .v:first-of-type{border-top:none;padding-top:0}
+  .hist .vh{font:600 12px 'JetBrains Mono',monospace;color:var(--muted)}
+  .hist .vh b{color:var(--teal)}
+  .hist .vh a{color:var(--muted)}
+  .hist ul{margin:4px 0 0 18px;font-size:13px;line-height:1.5;color:var(--ink)}
+  @media (max-width:980px){main{grid-template-columns:1fr;overflow:auto}aside{border-left:none;border-top:1px solid var(--border);min-height:60vh}body{overflow:auto;height:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">📝 Review · How Close Is Local AI to Claude? + My Local AI Plan</div>
+  <div class="links">
+    <select id="vsel" class="vsel" title="Versions: notes are kept per version"></select>
+    <button class="btn primary" id="stagesBtn" title="What happens next">🗺️ Stages</button>
+    <a href="player.html">▶️ Player</a>
+    <a href="script.html">🎙️ Script</a><a href="ai-studio-feedback.html">🎬 AI Studio</a>
+    <a href="comment.html">📌 Comment</a>
+    <a href="pipeline.html">🛤️ Pipeline</a>
+    <a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a>
+    <a href="cost.html">💸 Cost</a>
+    <a href="SPEC.md" target="_blank">📐 Spec</a>
+    <a href="FEEDBACK.md" target="_blank">📋 FEEDBACK.md</a>
+  </div>
+</header>
+
+<main>
+  <section class="left">
+    <div class="chg" id="chg"></div>
+    <video id="vid" controls preload="metadata" playsinline></video>
+    <div class="tl" id="tl" title="Click to seek · dots are your notes"></div>
+    <div class="now"><span class="tc" id="nowTc">00:00.0</span><span class="scene-name" id="nowScene"></span></div>
+    <div class="vo-line" id="nowLine"></div>
+    <details class="hist" id="histBox" open><summary>🕘 Previous changes (what each version changed)</summary><div id="hist"></div></details>
+    <div class="keys"><b>N</b> new note · <b>G</b> general note (no timecode) · <b>Space</b> / <b>K</b> play/pause · <b>J</b> / <b>L</b> −5 s / +5 s · <b>←/→</b> ±2 s · <b>,/.</b> ±1 frame · <b>Ctrl/⌘+Enter</b> save</div>
+  </section>
+
+  <aside>
+    <div class="form">
+      <div class="form-top" style="flex-wrap:wrap">
+        <span class="stamp" id="formTc" title="Click to re-stamp at the current playhead">00:00.0</span>
+        <label class="indep-lbl" title="Timecode-independent note (applies to the whole video or review tool)"><input type="checkbox" id="noTc"> 🌐 No timecode</label>
+        <select id="cat">
+          <option value="visual">🎨 Visual</option>
+          <option value="voice">🎙️ Voice</option>
+          <option value="script">✍️ Script</option>
+          <option value="timing">⏱️ Timing</option>
+          <option value="fact">🔎 Fact</option>
+          <option value="other">💬 Other</option>
+        </select>
+        <select id="prio">
+          <option value="must">Must fix</option>
+          <option value="should" selected>Should</option>
+          <option value="nice">Nice to have</option>
+        </select>
+      </div>
+      <textarea id="txt" placeholder="What should change here? (the video pauses while you type)"></textarea>
+      <div class="row">
+        <button class="btn primary" id="saveBtn">＋ Add note</button>
+        <button class="btn" id="cancelBtn" hidden>Cancel edit</button>
+      </div>
+    </div>
+    <div class="list-head"><span id="count">0 NOTES</span><span>sorted by time</span></div>
+    <div class="list" id="list"></div>
+    <div class="foot">
+      <button class="btn primary" id="copyBtn">📋 Copy for Claude</button>
+      <button class="btn" id="dlBtn">⬇ JSON</button>
+      <button class="btn" id="upBtn">⬆ Import</button>
+      <button class="btn danger" id="clearBtn">Clear all</button>
+      <input type="file" id="file" accept="application/json" hidden>
+    </div>
+  </aside>
+</main>
+<div class="toast" id="toast"></div>
+<div class="modal" id="stagesModal" hidden role="dialog" aria-modal="true" aria-labelledby="stagesTitle">
+  <div class="mbox">
+    <button class="btn close" id="stagesClose" title="Close (Esc)">✕</button>
+    <h2 id="stagesTitle">🗺️ Expected stages of updates</h2>
+    <div class="lead" id="stagesLead"></div>
+    <div id="stagesList"></div>
+  </div>
+</div>
+
+<script>
+let VERSION = new URLSearchParams(location.search).get("v") || "";
+const FPS = 30;
+let KEY = "";
+const $ = id => document.getElementById(id);
+const vid = $("vid"), tl = $("tl");
+let scenes = [], lines = {}, total = 341.6;
+let notes = [], V = null;
+let editingId = null, stampT = 0;
+
+const fmt = t => { t = Math.max(0, t); const m = Math.floor(t / 60), s = t - m * 60; return String(m).padStart(2, "0") + ":" + s.toFixed(1).padStart(4, "0"); };
+const sceneAt = t => { let s = scenes[0]; for (const x of scenes) if (t >= x.start) s = x; return s || {id: "?", label: "", start: 0}; };
+const save = () => localStorage.setItem(KEY, JSON.stringify(notes));
+const toast = m => { const el = $("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 1600); };
+const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const catIcon = {visual: "🎨", voice: "🎙️", script: "✍️", timing: "⏱️", fact: "🔎", other: "💬"};
+const prioLabel = {must: "MUST", should: "SHOULD", nice: "NICE"};
+
+fetch("versions.json").then(r => r.json()).then(d => {
+  V = d;
+  if (!d.versions.some(v => v.id === VERSION)) VERSION = d.current;
+  $("vsel").innerHTML = d.versions.map(v => `<option value="${v.id}">${v.id === d.current ? "★ " : ""}${v.id} · ${v.runtime}</option>`).join("");
+  $("vsel").onchange = e => { location.search = "?v=" + e.target.value; };
+  renderStages();
+  renderHistory();
+  loadVersion();
+  if (!localStorage.getItem("remixEngineStagesSeen")) { openStages(); localStorage.setItem("remixEngineStagesSeen", "1"); }
+});
+function loadVersion() {
+  const v = V.versions.find(x => x.id === VERSION);
+  $("vsel").value = VERSION;
+  KEY = "remixEngineReview:" + VERSION;
+  notes = JSON.parse(localStorage.getItem(KEY) || "[]");
+  vid.src = v.mp4;
+  document.title = "📝 Review · " + VERSION + " · The Remix Engine";
+  $("chg").innerHTML = `<b>${VERSION}${VERSION === V.current ? " (latest)" : " (older version)"}</b> · ${v.date} · ${v.runtime} · ` + v.changes.map(esc).join(" · ");
+  Promise.all([fetch(v.scenes).then(r => r.json()), fetch(v.vo).then(r => r.json()).catch(() => [])]).then(([sc, vo]) => {
+    scenes = sc.scenes; total = sc.total; lines = {};
+    vo.forEach(x => lines[x.id] = x.text);
+    drawTimeline(); renderList(); updateNow();
+  });
+}
+function renderHistory() {
+  $("hist").innerHTML = V.versions.map(v => `<div class="v"><div class="vh"><b>${esc(v.id)}</b>${v.id === V.current ? " (latest)" : ""} · ${esc(v.date)} · ${esc(v.runtime)} · <a href="?v=${encodeURIComponent(v.id)}">open</a></div><ul>${v.changes.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>`).join("");
+}
+function renderStages() {
+  const cur = V.stage;
+  $("stagesLead").textContent = `You're at stage ${cur} of ${V.stages.length}, reviewing ${V.current}. Leave notes on the video, then use a stage's 📋 Copy prompt (your notes on the latest version are filled in) and paste it in the chat; each round adds a new version to the picker.`;
+  $("stagesList").innerHTML = V.stages.map(s => `<div class="stage ${s.n < cur ? "done" : s.n === cur ? "cur" : ""}"><div class="ic">${s.n < cur ? "✅" : s.icon}</div><div><div><span class="nm">${s.n}. ${esc(s.name)}</span><span class="ph">${esc(s.phase)}</span>${s.n === cur ? '<span class="tag">YOU ARE HERE</span>' : ""}</div><p>${esc(s.what)}</p>${s.prompt ? `<button class="btn pbtn" data-stage="${s.n}" title="Copy a ready-to-paste prompt for this stage">📋 Copy prompt</button>` : ""}</div></div>`).join("");
+  $("stagesList").querySelectorAll(".pbtn").forEach(b => b.onclick = () => copyText(stagePrompt(+b.dataset.stage), "Prompt copied: paste it to Claude"));
+}
+function nextVersion() { const m = (V.current || "").match(/^(.*?)(\d+)$/); return m ? m[1] + (+m[2] + 1) : V.current + "-next"; }
+function stagePrompt(n) {
+  const s = V.stages.find(x => x.n === n);
+  const own = notes.length && VERSION === V.current ? toMarkdown() : "[paste the notes from 📋 Copy for Claude here, or delete this line]";
+  return s.prompt.replaceAll("{current}", V.current).replaceAll("{next}", nextVersion()).replaceAll("{site}", V.site || location.origin + "/").replaceAll("{notes}", own);
+}
+async function copyText(t, msg) {
+  try { await navigator.clipboard.writeText(t); }
+  catch { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  toast(msg);
+}
+function openStages() { $("stagesModal").hidden = false; $("stagesClose").focus(); }
+function closeStages() { $("stagesModal").hidden = true; }
+$("stagesBtn").onclick = openStages;
+$("stagesClose").onclick = closeStages;
+$("stagesModal").addEventListener("click", e => { if (e.target.id === "stagesModal") closeStages(); });
+
+function drawTimeline() {
+  tl.innerHTML = "";
+  scenes.forEach((s, i) => {
+    const end = i + 1 < scenes.length ? scenes[i + 1].start : total;
+    const d = document.createElement("div");
+    d.className = "seg";
+    d.style.left = (s.start / total * 100) + "%";
+    d.style.width = ((end - s.start) / total * 100) + "%";
+    d.textContent = s.id.toUpperCase();
+    d.title = s.label;
+    tl.appendChild(d);
+  });
+  const colors = {visual: "#0bb5a4", voice: "#7aa2ff", script: "#f2c14e", timing: "#e5470e", fact: "#ff7ab6", other: "#8fa3b0"};
+  notes.filter(n => !n.noTc && n.t != null).forEach(n => {
+    const m = document.createElement("div");
+    m.className = "mk"; m.style.left = (n.t / total * 100) + "%"; m.style.background = colors[n.cat] || "#fff";
+    m.title = fmt(n.t) + " · " + n.text.slice(0, 80);
+    m.onclick = e => { e.stopPropagation(); seek(n.t); highlight(n.id); };
+    tl.appendChild(m);
+  });
+  const h = document.createElement("div"); h.className = "head"; h.id = "head"; tl.appendChild(h);
+  moveHead();
+}
+function moveHead() { const h = $("head"); if (h) h.style.left = (vid.currentTime / total * 100) + "%"; }
+tl.addEventListener("click", e => { const r = tl.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * total); });
+
+function syncStampUi() {
+  const indep = $("noTc").checked;
+  $("formTc").textContent = indep ? "🌐 GENERAL" : fmt(stampT);
+  $("formTc").classList.toggle("indep", indep);
+}
+$("noTc").addEventListener("change", syncStampUi);
+
+function seek(t) { vid.currentTime = Math.max(0, Math.min(total, t)); updateNow(); }
+function updateNow() {
+  const t = vid.currentTime, s = sceneAt(t);
+  $("nowTc").textContent = fmt(t);
+  $("nowScene").textContent = s.label || "";
+  $("nowLine").textContent = lines[s.id] || "";
+  if (!editingId && document.activeElement !== $("txt")) { stampT = t; syncStampUi(); }
+  moveHead();
+}
+vid.addEventListener("timeupdate", updateNow);
+vid.addEventListener("seeked", updateNow);
+
+function startNote(general = false) {
+  vid.pause(); stampT = vid.currentTime; $("noTc").checked = !!general; syncStampUi();
+  $("txt").focus();
+}
+$("txt").addEventListener("focus", () => { if (!editingId) { vid.pause(); stampT = vid.currentTime; syncStampUi(); } });
+$("formTc").onclick = () => { $("noTc").checked = false; stampT = vid.currentTime; syncStampUi(); };
+
+function saveNote() {
+  const text = $("txt").value.trim();
+  if (!text) { $("txt").focus(); return; }
+  const noTc = $("noTc").checked;
+  const s = noTc ? {id: "all", label: "General (timecode-independent)"} : sceneAt(stampT);
+  if (editingId) {
+    const n = notes.find(x => x.id === editingId);
+    Object.assign(n, {noTc, t: noTc ? null : +stampT.toFixed(2), scene: s.id, sceneLabel: s.label, cat: $("cat").value, prio: $("prio").value, text});
+    editingId = null; $("cancelBtn").hidden = true; $("saveBtn").textContent = "＋ Add note";
+    toast("Note updated");
+  } else {
+    notes.push({id: Date.now().toString(36), noTc, t: noTc ? null : +stampT.toFixed(2), scene: s.id, sceneLabel: s.label, cat: $("cat").value, prio: $("prio").value, text, created: new Date().toISOString()});
+    toast(noTc ? "General note added" : "Note added at " + fmt(stampT));
+  }
+  $("txt").value = ""; $("noTc").checked = false; save(); renderList(); drawTimeline(); $("txt").blur(); updateNow();
+}
+$("saveBtn").onclick = saveNote;
+$("cancelBtn").onclick = () => { editingId = null; $("txt").value = ""; $("noTc").checked = false; $("cancelBtn").hidden = true; $("saveBtn").textContent = "＋ Add note"; updateNow(); };
+$("txt").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); saveNote(); } if (e.key === "Escape") $("txt").blur(); });
+
+function renderList() {
+  notes.sort((a, b) => (a.noTc ? -1 : a.t) - (b.noTc ? -1 : b.t));
+  $("count").textContent = notes.length + (notes.length === 1 ? " NOTE" : " NOTES");
+  const list = $("list");
+  if (!notes.length) { list.innerHTML = '<div class="empty">No notes yet.<br>Play the video, press <b>N</b> for a timecoded note or <b>G</b> for a general (timecode-independent) note, type, and press <b>⌘/Ctrl+Enter</b>.<br><br>When you’re done, hit <b>📋 Copy for Claude</b> and paste it in the chat.</div>'; return; }
+  list.innerHTML = notes.map(n => `<div class="note c-${n.cat}" data-id="${n.id}">
+    <div class="meta"><span class="t">${n.noTc ? "🌐 GENERAL" : fmt(n.t)}</span><span>${(n.scene || "ALL").toUpperCase()}</span><span class="cat">${catIcon[n.cat] || ""} ${n.cat}</span><span class="cat">${prioLabel[n.prio] || ""}</span>
+    <span class="x"><button data-act="edit" title="Edit">✎</button><button data-act="del" title="Delete">✕</button></span></div>
+    <div class="txt">${esc(n.text)}</div></div>`).join("");
+}
+$("list").addEventListener("click", e => {
+  const card = e.target.closest(".note"); if (!card) return;
+  const n = notes.find(x => x.id === card.dataset.id);
+  const act = e.target.dataset.act;
+  if (act === "del") { notes = notes.filter(x => x !== n); save(); renderList(); drawTimeline(); toast("Deleted"); return; }
+  if (act === "edit") {
+    editingId = n.id; $("noTc").checked = !!n.noTc; stampT = n.t || vid.currentTime; syncStampUi(); $("cat").value = n.cat; $("prio").value = n.prio; $("txt").value = n.text;
+    $("cancelBtn").hidden = false; $("saveBtn").textContent = "✔ Update note"; if (!n.noTc && n.t != null) seek(n.t); vid.pause(); $("txt").focus(); return;
+  }
+  if (!n.noTc && n.t != null) seek(n.t); highlight(n.id);
+});
+function highlight(id) { document.querySelectorAll(".note").forEach(el => el.classList.toggle("active", el.dataset.id === id)); const el = document.querySelector(`.note[data-id="${id}"]`); if (el) el.scrollIntoView({block: "nearest"}); }
+
+function toMarkdown() {
+  const out = [`## Feedback on ${VERSION} (${notes.length} notes)`, ""];
+  notes.forEach((n, i) => {
+    const loc = n.noTc ? `[GENERAL] ALL` : `[${fmt(n.t)}] ${(n.scene || "?").toUpperCase()}`;
+    out.push(`${i + 1}. **${loc} · ${n.cat} · ${prioLabel[n.prio]}**: ${n.text.replace(/\n+/g, " / ")}`);
+    if (!n.noTc) { const line = lines[n.scene]; if (line) out.push(`   > scene line: "${line.slice(0, 140)}${line.length > 140 ? "…" : ""}"`); }
+  });
+  return out.join("\n");
+}
+$("copyBtn").onclick = async () => {
+  if (!notes.length) return toast("No notes yet");
+  const md = toMarkdown();
+  try { await navigator.clipboard.writeText(md); toast("Copied: paste it to Claude"); }
+  catch { const ta = document.createElement("textarea"); ta.value = md; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("Copied"); }
+};
+$("dlBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify({version: VERSION, exported: new Date().toISOString(), notes}, null, 2)], {type: "application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `feedback-${VERSION}.json`; a.click(); URL.revokeObjectURL(a.href);
+};
+$("upBtn").onclick = () => $("file").click();
+$("file").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const d = JSON.parse(await f.text()); const inc = d.notes || d; const ids = new Set(notes.map(n => n.id)); inc.forEach(n => { if (!ids.has(n.id)) notes.push(n); }); save(); renderList(); drawTimeline(); toast("Imported " + inc.length); }
+  catch { toast("Not a feedback JSON file"); }
+  e.target.value = "";
+};
+$("clearBtn").onclick = () => {
+  if (!notes.length) return;
+  if ($("clearBtn").dataset.armed) { notes = []; save(); renderList(); drawTimeline(); delete $("clearBtn").dataset.armed; $("clearBtn").textContent = "Clear all"; toast("Cleared"); }
+  else { $("clearBtn").dataset.armed = 1; $("clearBtn").textContent = "Click again to clear"; setTimeout(() => { delete $("clearBtn").dataset.armed; $("clearBtn").textContent = "Clear all"; }, 2500); }
+};
+
+document.addEventListener("keydown", e => {
+  if (!$("stagesModal").hidden) { if (e.key === "Escape") closeStages(); return; }
+  const tag = (document.activeElement && document.activeElement.tagName) || "";
+  const typing = ["TEXTAREA", "INPUT", "SELECT"].includes(tag) && document.activeElement.type !== "checkbox";
+  if (typing) return;
+  if (e.key === "n" || e.key === "N") { e.preventDefault(); startNote(false); }
+  else if (e.key === "g" || e.key === "G") { e.preventDefault(); startNote(true); }
+  else if (e.code === "Space" || e.key === "k" || e.key === "K") { e.preventDefault(); vid.paused ? vid.play() : vid.pause(); }
+  else if (e.key === "j" || e.key === "J") { e.preventDefault(); seek(vid.currentTime - 5); }
+  else if (e.key === "l" || e.key === "L") { e.preventDefault(); seek(vid.currentTime + 5); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); seek(vid.currentTime + 2); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); seek(vid.currentTime - 2); }
+  else if (e.key === ".") { vid.pause(); seek(vid.currentTime + 1 / FPS); }
+  else if (e.key === ",") { vid.pause(); seek(vid.currentTime - 1 / FPS); }
+});
+renderList();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+ "video_id": null,
+ "watch_url": null,
+ "studio_comments_url": null,
+ "variants": [
+  {
+   "id": "A",
+   "name": "Question + 4 Rules + Skool Invite (Recommended Default)",
+   "angle": "Drives immediate comment replies by asking viewers to pick 1 of the 4 rules, while placing the free student Skool link right at the top.",
+   "text": "💬 Which of the 4 rules are you focusing on before 2027?\n\n1️⃣ Master the Acceleration — ride the $1T+ AI wave instead of fighting it\n2️⃣ Build Agency, Not Credentials — shipped agents & real code beat static 4-year degrees\n3️⃣ Retool Before the Shock — automate your daily workflow before restructuring hits\n4️⃣ Learn to Build & Fix What Breaks — system architecture, debugging & reliability are the moat\n\n🧑‍✈️ Train as a Delivery Pilot (free for students):\n👉 Hands-on courses & community on Skool: https://www.skool.com/delivery-pilot-8938\n👉 Delivery Pilot blueprints: https://deliverypilot.net\n\nReply with 1, 2, 3, or 4 below — I read every comment! 👇"
+  },
+  {
+   "id": "B",
+   "name": "Short Punchy Question + Skool Link (Mobile-First)",
+   "angle": "Fits above the 'Read more' fold on mobile YouTube apps so the Skool link is clickable without expanding the comment.",
+   "text": "⚡ AI is moving fast and raising the bar for everyone: we need to build with AI and learn to fix it when it breaks.\n\n🧑‍✈️ Join our free student courses & community on Skool:\n👉 https://www.skool.com/delivery-pilot-8938\n\n💬 Which rule matters most for your career right now — 1 (Acceleration), 2 (Agency), 3 (Retool Early), or 4 (Fix What Breaks)? Tell me below! 👇"
+  },
+  {
+   "id": "C",
+   "name": "Builder Challenge + Core Thesis + Skool",
+   "angle": "Targets hands-on builders and engineers who want to transition from surface prompting to system architecture.",
+   "text": "🛠️ Surface prompting is a commodity. The highest-paid builders of 2027 will be the ones who design agentic workflows and fix them when they hallucinate or break in production.\n\n🎓 Build real production AI projects with us on Skool (free for students):\n👉 https://www.skool.com/delivery-pilot-8938\n\n💬 What is the #1 workflow you are automating this month? Drop it below! 👇"
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "source": "YouTube Studio · Ask Studio (channel: Rifat Erdem Sahin | Master AI and Build The Future)",
+ "reviewed_version": "draft-v2 (screenplay export)",
+ "received": "2026-11-30",
+ "overview": "The script breaks down the real-world gap between local AI and Claude across coding, reasoning and speed, then shares your own hybrid hardware setup. Strongest: the structured, data-backed hook and the personal stakes in Part 4. Biggest opportunity: tighten the early intro and smooth two transitions in the second half.",
+ "notes": [
+  {
+   "emoji": "🎣",
+   "area": "Hook",
+   "scenes": "s01–s03",
+   "finding": "The opening (00:00–00:33) starts strong with a concrete contrast: a used graphics card vs a $22,000 Mac Studio. But a 19-second credential intro right after the hook (00:33) slows the momentum just before the data starts.",
+   "action": "Cut the standalone bio at 00:33, or weave a one-sentence version into Part 4 when you introduce your rig.",
+   "why": "Viewers who click for local AI vs Claude want the comparison now. Pushing the first chart to nearly the one-minute mark gives impatient viewers a reason to leave.",
+   "take": "Conflicts with MASTER_SPEC §4 rule 10 (intro right after the hook, ~15–20 s). Worth an A/B: shorten s03 to one line (~8 s) and move the employer list to the description. Your call, since it changes the house style.",
+   "status": "decide"
+  },
+  {
+   "emoji": "🗣️",
+   "area": "Tone",
+   "scenes": "s12",
+   "finding": "Punchy and easy to follow overall, but a few phrases read like a written report. “Against a break even of one point three billion” is dense when spoken.",
+   "action": "Read s12 aloud. Suggested: “Right now, I'm only running about twenty million tokens a month, nowhere near the one point three billion I need to break even.”",
+   "why": "Conversational phrasing lets viewers take in big numbers on the first listen, without pausing or rewinding.",
+   "take": "Agree: a free, small change. Do it together with the token-volume decision (20M vs the 3.34B on your DeepInfra bill).",
+   "status": "proposed"
+  },
+  {
+   "emoji": "🧵",
+   "area": "Narrative logic",
+   "scenes": "s10 → s11",
+   "finding": "The jump from the general buyer's guide (s10) to your own setup (s11) is abrupt.",
+   "action": "End s10 with a bridge: “That's the theory. Now let me show you how I'm actually testing this with my own money.”",
+   "why": "A bridge from general advice to your own experiment keeps the story joined up.",
+   "take": "Agree. It's the open loop MASTER_SPEC asks for at the end of a section. +16 words ≈ +6 s (runtime ≈ 4:51, still under 5:00).",
+   "status": "proposed"
+  },
+  {
+   "emoji": "🧭",
+   "area": "Narrative logic",
+   "scenes": "s13",
+   "finding": "“Jev” and “three hundred bots” arrive in s13 with no reminder of what they are.",
+   "action": "“…and Jev, my routing agent, decides where each of my three hundred automation bots runs.”",
+   "why": "A three-word definition stops new viewers feeling lost.",
+   "take": "Agree. Same as sanity recommendation #1 (MUST). Confirm that “routing agent” is the right description for Jev, and how to say it.",
+   "status": "proposed"
+  },
+  {
+   "emoji": "🎥",
+   "area": "Visual opportunities",
+   "scenes": "s11, s13",
+   "finding": "Static cards feel abstract where you describe the physical Threadripper rig and the routing system.",
+   "action": "Add a phone clip or photo of the rig in the storage unit (s11) and a short screen capture of Jev routing a task (s13).",
+   "why": "Real hardware and live routing make the plan tangible and build trust with technical viewers.",
+   "take": "Agree, and both are free (B-roll ladder rungs 3–4). Matches sanity recommendation #5. The rig photo already exists in the plan repo (images/open-air-gpu-rig-frame.webp); the Jev capture needs a recording from you.",
+   "status": "needs-you"
+  },
+  {
+   "emoji": "🥁",
+   "area": "Closing thoughts",
+   "scenes": "s08",
+   "finding": "The four-part structure and the “Local is fast, not yet smart” pattern interrupt give the script a good rhythm.",
+   "action": "Keep it.",
+   "why": "Notes are creative suggestions; Studio says they don't influence YouTube discovery.",
+   "take": "Keep as is.",
+   "status": "keep"
+  }
+ ],
+ "titles": {
+  "note": "Your current title works, but dropping the “+” makes it easier to read on mobile.",
+  "matches_style": [
+   "How Close Is Local AI to Claude? (And My Hybrid Plan)",
+   "Local AI vs Claude: The 18-Month Gap (My Setup)",
+   "Can Local AI Beat Claude? The Real Data + My Rig"
+  ],
+  "most_engaging": [
+   "A Used GPU Matches Claude—Why a $22K Mac Fails",
+   "Local AI Is Fast, Not Smart: My Hybrid Claude Plan",
+   "How Close Is Local AI to Claude? (The 3 Real Gaps)"
+  ],
+  "architecture_first": "How I Route 300 AI Bots Between Local GPUs and Claude",
+  "take": "For the A/B kit (3 titles): A = “How Close Is Local AI to Claude? (And My Hybrid Plan)” (search) · B = “A Used GPU Matches Claude—Why a $22K Mac Fails” (curiosity) · C = “How I Route 300 AI Bots Between Local GPUs and Claude” (your channel's agent angle)."
+ },
+ "fit": {
+  "verdict": "✅ Strong fit, especially if you lean into the agent-routing and cost-optimisation angle in Part 4.",
+  "themes": [
+   {
+    "emoji": "💸",
+    "title": "Running cheaper or local models well",
+    "detail": "Cutting AI costs and making small models punch above their weight are among your strongest topics: “How I Run AI Agents for $0 (Custom IDE Token Optimization)” had a 3.79% CTR (above your channel average), and “Make DeepSeek work like a frontier model in Kilo CLI” and “Don't Pay $200: Give Your Cheap AI Model Glasses (LSP in Kilo Code)” are your top-viewed Shorts."
+   },
+   {
+    "emoji": "🤖",
+    "title": "Claude + practical agent architecture",
+    "detail": "An established Claude-workflow focus (“Claude Whiteboards Missing?…”, “Building an AI Knowledge Engine: 46k Obsidian Notes…”) plus agentic systems (“The Agentic Era: How to Build a Digital Workforce & Close the AI Skill Gap”, your top long-form video). Framing local AI around your 300-bot workforce and the Delivery Pilot mission ties the hardware numbers to what subscribers already care about."
+   },
+   {
+    "emoji": "📊",
+    "title": "Data-backed reality checks",
+    "detail": "Your top long-form videos, “The UK Junior Dev Crash Is a J-Curve (And Here's the Upswing)” (592 views) and “Elon Says Work Is Ending. The Data Says Otherwise.” (348 views, 4.55% CTR), use concrete numbers to cut through hype. The coding vs reasoning vs speed breakdown fits that analytical style."
+   }
+  ],
+  "caveat": "Studio notes that cross-channel audience interest data and comment history aren't available for your channel yet. The fit is based on recent topics and click/watch patterns.",
+  "risk": "⚠️ The channel is about building and fixing agentic systems, not PC hardware reviews. The risk is the first three minutes reading as a generic GPU buying guide before your architecture shows up.",
+  "fix": "Keep almost the whole script, but say in the hook that you're running these numbers because you're deciding which of your 300 bots can move off Claude onto your own rig. That turns the benchmark into live R&D for your agent system.",
+  "question": "Is the goal broader tech viewers searching for local AI benchmarks, or converting existing viewers into the Delivery Pilot community?",
+  "take": "Recommend the hook reframe: one added sentence in s01 (“I'm deciding which of my 300 bots can leave Claude”), costing ≈ 4 s. It makes the whole video yours. Combined with the s10 bridge, runtime ≈ 4:55: tight, so trim s04 or s07 by ~10 words."
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "note": "Clock starts at the GitHub repo creation (origin.repo_created). Agent time = start to the shipped commit of each round (the first round starts at repo creation, so it includes the creator writing the brief). Machine = long jobs inside it. Elapsed = time from repo creation to the end of the stage. Stage 0 (research) happens before the repo exists and is not logged. Times UTC.",
+ "stages": [
+  {
+   "n": 0,
+   "name": "Research \u00b7 reverse response marketing",
+   "unknown": true,
+   "rounds": [],
+   "what": "Source picked by the creator: 'How Close Is Local AI To Claude? | Locally' (MXze8s-7C7M, 13:34, 112,537 views on a 5,520-subscriber channel \u2248 20\u00d7 outlier). Not timed.",
+   "links": [
+    [
+     "Source video",
+     "https://www.youtube.com/watch?v=MXze8s-7C7M"
+    ]
+   ]
+  },
+  {
+   "n": 1,
+   "name": "Draft rounds",
+   "rounds": [
+    {
+     "id": "draft-v1",
+     "start": "2026-11-29T23:04:00",
+     "end": "2026-11-29T23:59:00",
+     "what": "brief \u2192 download + whisper (MXze8s-7C7M, 13:34), condense to 15 scenes / 4:34, add creator's local AI plan (s11\u2013s13), Kokoro voice, compose, QA (0 errors, \u221222.1 dB), render draft-v1.mp4",
+     "machine": {
+      "Whisper small (CPU)": 900,
+      "Kokoro voice (15 scenes)": 165,
+      "Draft render x2 (4:34)": 504
+     }
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "name": "Spend gate",
+   "rounds": []
+  },
+  {
+   "n": 3,
+   "name": "Paid build",
+   "rounds": []
+  },
+  {
+   "n": 4,
+   "name": "Polish review",
+   "rounds": []
+  },
+  {
+   "n": 5,
+   "name": "Delivery render",
+   "rounds": []
+  },
+  {
+   "n": 6,
+   "name": "YouTube (private, scheduled)",
+   "rounds": []
+  }
+ ],
+ "review_waits": [],
+ "origin": {
+  "repo": "rifaterdemsahin/local-ai-vs-claude",
+  "repo_created": "2026-11-29T23:04:00",
+  "first_commit": "",
+  "brief_committed": "2026-11-29T23:04:00",
+  "agent_started": "2026-11-29T23:04:00",
+  "public_release": "",
+  "research_url": "https://www.youtube.com/watch?v=MXze8s-7C7M",
+  "note": "No GitHub repo yet; clock zero = the creator's brief in chat (local folder created 23:12 UTC)."
+ }
+}

@@ -1,0 +1,632 @@
+WEBVTT
+
+00:00.000 --> 00:04.760
+If you pay Claude $20 a month, you rent a brain you'll never own and you rent it again
+
+00:04.760 --> 00:05.920
+every month.
+
+00:05.920 --> 00:08.920
+So the question a lot of you keep asking is fair.
+
+00:08.920 --> 00:13.160
+How far behind Claude is the AI you can run on your own computer right now?
+
+00:13.160 --> 00:18.520
+The honest answer has three parts, because coding, reasoning, and speed don't move together.
+
+00:18.520 --> 00:22.920
+On coding, a used graphics card runs a model that matches where Claude was about a year
+
+00:22.920 --> 00:24.120
+and a half ago.
+
+00:24.120 --> 00:29.360
+On raw smarts, the gap is wider, and even a $22,000 box doesn't close it.
+
+00:29.360 --> 00:35.120
+But on speed, local AI already keeps up, and on the right card, it pulls ahead.
+
+00:35.120 --> 00:39.360
+Before we climb the ladder, we need one ruler that measures Claude and the free models the
+
+00:39.360 --> 00:40.360
+same way.
+
+00:40.360 --> 00:43.840
+I'm using the Artificial Analysis Intelligence Index.
+
+00:43.840 --> 00:48.560
+It's an independent score built from hard, reasoning, knowledge, and coding tests, and
+
+00:48.560 --> 00:51.120
+every model sits the same set of tests.
+
+00:51.120 --> 00:53.120
+Here's where Claude sits today.
+
+00:53.120 --> 00:58.840
+Anthropics top model, Fable 5.2, scores 65, OPUS scores 59, and that's the bar I'll
+
+00:58.840 --> 01:00.800
+measure every box against.
+
+01:00.800 --> 01:02.840
+Sonnet sits just under it.
+
+01:02.840 --> 01:05.940
+That's why I think most people never need the bigger one.
+
+01:05.940 --> 01:10.760
+Then there's Haiku, Claude's smallest and cheapest model, and it scores 36.
+
+01:10.760 --> 01:11.760
+Remember that one?
+
+01:11.760 --> 01:15.320
+Because it comes back later, and it isn't kind to anyone's hardware.
+
+01:15.320 --> 01:17.920
+For coding, we'll add a second ruler.
+
+01:17.920 --> 01:22.320
+Sweebench Verified is a test built from real bugs and real projects, and Anthropic Publish
+
+01:22.320 --> 01:25.060
+Claude's score on it for years.
+
+01:25.060 --> 01:27.680
+That lets us do something useful with these numbers.
+
+01:27.680 --> 01:31.840
+We can match each local model to the month Claude hit the same score and count how many
+
+01:31.840 --> 01:34.280
+months behind your card really is.
+
+01:34.280 --> 01:36.480
+For speed, the ruler is simple.
+
+01:36.480 --> 01:41.520
+OPUS writes about 110 tokens a second through Anthropic Servers, and Sonnet writes a bit
+
+01:41.520 --> 01:43.000
+faster than that.
+
+01:43.000 --> 01:47.480
+To put that in human terms, you read somewhere between 5 and 10 tokens a second.
+
+01:47.480 --> 01:52.040
+So Claude already writes 10 times faster than you can follow it, and the question is whether
+
+01:52.040 --> 01:55.800
+your card can keep that pace too.
+
+01:55.800 --> 01:56.800
+Quick Add
+
+01:56.800 --> 02:01.360
+This one's for Zoneblade, it's a VPN that runs inside your browser, and it's completely
+
+02:01.360 --> 02:02.640
+free.
+
+02:02.640 --> 02:07.920
+Every website you open can see your IP address, which gives away your location, and on public
+
+02:07.920 --> 02:13.720
+Wi-Fi, in a hotel, an airport, or a coffee shop, whoever runs the network can see exactly
+
+02:13.720 --> 02:18.720
+which sites you visit, and a hacker on the same Wi-Fi can watch where you go online and
+
+02:18.720 --> 02:20.840
+steal your passwords.
+
+02:20.840 --> 02:26.060
+That's why you want a VPN on whenever you're browsing, and with Zoneblade, it's one switch.
+
+02:26.060 --> 02:28.580
+Your connection to Zoneblade is encrypted.
+
+02:28.580 --> 02:33.000
+So the sites you visit stay completely private from that network, and websites only see an
+
+02:33.000 --> 02:35.220
+address in the country you pick.
+
+02:35.220 --> 02:38.180
+Zoneblade doesn't keep a record of the sites you visit.
+
+02:38.180 --> 02:40.260
+You don't need an account or a card.
+
+02:40.260 --> 02:45.100
+There are no ads in it at all, and you get a gig-free every month across five countries.
+
+02:45.100 --> 02:48.100
+What I like is, each tab can have its own country.
+
+02:48.100 --> 02:52.820
+So one tab can be in Japan, while the rest of your browser stays at home, and Premium
+
+02:52.820 --> 02:57.460
+opens up every one of the 180 countries right across the world.
+
+02:57.460 --> 03:00.780
+Search Zoneblade in your extension store, or use the link in the description.
+
+03:00.780 --> 03:02.740
+Okay, back to the video.
+
+03:02.740 --> 03:05.660
+Let's start at the bottom, where a lot of you already are.
+
+03:05.660 --> 03:12.620
+The RTX 3060 with 12GB is $460 new this month, and it's still the cheapest new card I'd
+
+03:12.620 --> 03:14.060
+buy for this.
+
+03:14.060 --> 03:16.060
+What's the best model it can run?
+
+03:16.060 --> 03:17.940
+You'd expect something small and weak.
+
+03:17.940 --> 03:22.820
+It's actually Quen 3.635b, which is far bigger than 12GB.
+
+03:22.820 --> 03:26.460
+The trick is that only 3 billion of its parameters work on each word.
+
+03:26.460 --> 03:30.700
+So the busy part sits on the card, and the rest waits in system memory.
+
+03:30.700 --> 03:38.020
+One published run on a 3060, used 9.8GB of the card, and wrote 37.9 tokens a second.
+
+03:38.020 --> 03:41.900
+That's several times faster than you read on a card that costs less than two years of
+
+03:41.900 --> 03:44.060
+Claude Pro at the monthly price.
+
+03:44.060 --> 03:48.660
+We worked it out at $12 for every token per second, which is the cheapest bid anywhere
+
+03:48.660 --> 03:50.060
+on this ladder.
+
+03:50.060 --> 03:55.180
+Now the catch, that run used a short context window, about 8,000 tokens, and coding tools
+
+03:55.180 --> 03:56.880
+want far more than that.
+
+03:56.880 --> 04:01.220
+So this card is great for chat and small scripts, but it chokes on a whole project.
+
+04:01.220 --> 04:05.660
+If this just saved you from a bad buy, subscribe, there's a new one every day.
+
+04:05.660 --> 04:07.620
+Now back to the video.
+
+04:07.620 --> 04:12.540
+The RTX 5060 Ti with 16GB is $800 new this month.
+
+04:12.540 --> 04:15.260
+And here, the whole model finally sits on the card.
+
+04:15.260 --> 04:19.380
+The pick here is GP TOSS 20B from OpenAI.
+
+04:19.380 --> 04:25.260
+Hardware Corner measured it at 58.1 tokens a second, with 64,000 tokens of context loaded.
+
+04:25.260 --> 04:26.980
+So you can feed it real code.
+
+04:26.980 --> 04:28.420
+So how good is it?
+
+04:28.420 --> 04:31.460
+It scores 60.7 on SWE Bench verified.
+
+04:31.460 --> 04:37.940
+Claude 3.7 SON, ETST scored 63.7 on that same test back in February of 2025.
+
+04:37.940 --> 04:42.500
+So by our count, this card sits a little behind where Claude was 21 months ago.
+
+04:42.540 --> 04:44.140
+That's a long time in AI.
+
+04:44.140 --> 04:48.340
+It's the gap between a phone you bought new and one you'd hand down to your kid.
+
+04:48.340 --> 04:49.740
+And here's a reversal.
+
+04:49.740 --> 04:54.740
+The cheaper 12GB card runs a stronger coder, just with a shorter memory.
+
+04:54.740 --> 05:00.700
+So the extra $340 mostly buys you context, which matters a lot for coding tools and very
+
+05:00.700 --> 05:02.060
+little for chat.
+
+05:02.060 --> 05:06.380
+I'd only buy this card if you want a coding tool to see your whole project at once.
+
+05:06.380 --> 05:11.480
+If you mostly chat with it, I'd keep the money and stay on 12GB.
+
+05:11.480 --> 05:14.360
+This is where the gap gets small enough to matter.
+
+05:14.360 --> 05:20.280
+Used RTX 3090 cards are going for $1921 this month, which is painful for a card that came
+
+05:20.280 --> 05:28.760
+out in 2020, but 24GB lets the same Quen 336 35B sit on the card with a 65,000 token window
+
+05:28.760 --> 05:30.880
+and it fills the card to the brim.
+
+05:30.880 --> 05:37.720
+On a short prompt, it writes 101.7 tokens a second, and on a long one, it still does 80.9.
+
+05:37.720 --> 05:42.120
+So the 3090 writes almost as fast as Opus does through Anthropics servers from a box
+
+05:42.120 --> 05:46.720
+under your desk, and the score is 73.4 on SWE bench verified.
+
+05:46.720 --> 05:52.960
+Claude Sun, it4 scored 72.7 when it launched in May of 2025.
+
+05:52.960 --> 05:54.320
+Let's do the count.
+
+05:54.320 --> 05:59.640
+A used 3090 today runs a coder that edges past Claude from 18 months ago.
+
+05:59.640 --> 06:03.020
+That's my pick for anyone who wants local coding to feel real.
+
+06:03.020 --> 06:05.320
+But I don't want to oversell it.
+
+06:05.320 --> 06:12.640
+Planet 4.6 scored 79.6 back in February, and today's Claude is further ahead than that.
+
+06:12.640 --> 06:15.840
+So what does 18 months behind actually feel like?
+
+06:15.840 --> 06:20.760
+On a single bug in a single file, a model at this level scores like the Claude people
+
+06:20.760 --> 06:26.480
+were paying for last spring, where it falls behind is the long job, 20 steps in a terminal,
+
+06:26.480 --> 06:30.720
+three files at once, a plan it has to remember for an hour, that's what today's Claude
+
+06:30.720 --> 06:32.200
+is built for.
+
+06:32.200 --> 06:34.760
+And that's where the free models drift.
+
+06:34.760 --> 06:39.000
+And under our video on running AI on your own hardware asked this exactly.
+
+06:39.000 --> 06:43.560
+They wanted to know what home hardware gets you to about 50% of Claude's speed and smarts
+
+06:43.560 --> 06:44.560
+on speed.
+
+06:44.560 --> 06:49.040
+The 3090 is already there, and then some at almost the pace of Opus itself.
+
+06:49.040 --> 06:51.680
+On smarts, let's use the independent index.
+
+06:51.680 --> 06:58.800
+The dense Quen 3.827B also fits on this card, and it scores 20 against Opus at 59.
+
+06:58.800 --> 07:01.400
+That's 34% by our maths.
+
+07:01.400 --> 07:06.840
+So on general smarts, 24 gigabytes gets you about a third of Claude, not a half.
+
+07:06.840 --> 07:12.560
+It runs at 33.95 tokens a second, with 64,000 tokens loaded.
+
+07:12.560 --> 07:14.580
+So it's still quick enough to use all day.
+
+07:14.580 --> 07:18.840
+To get to half, you need a lot more memory, and we'll price that in a minute.
+
+07:18.840 --> 07:22.600
+Tell me in the comments which card you're running, and which model you've actually kept
+
+07:22.600 --> 07:24.120
+on it.
+
+07:24.120 --> 07:28.520
+The RTX 5090 is the card everyone wants, and here's what it gets, right.
+
+07:28.520 --> 07:35.720
+On the same Quen 3.635B, one owner's Lama CPP run hit 270.97 tokens a second.
+
+07:35.720 --> 07:37.520
+That's faster than any Claude model.
+
+07:37.520 --> 07:43.440
+Haiku Claude Speed Demon writes 254, and it's more than twice the speed of Opus, so on speed
+
+07:43.440 --> 07:47.280
+alone the 5090 is the one card here that's clearly ahead.
+
+07:47.280 --> 07:52.720
+Now the part that annoys me, the cheapest 5090 this month is $6,200, more than three
+
+07:52.720 --> 07:55.840
+times what the 3090 costs.
+
+07:55.840 --> 07:59.520
+And for that money, you run the same model with the same score.
+
+07:59.520 --> 08:05.040
+Divide price by speed, and the 5090 comes to $23 per token per second against $19 for
+
+08:05.040 --> 08:09.760
+the used 3090, so you pay three times as much to wait less for an answer that's exactly
+
+08:09.760 --> 08:10.760
+as good.
+
+08:10.760 --> 08:15.620
+I'd skip it for this, speed isn't the gap you're trying to close, let's sit on speed
+
+08:15.620 --> 08:18.560
+for a second, because the charts usually skip it.
+
+08:18.560 --> 08:21.800
+Claude Speed depends on how hard you let it think.
+
+08:21.800 --> 08:28.320
+At its highest effort setting, Opus 5.5 takes 357 seconds before the first word of its answer.
+
+08:28.320 --> 08:31.720
+That's almost six minutes of thinking before it starts writing.
+
+08:31.720 --> 08:36.880
+At the low setting it starts in under six seconds, but at that setting it scores 35,
+
+08:36.880 --> 08:38.140
+just below Haiku.
+
+08:38.140 --> 08:41.520
+Your own card has no queue, no busy hour, and no weekly cap.
+
+08:41.520 --> 08:45.640
+It answers just as fast in the middle of the night as it does on launch day, but speed
+
+08:45.640 --> 08:47.440
+only helps if the answer is good.
+
+08:47.440 --> 08:50.760
+A fast wrong answer is just a wrong answer that arrived early.
+
+08:50.760 --> 08:52.600
+So two things so far.
+
+08:52.600 --> 08:57.240
+Local AI keeps pace with Opus from the 3090 up, and it's about a year and a half behind
+
+08:57.240 --> 08:58.480
+on coding.
+
+08:58.480 --> 09:02.240
+The real gap is smart, so let's go find more memory.
+
+09:02.240 --> 09:09.080
+The GMK TechEvo X2 has 128GB of shared memory for $3,500.
+
+09:09.080 --> 09:10.960
+That memory is why it's here.
+
+09:10.960 --> 09:13.380
+Because it fits models no gaming card can hold.
+
+09:13.380 --> 09:16.160
+The best one is Quinn 3.8 Flash Next.
+
+09:16.160 --> 09:23.160
+It has 125 billion parameters, and its 4-bit build needs 64GB, twice what a 5090 holds
+
+09:23.160 --> 09:28.960
+on the independent index it scores 29, against Opus that's 49%.
+
+09:28.960 --> 09:32.400
+So this is a box that answers our viewer's question.
+
+09:32.400 --> 09:35.960
+Half of Claude's smarts cost about $3,500.
+
+09:35.960 --> 09:39.680
+The catch is speed on a mini PC with the same chip.
+
+09:39.680 --> 09:45.360
+One owner got 20 tokens a second on a short prompt with a patched Lama CPP, and 15 once
+
+09:45.400 --> 09:47.320
+26,000 tokens were loaded.
+
+09:47.320 --> 09:52.080
+20 a second is still faster than you read, but it's a fifth of the 3090 speed, so you
+
+09:52.080 --> 09:54.440
+trade speed for brains.
+
+09:54.440 --> 09:58.680
+We worked out the cost per index point here at $121.
+
+09:58.680 --> 10:02.400
+Hold on to that, because the next box makes it look cheap.
+
+10:02.400 --> 10:05.840
+So how much of the gap closes when money is no object?
+
+10:05.840 --> 10:14.340
+The Mac Studio with the M5 Ultra and 512GB cost $22,299 on Apple's own store.
+
+10:14.340 --> 10:21.620
+It holds DeepSeq v4.1 flash, a 552 billion parameter model, and it runs it at 61-80 tokens
+
+10:21.620 --> 10:25.060
+a second, depending on how much context is loaded.
+
+10:25.060 --> 10:27.580
+That's genuinely fast for something that big.
+
+10:27.580 --> 10:31.420
+On the index it scores 33, which is 56% of Opus.
+
+10:31.420 --> 10:37.460
+Now here's the number nobody mentions, Claude's cheapest model Haiku 5.5 scores 36, so the
+
+10:37.460 --> 10:44.020
+best model that fits in a $22,000 Mac still scores below the smallest Claude you can rent.
+
+10:44.020 --> 10:50.540
+Add the price by the score and it comes to $676 per point, more than 5 times the EvoX2.
+
+10:50.540 --> 10:52.900
+And on long-agent work, the gap is ugly.
+
+10:52.900 --> 10:58.820
+On terminal bench 4, DeepSeq's own model card gives it 31.2, and Thropic gives Opus
+
+10:58.820 --> 11:05.020
+566.4, that's less than half on the work you'd buy a box like this for.
+
+11:05.020 --> 11:10.260
+So spending 6 times more than the EvoX2 buys you 4 index points, that's a terrible exchange
+
+11:10.260 --> 11:11.260
+rate.
+
+11:11.260 --> 11:15.800
+Similar to the Mac though, it's silent, it's tiny, and it runs a model this size faster
+
+11:15.800 --> 11:18.360
+than anything else you can put on a desk.
+
+11:18.360 --> 11:22.140
+If I already owned one for video work, I'd use it for this every day.
+
+11:22.140 --> 11:26.440
+But I'd never buy one to catch Claude, that's paying for a sports car to win a race, the
+
+11:26.440 --> 11:29.020
+bus already finished.
+
+11:29.020 --> 11:32.060
+So is there any free model that's actually close to Claude?
+
+11:32.060 --> 11:33.060
+Yes.
+
+11:33.060 --> 11:40.220
+Kimi K3.1 Pro is the top open model on the index right now at 46, that's 78% of Opus.
+
+11:40.220 --> 11:46.540
+On Moonshot's own table, it scores 65.7 on terminal bench 4, almost level with Opus.
+
+11:46.540 --> 11:51.460
+So at the very top, the free models are close, the best one sits 13 points under Opus and
+
+11:51.460 --> 11:53.160
+you can download it today.
+
+11:53.160 --> 11:59.260
+The problem is that it has 2.8 trillion parameters even squeezed to 4-bit by our maths, that's
+
+11:59.260 --> 12:04.460
+about 1.4 terabytes, almost 3 times what the biggest Mac holds.
+
+12:04.460 --> 12:06.740
+This is the part that surprised me most.
+
+12:06.740 --> 12:10.460
+So the gap between Claude and the best open model is small.
+
+12:10.460 --> 12:14.780
+The gap between Claude and the best model you can actually run at home is big and that
+
+12:14.780 --> 12:18.620
+second gap is mostly a memory problem.
+
+12:18.620 --> 12:20.660
+So let's finish where we started.
+
+12:20.660 --> 12:25.420
+With your $20 a month, if you just want a free assistant for chat and small scripts,
+
+12:25.420 --> 12:29.100
+the RTX 3060 at $460 is enough.
+
+12:29.100 --> 12:35.140
+It runs a coder that's level with mid-2025, Claude for $12 per token per second.
+
+12:35.140 --> 12:40.620
+If you code everyday and want the gap as small as a car can make it, get the used RTX 3090
+
+12:40.620 --> 12:41.620
+at 1921.
+
+12:41.620 --> 12:46.420
+It's 18 months behind on coding and close to Opus on speed, though against the monthly
+
+12:46.420 --> 12:50.780
+pro plan it takes 96 months to pay for itself before power.
+
+12:50.780 --> 12:54.740
+The 3090 is linked below the video and that's an affiliate link.
+
+12:54.740 --> 13:00.540
+If you want half of Claude's general smarts on your desk, the Evo X2 at $3,500 gets you
+
+13:00.540 --> 13:08.220
+49%, at $121 per point and if your work is long agent jobs across a whole code base,
+
+13:08.220 --> 13:10.020
+keep paying for Claude.
+
+13:10.020 --> 13:15.220
+No box on this list runs anything that keeps up there, yet not even the $22,000 one.
+
+13:15.220 --> 13:20.540
+Me, I'd run the 3090 for private and everyday work and keep a Claude plan for the hard jobs.
+
+13:20.540 --> 13:24.820
+The card takes the everyday load and the plan takes the jobs the card can't.
+
+13:24.820 --> 13:26.700
+So what do you want us to compare next?
+
+13:26.700 --> 13:30.220
+A model, a card, or a whole machine against Claude?
+
+13:30.220 --> 13:32.620
+Tell me in the comments which one you'd like to see in the next video.
+
