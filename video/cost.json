@@ -1,6 +1,6 @@
 {
  "title": "How Close Is Local AI to Claude? + My Local AI Plan",
- "version": "draft-v3",
+ "version": "draft-v4",
  "cap": null,
  "total": 0,
  "calls": 0,
@@ -15,8 +15,8 @@
   "research_url": "https://www.youtube.com/watch?v=MXze8s-7C7M",
   "note": "No GitHub repo yet; clock zero = the creator's brief in chat (local folder created 23:12 UTC)."
  },
- "elapsed_from_repo_min": 55.0,
- "runtime_s": 274.4,
+ "elapsed_from_repo_min": 96.0,
+ "runtime_s": 296.92,
  "by_category": [],
  "stages": [
   {
@@ -35,15 +35,16 @@
    "n": 1,
    "stage": "Draft rounds",
    "rounds": [
-    "draft-v1"
+    "draft-v1",
+    "draft-v4"
    ],
-   "agent_min": 55.0,
-   "machine_min": 26.1,
+   "agent_min": 85.0,
+   "machine_min": 33.0,
    "usd": 0,
    "done": true,
    "unknown": false,
-   "elapsed_min": 55.0,
-   "what": "brief \u2192 download + whisper (MXze8s-7C7M, 13:34), condense to 15 scenes / 4:34, add creator's local AI plan (s11\u2013s13), Kokoro voice, compose, QA (0 errors, \u221222.1 dB), render draft-v1.mp4"
+   "elapsed_min": 96.0,
+   "what": "brief \u2192 download + whisper (MXze8s-7C7M, 13:34), condense to 15 scenes / 4:34, add creator's local AI plan (s11\u2013s13), Kokoro voice, compose, QA (0 errors, \u221222.1 dB), render draft-v1.mp4 \u00b7 AI Studio + sanity recommendations applied, s11b added, rig photo B-roll, card ladder, Kokoro re-voice (16), render draft-v4 (4:57)"
   },
   {
    "n": 2,
@@ -106,7 +107,7 @@
    "what": ""
   }
  ],
- "agent_minutes": 55.0,
+ "agent_minutes": 85.0,
  "review_wait_minutes": 0,
  "previous": {
   "Video": 0.7,
@@ -117,5 +118,5 @@
  "previous_total": 1.39,
  "savings": [],
  "log": [],
- "generated": "2026-11-29"
+ "generated": "2026-11-30"
 }

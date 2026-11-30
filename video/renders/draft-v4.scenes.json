@@ -1,0 +1,85 @@
+{
+ "total": 296.92,
+ "scenes": [
+  {
+   "id": "s01",
+   "start": 0.0,
+   "label": "01 \u00b7 Hook: 18 months behind"
+  },
+  {
+   "id": "s02",
+   "start": 18.96,
+   "label": "02 \u00b7 Reframe: three gaps, one plan"
+  },
+  {
+   "id": "s03",
+   "start": 34.08,
+   "label": "03 \u00b7 Quick intro"
+  },
+  {
+   "id": "s04",
+   "start": 49.58,
+   "label": "04 \u00b7 The Claude scoreboard"
+  },
+  {
+   "id": "s05",
+   "start": 69.01,
+   "label": "05 \u00b7 Gap: the cheap cards"
+  },
+  {
+   "id": "s06",
+   "start": 85.88,
+   "label": "06 \u00b7 Gap: the used RTX 3090"
+  },
+  {
+   "id": "s07",
+   "start": 105.31,
+   "label": "07 \u00b7 Speed: local already wins"
+  },
+  {
+   "id": "s08",
+   "start": 122.43,
+   "label": "08 \u00b7 Pattern interrupt: remember one"
+  },
+  {
+   "id": "s09",
+   "start": 134.82,
+   "label": "09 \u00b7 Budget: 128GB vs 512GB"
+  },
+  {
+   "id": "s10",
+   "start": 157.49,
+   "label": "10 \u00b7 Who should buy what"
+  },
+  {
+   "id": "s11",
+   "start": 178.37,
+   "label": "11 \u00b7 My plan: the rig is already running"
+  },
+  {
+   "id": "s11b",
+   "start": 199.99,
+   "label": "12 \u00b7 Running 24/7: the operation"
+  },
+  {
+   "id": "s12",
+   "start": 214.47,
+   "label": "13 \u00b7 My unknowns"
+  },
+  {
+   "id": "s13",
+   "start": 237.5,
+   "label": "14 \u00b7 What needs to happen: go hybrid"
+  },
+  {
+   "id": "s14",
+   "start": 260.68,
+   "label": "15 \u00b7 Recap + question"
+  },
+  {
+   "id": "s15",
+   "start": 282.69,
+   "label": "16 \u00b7 CTA: Delivery Pilot on Skool"
+  }
+ ]
+}

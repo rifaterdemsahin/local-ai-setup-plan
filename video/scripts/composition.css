@@ -167,3 +167,7 @@ svg{overflow:visible}
 .dark .chip.gap{color:var(--orange);border-color:var(--orange)}
 .chip.cav{max-width:744px}
 
+
+/* local-ai-vs-claude v4: real rig photo (Ken Burns) behind s11 (media kind "bg") */
+#s11.scene{background-color:transparent;background-image:none}
+#s11 .stats .st p{color:#EAF2F5}

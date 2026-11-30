@@ -1,9 +1,16 @@
 [
  {
-  "priority": "must",
+  "priority": "should",
+  "scenes": "all",
+  "title": "Headroom: 4:57 of a 5:00 cap",
+  "why": "Any new line now needs a cut elsewhere. The sanity page warns below 15 s of headroom.",
+  "do": "Next trims, if needed: s09 (56 words) and s13 (60 words)."
+ },
+ {
+  "priority": "done",
   "scenes": "s13",
   "title": "Say what Jev is in five words",
-  "why": "Viewers have never heard of Jev. Right now it's a name with no job, so the most original part of your plan lands as noise.",
+  "why": "Applied in draft-v4: 'Jev, my routing layer'. Pronunciation still unconfirmed (Kokoro says 'jev').",
   "do": "e.g. 'Jev, my routing layer, decides…'. Also confirm how the voice should say it (rhymes with 'rev'?)."
  },
  {
@@ -14,24 +21,24 @@
   "do": "Either keep both conditions, or update the dashboard's KR1 and 'When to act' table to match."
  },
  {
-  "priority": "must",
+  "priority": "done",
   "scenes": "s12",
   "title": "Pick one token-volume figure",
-  "why": "s12 says ~20M tokens a month, but your dashboard's DeepInfra bill shows 3.34B tokens ($34.79), mostly Flash-class. Viewers who check your linked dashboard will see the mismatch.",
+  "why": "Applied in draft-v4: s12 uses the DeepInfra bill (3.34B tokens, $34.79, mostly Flash, break-even ≈ 56B/mo).",
   "do": "Use the measured DeepInfra figure and say which models it was on, or keep 20M and explain it means DeepSeek-class work only."
  },
  {
-  "priority": "should",
+  "priority": "done",
   "scenes": "s10",
   "title": "Spark vs EVO-X2: keep the number tied to what was measured",
-  "why": "The 49% of Opus was measured on the GMKtec EVO-X2 (AMD Strix Halo), not an NVIDIA DGX Spark. They're the same 128GB class, but the score isn't the Spark's.",
+  "why": "Applied in draft-v4.",
   "do": "Say 'a dedicated 128GB AI box, like an EVO-X2 or an NVIDIA Spark'. s09 already names the EVO-X2."
  },
  {
-  "priority": "should",
+  "priority": "done",
   "scenes": "s11",
   "title": "Use your real rig as B-roll (free)",
-  "why": "You own the strongest visual in the whole video: the open-air WRX80 frame with the 6900 XT. A real photo of it beats any chart for trust (§10b rung 4, your own image = no licence issue).",
+  "why": "Applied in draft-v4: rig photo behind s11 (Ken Burns).",
   "do": "Put images/open-air-gpu-rig-frame.webp from the plan repo behind s11 as a still with a slow zoom (kenburns.py), or film 10 s on your phone."
  },
  {
@@ -42,10 +49,10 @@
   "do": "Run llama-bench (ROCm) on Qwen3.6 35B-A3B Q4 and screen-record it (record_screen or ⌘⇧5). That answers one unknown and gives you the next video's hook."
  },
  {
-  "priority": "should",
+  "priority": "done",
   "scenes": "s14",
   "title": "Make the 'small build-ups' idea visible, not just said",
-  "why": "The new s14 line carries the plan's real wisdom (reliability is hard, adapt as models and cards change), but the recap row is the only place it appears.",
+  "why": "Applied in draft-v4: card ladder in s13.",
   "do": "In s13, show the card ladder (1 → 3 → 5 → 7 GPUs) that's already on your dashboard, each rung unlocked by a gate."
  },
  {

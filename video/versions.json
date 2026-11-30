@@ -1,5 +1,5 @@
 {
- "current": "draft-v3",
+ "current": "draft-v4",
  "stage": 1,
  "stages": [
   {
@@ -52,6 +52,24 @@
   }
  ],
  "versions": [
+  {
+   "id": "draft-v4",
+   "date": "2026-11-30",
+   "runtime": "4:57",
+   "mp4": "renders/draft-v4.mp4",
+   "scenes": "renders/draft-v4.scenes.json",
+   "vo": "renders/draft-v4.vo.json",
+   "changes": [
+    "Voiced + rendered (Kokoro): draft-v3 notes plus AI Studio and sanity recommendations; 16 scenes, 4:57",
+    "s01 hook: 'I'm running these numbers to decide which of my 300 bots can move off Claude onto my own rig' (live R&D framing)",
+    "s12: real DeepInfra figure (3.34B tokens for $34.79, mostly Flash → break-even ≈ 56B/mo) replaces '20M vs 1.3B'",
+    "s13: 'Jev, my routing layer'; card ladder 1 → 3 → 5 → 7 GPUs (16 → 112GB), each rung unlocked by 2 clients or bots doing meaningful work",
+    "s10: '128GB AI box, like an EVO-X2 or an NVIDIA Spark'",
+    "s11: real rig photo (open-air WRX80 frame) behind the scene, slow Ken Burns zoom",
+    "NEW s11b: runs 24/7, built for the long run because agents are here to stay; heat, internet and workload are monitored",
+    "Trims to stay under 5:00: s02, s03 (shorter intro), s04, s05, s06, s07, s09, s10, s14"
+   ]
+  },
   {
    "id": "draft-v3",
    "date": "2026-11-30",
