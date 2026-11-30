@@ -74,7 +74,7 @@
  {
   "id": "s12",
   "label": "My unknowns",
-  "visual": "Paper. Four question cards: ❓ 3.34B tokens on DeepInfra, mostly DeepSeek, $34.79 → break-even ≈ 56B/mo · ❓ real AMD speed · ❓ how many models at once in 112GB+, and does it make sense · ❓ will clients pay a price that covers storage + hardware (any bots, not just £225 email bots).",
+  "visual": "Paper. Four question cards: ❓ volume = current bot figures (3.34B tokens on DeepInfra, mostly DeepSeek, $34.79; Claude + Gemini plans not included) · ❓ real AMD speed (people use what they have, or what they can get on eBay) · ❓ how many models at once in 112GB+ · ❓ clients or my own use cases: enough to cover storage + hardware?",
   "text": "Four unknowns. Volume: three point three billion tokens on DeepInfra, mostly DeepSeek, for thirty five dollars, so the rig only breaks even near fifty six billion a month. Real AMD speed. How many models can run at once in one hundred and twelve gigabytes, and does that make sense? And will clients pay for bots enough to cover storage and hardware?"
  },
  {
@@ -86,8 +86,8 @@
  {
   "id": "s14",
   "label": "Recap + question",
-  "visual": "Centred recap: 1 GAP 18 months on coding · 2 SPEED local wins · 3 BUDGET memory = smarts · 4 MY PLAN small build-ups, adapt as models & cards change.",
-  "text": "Recap. Local AI is about eighteen months behind on coding, and already wins on speed. Smarts cost memory. Running AI reliably on premise is hard, so no big bang: small build ups, adapting as models and cards change. Build with it, and learn to fix it. Would you run AI at home? Tell me in the comments."
+  "visual": "Centred recap in plain words: 1 codes like Claude did ~18 months ago · 2 already faster · 3 smarter = more memory = more money · 4 accept the unknowns, build in small steps. Question: on premise or at home?",
+  "text": "One: local AI codes like Claude did about eighteen months ago. Two: it is faster. Three: smarter models need more memory, and memory costs money. Four: I accept the unknowns, and build in small steps as models and cards change. Build with it, and learn to fix it. Would you run AI on premise, or at home? Tell me in the comments."
  },
  {
   "id": "s15",

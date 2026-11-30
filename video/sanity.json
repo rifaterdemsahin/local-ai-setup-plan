@@ -1,8 +1,8 @@
 {
  "verdict": "CHECK",
  "counts": {
-  "pass": 26,
-  "warn": 4,
+  "pass": 28,
+  "warn": 2,
   "fail": 0,
   "info": 1
  },
@@ -123,37 +123,37 @@
   },
   {
    "group": "Build",
-   "name": "Latest render draft-v7.mp4 matches the composition length",
+   "name": "Latest render final.mp4 matches the composition length",
    "status": "pass",
-   "detail": "MP4 292.0 s · composition 291.9 s",
+   "detail": "MP4 291.9 s · composition 291.9 s",
    "fix": ""
   },
   {
    "group": "Build",
    "name": "Latest render ≤ 5:00",
    "status": "pass",
-   "detail": "4:52.0",
+   "detail": "4:51.9",
    "fix": ""
   },
   {
    "group": "Build",
    "name": "Loudness ≈ −22 dB mean",
-   "status": "warn",
-   "detail": "-19.6 dB",
+   "status": "pass",
+   "detail": "-22.1 dB",
    "fix": "VO_VOL in build_composition.py (§5)."
   },
   {
    "group": "Build",
    "name": "Last hyperframes check",
    "status": "pass",
-   "detail": "0 errors · 0.1 h ago",
+   "detail": "0 errors · 3.0 h ago",
    "fix": "node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs check"
   },
   {
    "group": "Facts",
    "name": "Every claim checked against a source",
-   "status": "warn",
-   "detail": "0/8 supported · pending: #1, #2, #3, #4, #5, #6, #7, #8",
+   "status": "pass",
+   "detail": "8/8 supported",
    "fix": "Re-check before the spend gate (§9b step 0)."
   },
   {
@@ -167,21 +167,21 @@
    "group": "Money",
    "name": "No spend cap before the spend gate",
    "status": "pass",
-   "detail": "stage 3 · cap 3.0",
+   "detail": "stage 6 · cap 3.0",
    "fix": "Keep \"cap\": null in Phase 1 (§8.5)."
   },
   {
    "group": "Money",
    "name": "No paid calls in Phase 1",
    "status": "pass",
-   "detail": "20 fal calls logged",
+   "detail": "21 fal calls logged",
    "fix": ""
   },
   {
    "group": "Process",
    "name": "Telemetry logged (perf/stages.json)",
    "status": "pass",
-   "detail": "6 rounds logged",
+   "detail": "9 rounds logged",
    "fix": "Append each round (§0b)."
   },
   {
@@ -223,16 +223,16 @@
    "group": "Delivery",
    "name": "Working tree committed",
    "status": "info",
-   "detail": "74 uncommitted paths",
+   "detail": "42 uncommitted paths",
    "fix": ""
   }
  ],
  "recommendations": [
   {
-   "priority": "must",
+   "priority": "done",
    "scenes": "s12",
    "title": "Check the DeepInfra figure: $34.79 for 3.34B tokens ≈ $0.01 per million",
-   "why": "That's far below any DeepSeek price on DeepInfra (DeepSeek V3-class is roughly $0.3 per million or more). Either most tokens were a cheaper model or cache, or the bill covers a different period. You also mentioned 'DeepSeek 1017', which I couldn't match to a model name.",
+   "why": "Resolved: the source lists the model as 'DeepSeek V4.1 Flash 1017', a Flash-class model, so ≈ $0.01 per million tokens is plausible. 'DeepSeek 1017' = this model.",
    "do": "Open https://deepinfra.com/dash/usage, read tokens and cost per model for one month, and send me the DeepSeek line. I'll update s12 and the break-even (now ≈ 56B/mo at the blended price)."
   },
   {

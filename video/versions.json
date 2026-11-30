@@ -1,6 +1,6 @@
 {
- "current": "draft-v7",
- "stage": 3,
+ "current": "draft-v8",
+ "stage": 6,
  "stages": [
   {
    "n": 1,
@@ -52,6 +52,23 @@
   }
  ],
  "versions": [
+  {
+   "id": "draft-v8",
+   "date": "2026-11-30",
+   "runtime": "4:52",
+   "mp4": "renders/draft-v8.mp4",
+   "scenes": "renders/draft-v8.scenes.json",
+   "vo": "renders/draft-v8.vo.json",
+   "changes": [
+    "Polish round on draft-v7 (9 notes), $0.03: only s14 re-voiced; music refit free",
+    "Loudness fixed: −19.6 → −22.1 dB mean (voice 0.68, music 0.76)",
+    "s03 mission: 'So you can adapt to the new ways of working'; s04 chip in plain words",
+    "s12 cards: current bot figures (Claude + Gemini plans not included); 'people use what they have, or what they can get on eBay'; 'clients or my use cases'",
+    "s14 recap rewritten in plain words, with 'accept the unknowns'; question: 'on premise, or at home?'",
+    "Delivery render (1080p) uploaded PRIVATE to YouTube: https://youtu.be/PJEMduqOxAA; claims 8/8 supported; Studio copyright check PASS",
+    "Reusable outro kit: work-and-meaning/kit/outro (MASTER_SPEC §1.3a)"
+   ]
+  },
   {
    "id": "draft-v7",
    "date": "2026-11-30",

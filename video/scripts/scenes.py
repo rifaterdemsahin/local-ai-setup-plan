@@ -64,7 +64,7 @@ S.append(dict(id="s03", dark=False, rule=0, kick="QUICK INTRO", html=f"""
     <div class="ichip c3">🛠️ I help people build &amp; fix AI systems</div>
   </div>
 </div>
-<div class="mission">Build and fix <strong>agentic systems</strong>.</div>
+<div class="mission">So you can <strong>adapt to the new ways of working</strong>.</div>
 <div class="own-views mono" data-layout-ignore>VIEWS ARE MY OWN</div>
 """, anims=[(".intro-card", "rise", 0.02, None), (".avatar", "pop", "w:rifat", None),
             (".fullname", "fade", "w:based", .6), (".worked", "fade", "w:worked", .5),
@@ -80,7 +80,7 @@ S.append(dict(id="s04", dark=False, rule=0, kick="ARTIFICIAL ANALYSIS INTELLIGEN
   <div class="row r1"><span>Claude Opus 5.5 · flagship</span><div style="display:flex;align-items:center;gap:28px"><div class="hb b1" style="width:1180px;background:#08897C"></div><b class="tl n1">59</b></div></div>
   <div class="row r2"><span>Claude Haiku 5.5 · cheapest</span><div style="display:flex;align-items:center;gap:28px"><div class="hb b2" style="width:720px;background:#0E1626"></div><b class="n2">36</b></div></div>
 </div>
-<div class="chip cmon" style="left:96px;top:800px">💻 Coding: each local model's SWE-bench score → the month Claude first hit it</div>
+<div class="chip cmon" style="left:96px;top:800px">💻 Coding: how many months ago Claude was this good</div>
 """, anims=[(".b1", "growX", "w:opus", None), (".n1", "count", "w:fifty", [59, "", "", 0]),
             (".b2", "growX", "w:haiku", None), (".n2", "count", "w:thirty", [36, "", "", 0]), (".cmon", "rise", "w:coding", None)]))
 
@@ -202,10 +202,10 @@ _u = lambda cls, left, top, color, label, title, body: f"""
 </div>"""
 S.append(dict(id="s12", dark=False, rule=4, kick="FOUR UNKNOWNS", html="""
 <div class="h">What I <em>don't know</em> yet. ❓</div>""" +
-    _u("u1", 96, 300, "#E5470E", "❓ 1 · VOLUME", "3.34B tokens · $34.79", "DeepInfra, mostly DeepSeek: break-even ≈ 56B/mo.") +
-    _u("u2", 984, 300, "#E5470E", "❓ 2 · AMD SPEED", "These benchmarks are NVIDIA", "RX 6800/6900 on ROCm: untested.") +
+    _u("u1", 96, 300, "#E5470E", "❓ 1 · VOLUME", "3.34B tokens · $34.79", "Current bot figures (DeepInfra, mostly DeepSeek). Claude + Gemini plans not included.") +
+    _u("u2", 984, 300, "#E5470E", "❓ 2 · AMD SPEED", "These benchmarks are NVIDIA", "People use what they have, or what they can get on eBay.") +
     _u("u3", 96, 620, "#E5470E", "❓ 3 · MODELS AT ONCE", "How many run in 112GB+?", "And does running several make sense?") +
-    _u("u4", 984, 620, "#E5470E", "❓ 4 · CLIENTS", "Pay for storage + hardware?", "Any bots, not just £225 email bots."),
+    _u("u4", 984, 620, "#E5470E", "❓ 4 · CLIENTS OR MY USE CASES", "Enough to cover storage + hardware?", "Any bots, not just £225 email bots."),
     anims=[(".u1", "pop", "w:volume", None), (".u2", "pop", "w:amd", None), (".u3", "pop", "w:models", None), (".u4", "pop", "w:sense", None)]))
 
 # 13 ── WHAT NEEDS TO HAPPEN: hybrid router + card ladder (paper) ──────────────
@@ -241,16 +241,16 @@ S.append(dict(id="s13", dark=False, rule=4, kick="WHAT NEEDS TO HAPPEN", html=""
 
 # 14 ── RECAP (paper, centred) ───────────────────────────────────────────────
 S.append(dict(id="s14", dark=False, rule=5, kick="RECAP", html="""
-<div class="h center">Four things to remember 🧭</div>
+<div class="h center">The recap, in plain words 🧭</div>
 <div class="rules center" style="top:290px;gap:30px;font-size:60px">
-  <div class="r r1" style="font-size:60px"><span class="n">1</span><span style="white-space:nowrap">📏 ~18 months behind on coding</span></div>
-  <div class="r r2" style="font-size:60px"><span class="n">2</span><span style="white-space:nowrap">⚡ Local already wins on speed</span></div>
-  <div class="r r3" style="font-size:60px"><span class="n">3</span><span style="white-space:nowrap">💾 Smarts cost memory</span></div>
-  <div class="r r4" style="font-size:60px"><span class="n">4</span><span style="white-space:nowrap">🛠️ Small build-ups, adapt as tech changes</span></div>
+  <div class="r r1" style="font-size:60px"><span class="n">1</span><span style="white-space:nowrap">📏 Codes like Claude did ~18 months ago</span></div>
+  <div class="r r2" style="font-size:60px"><span class="n">2</span><span style="white-space:nowrap">⚡ Already faster than Claude</span></div>
+  <div class="r r3" style="font-size:60px"><span class="n">3</span><span style="white-space:nowrap">💾 Smarter = more memory = more money</span></div>
+  <div class="r r4" style="font-size:60px"><span class="n">4</span><span style="white-space:nowrap">🧭 Accept the unknowns, build in small steps</span></div>
 </div>
-<div class="sub center q" style="left:0;width:1920px;max-width:none;text-align:center;top:880px;color:#0E1626;font-weight:700">Would you run AI at home? 💬 Tell me in the comments.</div>
-""", anims=[(".r1", "rise", "w:eighteen", None), (".r2", "rise", "w:speed", None), (".r3", "rise", "w:smarts", None),
-            (".r4", "rise", "w:small", None), (".q", "fade", "w:home", .8)]))
+<div class="sub center q" style="left:0;width:1920px;max-width:none;text-align:center;top:880px;color:#0E1626;font-weight:700">Would you run AI on premise, or at home? 💬 Tell me in the comments.</div>
+""", anims=[(".r1", "rise", "w:codes", None), (".r2", "rise", "w:faster", None), (".r3", "rise", "w:memory", None),
+            (".r4", "rise", "w:unknowns", None), (".q", "fade", "w:premise", .8)]))
 
 # 15 ── CTA (dark, centred) ──────────────────────────────────────────────────
 S.append(dict(id="s15", dark=True, rule=0, kick="", media={"kind": "bg"}, html="""

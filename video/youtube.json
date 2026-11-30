@@ -1,0 +1,26 @@
+{
+ "title": "How Close Is Local AI to Claude? (And My Hybrid Plan)",
+ "description": "A used graphics card now codes like Claude did 18 months ago, but a $22,299 Mac still scores below Claude's cheapest model. So how close is local AI, really? Not one number: three gaps. Coding, reasoning and speed. Then my own plan: a Threadripper Pro 3995WX rig already running in a storage unit, my four unknowns, and a hybrid where Jev, my routing layer, decides which of my 300 bots runs on Claude and which runs locally.\n\nAI is moving fast and raising the bar for all of us: build with it, and learn to fix it.\n\n👋 I'm Rifat Erdem Sahin, based in the UK. I've worked with IBM, Microsoft, Goldman Sachs, Accenture and Capgemini, and I help people build and fix agentic systems, so you can adapt to the new ways of working. Views are my own.\n\n🧑‍✈️ Build and fix AI systems with us:\n👉 Delivery Pilot community & courses on Skool (free for students): https://www.skool.com/delivery-pilot-8938\n👉 My local AI plan: live dashboard + break-even calculator: https://rifaterdemsahin.github.io/local-ai-setup-plan/\n\n💬 Would you run AI on premise, or at home? Tell me in the comments.\n\n⏱️ Chapters\n0:00 18 months behind Claude?\n0:17 Three gaps, not one number\n0:32 Intro: Rifat Erdem Sahin\n0:48 The Claude scoreboard\n1:06 Part 1: the gap (cheap cards)\n1:23 Used RTX 3090 vs Claude Sonnet 4\n1:42 Part 2: speed, where local wins\n2:00 Fast, not smart: go hybrid\n2:16 Part 3: the budget (128GB vs 512GB)\n2:39 Who should buy what\n2:59 Part 4: my rig is already running\n3:22 Running it 24/7\n3:35 My four unknowns\n3:58 What needs to happen\n4:14 Recap\n4:38 Join Delivery Pilot on Skool\n\n📚 Sources (figures as published by the source, November 2026)\n• Source video: How Close Is Local AI To Claude? by Locally: https://www.youtube.com/watch?v=MXze8s-7C7M\n• Locally: sources and workings: https://locallyexplains.site/how-far-behind-claude-is-local-ai/\n• Artificial Analysis Intelligence Index leaderboard: https://artificialanalysis.ai/leaderboards/models\n• Qwen3.6-35B-A3B model card (SWE-bench Verified 73.4): https://huggingface.co/Qwen/Qwen3.6-35B-A3B\n• Anthropic: Claude 4 (Sonnet 4, SWE-bench Verified 72.7%): https://www.anthropic.com/news/claude-4\n• Kimi K3 model card (2.8T parameters): https://huggingface.co/moonshotai/Kimi-K3\n• MacRumors: Mac Studio M5 Ultra 512GB: https://macrumors.com/2026/10/28/mac-studio-m5-ultra-512gb-ram/\nMy DeepInfra figures are my current bot usage (mostly DeepSeek V4.1 Flash 1017); Claude and Gemini plans are not included.\n\n🎬 Credit: commentary on and a condensed, re-voiced analysis of “How Close Is Local AI To Claude?” by Locally (https://www.youtube.com/watch?v=MXze8s-7C7M). No footage or audio from the original is used.\n\n🖼️ Image credits (modified: restyled with FLUX.2-klein): GPU photo by PantheraLeo1359531, CC BY 4.0; Mac Studio by KKPCW, CC BY-SA 4.0; mini PC by Nemo bis, CC BY-SA 3.0, all via Wikimedia Commons. The rig photo is my own.\n\n🤖 Made with AI: narration voice (ElevenLabs), background music (CassetteAI), the hook and rig motion (Nano Banana 2 + Kling) and concept illustrations (Canva AI) are AI-generated. Charts and animations are built in HyperFrames.\n",
+ "tags": [
+  "local AI",
+  "Claude",
+  "local LLM",
+  "RTX 3090",
+  "RTX 5090",
+  "Mac Studio",
+  "AI hardware",
+  "self-hosted AI",
+  "hybrid AI",
+  "AI agents",
+  "Qwen",
+  "DeepSeek",
+  "Threadripper",
+  "GPU rig",
+  "build with AI",
+  "Delivery Pilot",
+  "Rifat Erdem Sahin"
+ ],
+ "categoryId": "27",
+ "thumbnail": "renders/thumb.jpg",
+ "captions": "captions/en.srt"
+}

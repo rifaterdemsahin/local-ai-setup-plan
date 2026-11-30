@@ -13,7 +13,7 @@ VO_LEAD = 0.4      # voice starts this long after the scene's cut
 GAP = 1.0          # breath between voice lines
 OVERLAP = 0.7      # wipe transition overlap
 END_HOLD = 3.0
-VO_VOL = 0.9 if (root / "assets/music.mp3").exists() else 0.63  # Phase 2 with music bed uses 0.9; Phase 1 Kokoro solo uses 0.63 (≈ −22 dB)
+VO_VOL = 0.68 if (root / "assets/music.mp3").exists() else 0.63  # paid mix measured −19.6 dB at 0.9 → 0.68 (−2.4 dB) lands ≈ −22 dB  # Phase 2 with music bed uses 0.9; Phase 1 Kokoro solo uses 0.63 (≈ −22 dB)
 
 # ---------------------------------------------------------------- scenes
 # anims: (selector inside scene, kind, fraction of VO, extra)
@@ -179,7 +179,7 @@ if sfx_dir.exists():
             _len[name] = round(float(_sp.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)], capture_output=True, text=True).stdout), 2)
         audios.append(f'<audio id="sfx{k:03d}" class="clip" src="assets/sfx/{name}.wav" data-start="{t_abs}" data-duration="{min(_len[name], round(total - t_abs, 2))}" data-track-index="{30 + k % 3}" data-volume="{vol}"></audio>')
 if (root / "assets/music.mp3").exists():
-    audios.append(f'<audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="{total}" data-track-index="19" data-volume="1"></audio>')
+    audios.append(f'<audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="{total}" data-track-index="19" data-volume="0.76"></audio>')
 (root / "assets/vo.starts.json").write_text(json.dumps({s["id"]: round(T[s["id"]] + VO_LEAD, 2) for s in S}))
 
 CSS = open(root / "scripts/composition.css").read()

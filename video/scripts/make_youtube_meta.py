@@ -1,71 +1,68 @@
 """youtube.json (title, description with chapters, sources and credits, tags) from scenes.json. Edit TITLE / LINKS / CHAPTERS here."""
 import json, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
-TITLE = "Why 2027 Will Break Traditional Careers: Tony Robbins' 4 Survival Rules"
+TITLE = "How Close Is Local AI to Claude? (And My Hybrid Plan)"
 LINKS = {
     "Delivery Pilot community & courses on Skool (free for students)": "https://www.skool.com/delivery-pilot-8938",
-    "Delivery Pilot": "https://deliverypilot.net"
+    "My local AI plan: live dashboard + break-even calculator": "https://rifaterdemsahin.github.io/local-ai-setup-plan/",
 }
 CHAPTERS = {  # scene id → chapter title (YouTube: first at 0:00, each ≥ 10 s)
-    "s01": "The 2027 career cliff",
-    "s02": "Reframe: work is meaning, not just payroll",
+    "s01": "18 months behind Claude?",
+    "s02": "Three gaps, not one number",
     "s03": "Intro: Rifat Erdem Sahin",
-    "s04": "History: 1812 Luddites & 1830 Swing riots",
-    "s05": "Rule 1: Master the acceleration",
-    "s06": "The cognitive labor inversion",
-    "s07": "Fleet robotics: instant weight sync",
-    "s08": "Rule 2: Build agency, not credentials",
-    "s09": "Why the post-work leisure utopia fails",
-    "s10": "Timeline consensus: Kurzweil, Musk & Hinton",
-    "s11": "Rule 3: Retool before the shock",
-    "s12": "Autonomous drift & architectural repair",
-    "s13": "Craftsmanship & human taste",
-    "s14": "Rule 4: Learn to build and fix what breaks",
-    "s15": "The 2027 playbook (4 rules recap)",
-    "s16": "Join the cockpit on Skool"
+    "s04": "The Claude scoreboard",
+    "s05": "Part 1: the gap (cheap cards)",
+    "s06": "Used RTX 3090 vs Claude Sonnet 4",
+    "s07": "Part 2: speed, where local wins",
+    "s08": "Fast, not smart: go hybrid",
+    "s09": "Part 3: the budget (128GB vs 512GB)",
+    "s10": "Who should buy what",
+    "s11": "Part 4: my rig is already running",
+    "s11b": "Running it 24/7",
+    "s12": "My four unknowns",
+    "s13": "What needs to happen",
+    "s14": "Recap",
+    "s15": "Join Delivery Pilot on Skool",
 }
 SOURCES = [
-    ("Tony Robbins on The Diary of A CEO (via clip wc6-X5Z4hpk)", "https://youtu.be/wc6-X5Z4hpk"),
-    ("US Bureau of Labor Statistics (BLS): The Recession of 2007–2009 (8.7M jobs lost)", "https://www.bls.gov/spotlight/2012/recession/"),
-    ("UK Parliament Historical Records: Frame Breaking Act of 1812 & Luddite Revolts", "https://www.parliament.uk/about/living-heritage/transformingsociety/industrial-revolution/overview/luddites/"),
-    ("World Economic Forum: The Future of Jobs Report", "https://www.weforum.org/reports/the-future-of-jobs-report-2023/"),
-    ("Stanford HAI: AI Index Report (Enterprise & Frontier Compute Capex)", "https://aiindex.stanford.edu/report/"),
-    ("Goldman Sachs Global Investment Research: Generative AI and Global Labor", "https://www.goldmansachs.com/insights/pages/generative-ai-could-raise-global-gdp-by-7-percent.html"),
-    ("Ray Kurzweil: The Singularity Is Nearer (2029 AGI Forecast)", "https://www.penguinrandomhouse.com/books/217983/the-singularity-is-nearer-by-ray-kurzweil/"),
-    ("Geoffrey Hinton on AI Transition Compression (New York Times)", "https://www.nytimes.com/2023/05/01/technology/ai-problems-danger-chatgpt.html"),
-    ("Figure AI & Vision-Language-Action Fleet Robotics", "https://www.figure.ai/")
+    ("Source video: How Close Is Local AI To Claude? by Locally", "https://www.youtube.com/watch?v=MXze8s-7C7M"),
+    ("Locally: sources and workings", "https://locallyexplains.site/how-far-behind-claude-is-local-ai/"),
+    ("Artificial Analysis Intelligence Index leaderboard", "https://artificialanalysis.ai/leaderboards/models"),
+    ("Qwen3.6-35B-A3B model card (SWE-bench Verified 73.4)", "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"),
+    ("Anthropic: Claude 4 (Sonnet 4, SWE-bench Verified 72.7%)", "https://www.anthropic.com/news/claude-4"),
+    ("Kimi K3 model card (2.8T parameters)", "https://huggingface.co/moonshotai/Kimi-K3"),
+    ("MacRumors: Mac Studio M5 Ultra 512GB", "https://macrumors.com/2026/10/28/mac-studio-m5-ultra-512gb-ram/"),
 ]
 sc = json.load(open(root / "scenes.json"))
 mmss = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"
 ch = [f"{mmss(s['start'])} {CHAPTERS[s['id']]}" for s in sc["scenes"] if s["id"] in CHAPTERS]
 ch[0] = "0:00 " + ch[0].split(" ", 1)[1]
-desc = f"""Tony Robbins warned that by 2027, artificial intelligence and fleet-learned robotics will fracture traditional career ladders—and the biggest shock isn't just lost paychecks, it's the loss of human agency, dignity, and purpose. Because AI is moving fast and raising what's expected of everyone's skills, we need to build with AI and learn to fix it when it breaks.
+desc = f"""A used graphics card now codes like Claude did 18 months ago, but a $22,299 Mac still scores below Claude's cheapest model. So how close is local AI, really? Not one number: three gaps. Coding, reasoning and speed. Then my own plan: a Threadripper Pro 3995WX rig already running in a storage unit, my four unknowns, and a hybrid where Jev, my routing layer, decides which of my 300 bots runs on Claude and which runs locally.
 
-The 4 rules for 2027:
-1️⃣ Master the acceleration (the $1T+ commercial carrot & geopolitical race)
-2️⃣ Build agency, not credentials (shipped code & deployed agents beat static degrees)
-3️⃣ Retool before the shock (8.7M jobs vanished in 2008 before workers could adapt)
-4️⃣ Learn to build and fix what breaks (architecture, debugging & reliability are the moat)
+AI is moving fast and raising the bar for all of us: build with it, and learn to fix it.
 
-👋 I'm Rifat Erdem Sahin, based in the UK. Over 20 years, I've worked with IBM, Microsoft, Goldman Sachs, Accenture, and Capgemini. My mission is helping people build and fix agentic AI systems so they can lead in this new economy. Views are entirely my own.
+👋 I'm Rifat Erdem Sahin, based in the UK. I've worked with IBM, Microsoft, Goldman Sachs, Accenture and Capgemini, and I help people build and fix agentic systems, so you can adapt to the new ways of working. Views are my own.
 
-🧑‍✈️ Train as a Delivery Pilot: join our hands-on courses and community on Skool (free for students):
+🧑‍✈️ Build and fix AI systems with us:
 """ + "\n".join(f"👉 {k}: {v}" for k, v in LINKS.items()) + """
 
-💬 Which rule is yours for 2027? Tell me in the comments.
+💬 Would you run AI on premise, or at home? Tell me in the comments.
 
 ⏱️ Chapters
 """ + "\n".join(ch) + """
 
-📚 Sources
+📚 Sources (figures as published by the source, November 2026)
 """ + "\n".join(f"• {t}: {u}" for t, u in SOURCES) + """
+My DeepInfra figures are my current bot usage (mostly DeepSeek V4.1 Flash 1017); Claude and Gemini plans are not included.
 
-🎬 Credit: commentary and data analysis inspired by Tony Robbins' conversation on The Diary of A CEO (via https://youtu.be/wc6-X5Z4hpk). No footage or audio from the interview is used.
+🎬 Credit: commentary on and a condensed, re-voiced analysis of “How Close Is Local AI To Claude?” by Locally (https://www.youtube.com/watch?v=MXze8s-7C7M). No footage or audio from the original is used.
 
-🤖 Made with AI: the narration voice (ElevenLabs), background music (CassetteAI), and ambient background scenes (Nano Banana 2 + Kling) are AI-generated. Data diagrams and animations are built in HyperFrames.
+🖼️ Image credits (modified: restyled with FLUX.2-klein): GPU photo by PantheraLeo1359531, CC BY 4.0; Mac Studio by KKPCW, CC BY-SA 4.0; mini PC by Nemo bis, CC BY-SA 3.0, all via Wikimedia Commons. The rig photo is my own.
+
+🤖 Made with AI: narration voice (ElevenLabs), background music (CassetteAI), the hook and rig motion (Nano Banana 2 + Kling) and concept illustrations (Canva AI) are AI-generated. Charts and animations are built in HyperFrames.
 """
-tags = ["AI", "Tony Robbins", "2027 AI", "future of work", "AI and jobs", "career advice 2027", "agentic AI", "build with AI",
-        "AI engineering", "cognitive automation", "fleet robotics", "Ray Kurzweil 2029", "Delivery Pilot", "Rifat Erdem Sahin"]
+tags = ["local AI", "Claude", "local LLM", "RTX 3090", "RTX 5090", "Mac Studio", "AI hardware", "self-hosted AI", "hybrid AI",
+        "AI agents", "Qwen", "DeepSeek", "Threadripper", "GPU rig", "build with AI", "Delivery Pilot", "Rifat Erdem Sahin"]
 (root / "youtube.json").write_text(json.dumps({"title": TITLE, "description": desc, "tags": tags, "categoryId": "27",
-    "thumbnail": "renders/thumb.png", "captions": "captions/en.srt"}, indent=1, ensure_ascii=False))
+    "thumbnail": "renders/thumb.jpg", "captions": "captions/en.srt"}, indent=1, ensure_ascii=False))
 print("youtube.json", len(desc), "chars,", len(ch), "chapters")
