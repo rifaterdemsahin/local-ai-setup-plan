@@ -146,7 +146,7 @@
    "group": "Build",
    "name": "Last hyperframes check",
    "status": "pass",
-   "detail": "0 errors · 8.9 h ago",
+   "detail": "0 errors · 0.2 h ago",
    "fix": "node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs check"
   },
   {
@@ -181,7 +181,7 @@
    "group": "Process",
    "name": "Telemetry logged (perf/stages.json)",
    "status": "pass",
-   "detail": "11 rounds logged",
+   "detail": "12 rounds logged",
    "fix": "Append each round (§0b)."
   },
   {
@@ -223,7 +223,7 @@
    "group": "Delivery",
    "name": "Working tree committed",
    "status": "info",
-   "detail": "59 uncommitted paths",
+   "detail": "27 uncommitted paths",
    "fix": ""
   }
  ],

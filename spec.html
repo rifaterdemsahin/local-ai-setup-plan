@@ -38,7 +38,7 @@ article a{color:var(--teal)}
 [hidden]{display:none!important}
 @media (max-width:900px){.wrap{grid-template-columns:1fr} aside{position:static;max-height:none} article{padding:24px 20px}}
 </style></head><body>
-<header><div class="brand">📐 Spec · How Close Is Local AI to Claude? + My Local AI Plan</div><div class="links"><a href="ai-studio-feedback.html">🎬 AI Studio</a><a href="script.html">🎙️ Script</a><a href="prerequisites.html">✅ Prereqs</a><a href="broll.html">🎞️ B-roll</a><a href="player.html">▶️ Player</a><a href="review.html">📝 Feedback</a><a href="comment.html">📌 Comment</a><a href="stages.html">🗺️ Stages</a><a href="pipeline.html">🛤️ Pipeline</a><a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a><a href="cost.html">💸 Cost</a><a class="on" href="spec.html">📐 Spec</a></div></header>
+<header><div class="brand">📐 Spec · How Close Is Local AI to Claude? + My Local AI Plan</div><div class="links"><a href="ai-studio-feedback.html">🎬 AI Studio</a><a href="script.html">🎙️ Script</a><a href="prerequisites.html">✅ Prereqs</a><a href="broll.html">🎞️ B-roll</a><a href="player.html">▶️ Player</a><a href="review.html">📝 Feedback</a><a href="comment.html">📌 Comment</a><a href="stages.html">🗺️ Stages</a><a href="pipeline.html">🛤️ Pipeline</a><a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a><a href="cost.html">💸 Cost</a><a class="on" href="spec.html">📐 Spec</a><a href="release.html">🚀 Release</a></div></header>
 <div class="wrap">
 <aside>
   <div class="tabs"><button class="on" data-t="m">🧭 Master spec</button><button data-t="v">🎬 This video</button></div>
@@ -307,11 +307,12 @@ upload, <code>verify</code>, the Studio claims check, and only then
 <code>perf/claims.json</code> (<code>video.id</code>) and every page
 link to the new id. Never replace a video that is public or scheduled
 without the creator's say-so.</li>
-<li>📄 <strong>One menu, 13 real pages</strong> (creator's rule,
+<li>📄 <strong>One menu, real pages</strong> (creator's rule,
 2026-11-30): every page carries the same top menu, in this order, and
 every item opens its own HTML page: 🎬 AI Studio · 🎙️ Script · ✅
 Prereqs · 🎞️ B-roll · ▶️ Player · 📝 Feedback · 📌 Comment · 🗺️ Stages ·
-🛤️ Pipeline · 🔎 Claims · 🩺 Sanity · 💸 Cost · 📐 Spec (§16).</li>
+🛤️ Pipeline · 🔎 Claims · 🩺 Sanity · 💸 Cost · 📐 Spec, plus 🚀 Release
+once the final is approved (§16).</li>
 <li>🗣️ <strong>Feedback at every render</strong> (creator's rule,
 2026-11-30): after each render, the agent watches its own output
 (snapshots of every changed scene + frames pulled from the MP4 +
@@ -2094,6 +2095,17 @@ round</strong></td>
 <code>SPEC.md</code></td>
 <td>this spec, readable</td>
 </tr>
+<tr>
+<td>14</td>
+<td>🚀 Release</td>
+<td><code>/release.html</code></td>
+<td><code>make_release.py</code> ← <code>perf/release.json</code></td>
+<td><strong>from the moment the creator approves the final</strong>: 📍
+<em>you are here</em> on a 7-step track (built → watched on TV →
+scheduled → your Studio checks → public → launch day → after 48 h), what
+the agent already did, and every check left for the creator with ticks
+(saved in the browser) and MUST flags</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Relative links only</strong> on every page (and in
@@ -2191,6 +2203,16 @@ repo → YouTube elapsed, spend vs cap, agent / machine / elapsed time and
 money per stage, money by model, the previous video, what kept it down,
 every fal call. Built from the first draft.</li>
 <li>📐 <strong>Spec:</strong> §16.2.</li>
+<li>🚀 <strong>Release</strong> (creator's rule, 2026-11-30): when the
+creator says the final "looks good" (ideally after watching it on a TV),
+schedule it (§18 release slot), write <code>perf/release.json</code>,
+build <code>/release.html</code> and open it. Creator items: tick
+<em>Altered or synthetic content</em>, read
+title/description/chapters/links, confirm the schedule in Visibility,
+one English subtitle track, thumbnail at phone and TV size, unsourced
+creator claims, optional A/B test; launch day: pin the comment, share on
+Skool, answer first comments; after 48 h: CTR, average view duration,
+drop-offs → next video.</li>
 </ul>
 <p>Also published (linked from the pages, not the menu):
 <code>/renders/draft-vN.mp4</code> (all versions kept),
@@ -2297,6 +2319,11 @@ the channel title matches</strong></td>
 <td><code>publish_youtube.py check</code> ·
 <code>publish_youtube.py upload</code></td>
 <td>channel mismatch = exit 1; dry run prints what would be sent</td>
+</tr>
+<tr>
+<td>📅 Schedule an uploaded video (creator's say-so)</td>
+<td><code>publish_youtube.py update &lt;id&gt; --go --publish-at 2026-12-05T19:00:00Z</code></td>
+<td>private videos only; YouTube flips it public at that time</td>
 </tr>
 <tr>
 <td>⬆️ Upload</td>
@@ -2630,6 +2657,12 @@ containing the composition attribute counts as a second root.
 <li><strong>Release slots:</strong> the creator's rule is now <em>latest
 public or scheduled video + 2 days</em>, always appended (§18).</li>
 </ul></li>
+<li><strong>draft-v10 → release:</strong> the creator watched it on TV
+and approved it; scheduled for <strong>Fri 5 Dec 2026 19:00 UK</strong>
+(Tony Robbins video 3 Dec 19:00 + 2 days) with the new
+<code>update --publish-at</code>. New 🚀 Release checklist page
+(<code>/release.html</code>). The API lists two English caption tracks
+after replacing uploads: the creator keeps one.</li>
 </ul>
 </article><article id="doc-v" hidden><h1 id="v-spec-how-close-is-local-ai-to-claude--my-local-ai-plan">SPEC:
 How Close Is Local AI to Claude? + My Local AI Plan</h1>

@@ -1,0 +1,48 @@
+{
+ "video": {"id": "MTEB_pzcwBI", "version": "draft-v10", "runtime": "4:58", "title": "How Close Is Local AI to Claude? (And My Hybrid Plan)",
+           "publish_at": "2026-12-05T19:00:00Z", "publish_at_uk": "Fri 5 Dec 2026 · 19:00 UK",
+           "slot_rule": "Latest scheduled video (Tony Robbins, 3 Dec 19:00) + 2 days",
+           "studio": "https://studio.youtube.com/video/MTEB_pzcwBI/edit", "watch": "https://youtu.be/MTEB_pzcwBI"},
+ "you_are_here": "scheduled",
+ "steps": [
+  {"id": "built", "label": "Built & checked", "emoji": "🛠️"},
+  {"id": "watched", "label": "You watched it on TV", "emoji": "📺"},
+  {"id": "scheduled", "label": "Scheduled (private)", "emoji": "📅"},
+  {"id": "studio", "label": "Your Studio checks", "emoji": "🙋"},
+  {"id": "public", "label": "Goes public 5 Dec 19:00", "emoji": "🌍"},
+  {"id": "launch", "label": "Launch day: comment + share", "emoji": "📌"},
+  {"id": "after", "label": "After 48 h: read the numbers", "emoji": "📈"}
+ ],
+ "groups": [
+  {"title": "✅ Already done (agent)", "who": "agent", "items": [
+   {"key": "a1", "text": "Delivery render 1080p, 4:58 (under the 5:00 cap), loudness −22.0 dB", "done": true},
+   {"key": "a2", "text": "Content claims re-checked: 8 of 9 supported (the 9th is your 'Top 1% on GitHub')", "done": true, "link": "claims.html"},
+   {"key": "a3", "text": "YouTube copyright check: 'No claims were found in this video'", "done": true, "link": "https://studio.youtube.com/video/MTEB_pzcwBI/claims"},
+   {"key": "a4", "text": "Title, description with 17 chapters, sources, photo credits, AI disclosure, tags", "done": true},
+   {"key": "a5", "text": "Thumbnail and English captions uploaded", "done": true},
+   {"key": "a6", "text": "Uploaded PRIVATE; old private uploads deleted (PJEMduqOxAA, fwZN3kU2qA8)", "done": true},
+   {"key": "a7", "text": "Scheduled: public on Fri 5 Dec 2026, 19:00 UK (latest scheduled video + 2 days)", "done": true}
+  ]},
+  {"title": "📺 You: watch", "who": "you", "items": [
+   {"key": "y0", "text": "Watched the final version on TV and approved it ('this version looks good')", "done": true, "when": "2026-11-30"}
+  ]},
+  {"title": "🙋 You: in YouTube Studio, before 5 Dec 19:00", "who": "you", "items": [
+   {"key": "y1", "text": "Tick 'Altered or synthetic content: Yes' (Details → Show more → Altered content). The API can't confirm it.", "must": true, "link": "https://studio.youtube.com/video/MTEB_pzcwBI/edit"},
+   {"key": "y2", "text": "Read the title and description: chapters, source credit (Locally), photo credits, Skool link all right", "must": true, "link": "https://studio.youtube.com/video/MTEB_pzcwBI/edit"},
+   {"key": "y3", "text": "Check the schedule shows 'Scheduled · 5 Dec 2026, 19:00' (Visibility)", "must": true, "link": "https://studio.youtube.com/video/MTEB_pzcwBI/edit"},
+   {"key": "y4", "text": "Subtitles: the API lists two English tracks. Keep one, delete the duplicate (Subtitles tab)", "must": false, "link": "https://studio.youtube.com/video/MTEB_pzcwBI/translations"},
+   {"key": "y5", "text": "Thumbnail reads well small (phone) and large (TV)", "must": false},
+   {"key": "y6", "text": "'Top 1% on GitHub': send me a ranking link, or accept it as your own statement", "must": false, "link": "claims.html"},
+   {"key": "y7", "text": "Optional A/B test: ask me for the A/B kit (3 thumbnails + 3 titles), then start Test & Compare in Studio", "must": false, "link": "pipeline.html#ab"}
+  ]},
+  {"title": "📌 You: launch day (after it goes public, 5 Dec 19:00)", "who": "you", "items": [
+   {"key": "y8", "text": "Post and pin the comment (copy it from the Comment page, then ⋮ → Pin)", "must": true, "link": "comment.html"},
+   {"key": "y9", "text": "Share it in Delivery Pilot on Skool and your other channels", "must": false, "link": "https://www.skool.com/delivery-pilot-8938"},
+   {"key": "y10", "text": "Answer the first comments in the first hour", "must": false}
+  ]},
+  {"title": "📈 You: after 48 hours", "who": "you", "items": [
+   {"key": "y11", "text": "Check CTR, average view duration and where viewers drop off (Studio → Analytics); send me the numbers for the next video", "must": false},
+   {"key": "y12", "text": "If an A/B test ran: apply the winner and tell me which one", "must": false}
+  ]}
+ ]
+}

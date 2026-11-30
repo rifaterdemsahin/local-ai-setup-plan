@@ -271,7 +271,8 @@ try:
     runpy.run_path(str(root / "scripts/make_broll.py"))     # B-roll page (/broll.html)
     runpy.run_path(str(root / "scripts/make_prereqs.py"))   # prerequisites page (/prerequisites.html)
     runpy.run_path(str(root / "scripts/make_stages.py"))    # stages page (/stages.html)
-    runpy.run_path(str(root / "scripts/make_spec.py"))      # spec page (/spec.html): MASTER_SPEC + SPEC, readable
+    runpy.run_path(str(root / "scripts/make_spec.py"))
+    if (root / "perf/release.json").exists(): runpy.run_path(str(root / "scripts/make_release.py"))  # release checklist (/release.html)      # spec page (/spec.html): MASTER_SPEC + SPEC, readable
     import nav as _nav; _nav.apply()                         # one 13-item menu on every page
     runpy.run_path(str(root / "scripts/make_sanity.py"))    # sanity check page (/sanity.html), last: it checks the others
     _nav.apply([root / "sanity.html"])

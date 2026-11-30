@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🚀 Release checklist · How Close Is Local AI to Claude? + My Local AI Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--panel:#0e1626;--panel2:#121c30;--line:rgba(255,255,255,.1);--ink:#eaf2f5;--muted:#8fa3b0;--teal:#0bb5a4;--orange:#e5470e;--amber:#f2c14e;--border:rgba(11,181,164,.25)}
+*{box-sizing:border-box;margin:0;padding:0} [hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 20px;background:rgba(14,22,38,.95);border-bottom:1px solid var(--border);flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.brand{font:800 16px Outfit,sans-serif}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font:500 12px 'JetBrains Mono',monospace;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.links a.on{border-color:var(--teal);background:rgba(11,181,164,.12)}
+main{max-width:920px;margin:0 auto;padding:28px 20px 70px;display:flex;flex-direction:column;gap:18px}
+h1{font:800 32px Outfit,sans-serif} h2{font:700 21px Outfit,sans-serif;margin-bottom:10px}
+.lead{color:var(--muted)}
+.hero{background:linear-gradient(135deg,rgba(11,181,164,.18),rgba(14,22,38,.9));border:2px solid var(--teal);border-radius:16px;padding:20px 24px}
+.hero .big{font:800 30px Outfit,sans-serif;color:var(--teal)} .hero p{margin-top:6px}
+.hero a{color:var(--teal)}
+.track{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
+.stp{text-align:center} .stp .dot{width:44px;height:44px;margin:0 auto;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:var(--panel);font-size:20px}
+.stp.done .dot{background:var(--teal);color:#070b14;border-color:var(--teal);font-weight:800}
+.stp.now .dot{border:3px solid var(--amber);box-shadow:0 0 0 6px rgba(242,193,78,.18)}
+.stp .sl{font:600 12px Inter,sans-serif;margin-top:6px;color:var(--muted)} .stp.now .sl{color:var(--amber)} .stp.done .sl{color:var(--ink)}
+.here{font:700 13px 'JetBrains Mono',monospace;color:var(--amber)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.it{display:flex;align-items:flex-start;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.it label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;flex:1}
+.it input{width:22px;height:22px;margin-top:3px;accent-color:#0bb5a4;flex:none}
+.it.ticked .tx{color:var(--muted);text-decoration:line-through}
+.bx{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;flex:none;margin-top:3px;background:var(--teal);color:#070b14;font-weight:800;font-size:14px}
+.it.fixed .tx{color:#cfdbe0}
+.it a{color:var(--teal);font-size:14px;white-space:nowrap}
+.must{margin-left:auto;font:700 11px 'JetBrains Mono',monospace;color:var(--orange);border:1px solid var(--orange);border-radius:999px;padding:2px 8px;flex:none;margin-top:3px}
+.count{font:700 14px 'JetBrains Mono',monospace;color:var(--teal)}
+.note{font-size:12px;color:var(--muted)}
+@media (max-width:700px){.track{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<header><div class="brand">🚀 Release checklist</div><div class="links"><a href="ai-studio-feedback.html">🎬 AI Studio</a><a href="script.html">🎙️ Script</a><a href="prerequisites.html">✅ Prereqs</a><a href="broll.html">🎞️ B-roll</a><a href="player.html">▶️ Player</a><a href="review.html">📝 Feedback</a><a href="comment.html">📌 Comment</a><a href="stages.html">🗺️ Stages</a><a href="pipeline.html">🛤️ Pipeline</a><a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a><a href="cost.html">💸 Cost</a><a href="spec.html">📐 Spec</a><a class="on" href="release.html">🚀 Release</a></div></header>
+<main>
+<div><h1>🚀 Release checklist</h1><p class="lead">How Close Is Local AI to Claude? (And My Hybrid Plan) · draft-v10 · 4:58</p></div>
+<div class="hero"><div class="here">📍 YOU ARE HERE</div>
+ <div class="big">📅 Scheduled · goes public Fri 5 Dec 2026 · 19:00 UK</div>
+ <p>Private until then. Slot rule: Latest scheduled video (Tony Robbins, 3 Dec 19:00) + 2 days. <a href="https://studio.youtube.com/video/MTEB_pzcwBI/edit" target="_blank">Open in Studio ↗</a> · <a href="https://youtu.be/MTEB_pzcwBI" target="_blank">Watch (private) ↗</a></p>
+ <p class="count" id="cnt"></p>
+ <div class="track"><div class="stp done"><div class="dot">✓</div><div class="sl">Built &amp; checked</div></div><div class="stp done"><div class="dot">✓</div><div class="sl">You watched it on TV</div></div><div class="stp now"><div class="dot">📅</div><div class="sl">Scheduled (private)</div></div><div class="stp "><div class="dot">🙋</div><div class="sl">Your Studio checks</div></div><div class="stp "><div class="dot">🌍</div><div class="sl">Goes public 5 Dec 19:00</div></div><div class="stp "><div class="dot">📌</div><div class="sl">Launch day: comment + share</div></div><div class="stp "><div class="dot">📈</div><div class="sl">After 48 h: read the numbers</div></div></div></div>
+<section class="card"><h2>✅ Already done (agent)</h2><ul><li class="it fixed"><span class="bx on">✓</span><span class="tx">Delivery render 1080p, 4:58 (under the 5:00 cap), loudness −22.0 dB</span></li><li class="it fixed"><span class="bx on">✓</span><span class="tx">Content claims re-checked: 8 of 9 supported (the 9th is your &#x27;Top 1% on GitHub&#x27;) <a href="claims.html" target="_blank">open ↗</a></span></li><li class="it fixed"><span class="bx on">✓</span><span class="tx">YouTube copyright check: &#x27;No claims were found in this video&#x27; <a href="https://studio.youtube.com/video/MTEB_pzcwBI/claims" target="_blank">open ↗</a></span></li><li class="it fixed"><span class="bx on">✓</span><span class="tx">Title, description with 17 chapters, sources, photo credits, AI disclosure, tags</span></li><li class="it fixed"><span class="bx on">✓</span><span class="tx">Thumbnail and English captions uploaded</span></li><li class="it fixed"><span class="bx on">✓</span><span class="tx">Uploaded PRIVATE; old private uploads deleted (PJEMduqOxAA, fwZN3kU2qA8)</span></li><li class="it fixed"><span class="bx on">✓</span><span class="tx">Scheduled: public on Fri 5 Dec 2026, 19:00 UK (latest scheduled video + 2 days)</span></li></ul></section><section class="card"><h2>📺 You: watch</h2><ul><li class="it fixed"><span class="bx on">✓</span><span class="tx">Watched the final version on TV and approved it (&#x27;this version looks good&#x27;)</span></li></ul></section><section class="card"><h2>🙋 You: in YouTube Studio, before 5 Dec 19:00</h2><ul><li class="it"><label><input type="checkbox" data-k="y1"><span class="tx">Tick &#x27;Altered or synthetic content: Yes&#x27; (Details → Show more → Altered content). The API can&#x27;t confirm it. <a href="https://studio.youtube.com/video/MTEB_pzcwBI/edit" target="_blank">open ↗</a></span></label><span class="must">MUST</span></li><li class="it"><label><input type="checkbox" data-k="y2"><span class="tx">Read the title and description: chapters, source credit (Locally), photo credits, Skool link all right <a href="https://studio.youtube.com/video/MTEB_pzcwBI/edit" target="_blank">open ↗</a></span></label><span class="must">MUST</span></li><li class="it"><label><input type="checkbox" data-k="y3"><span class="tx">Check the schedule shows &#x27;Scheduled · 5 Dec 2026, 19:00&#x27; (Visibility) <a href="https://studio.youtube.com/video/MTEB_pzcwBI/edit" target="_blank">open ↗</a></span></label><span class="must">MUST</span></li><li class="it"><label><input type="checkbox" data-k="y4"><span class="tx">Subtitles: the API lists two English tracks. Keep one, delete the duplicate (Subtitles tab) <a href="https://studio.youtube.com/video/MTEB_pzcwBI/translations" target="_blank">open ↗</a></span></label></li><li class="it"><label><input type="checkbox" data-k="y5"><span class="tx">Thumbnail reads well small (phone) and large (TV)</span></label></li><li class="it"><label><input type="checkbox" data-k="y6"><span class="tx">&#x27;Top 1% on GitHub&#x27;: send me a ranking link, or accept it as your own statement <a href="claims.html" target="_blank">open ↗</a></span></label></li><li class="it"><label><input type="checkbox" data-k="y7"><span class="tx">Optional A/B test: ask me for the A/B kit (3 thumbnails + 3 titles), then start Test &amp; Compare in Studio <a href="pipeline.html#ab" target="_blank">open ↗</a></span></label></li></ul></section><section class="card"><h2>📌 You: launch day (after it goes public, 5 Dec 19:00)</h2><ul><li class="it"><label><input type="checkbox" data-k="y8"><span class="tx">Post and pin the comment (copy it from the Comment page, then ⋮ → Pin) <a href="comment.html" target="_blank">open ↗</a></span></label><span class="must">MUST</span></li><li class="it"><label><input type="checkbox" data-k="y9"><span class="tx">Share it in Delivery Pilot on Skool and your other channels <a href="https://www.skool.com/delivery-pilot-8938" target="_blank">open ↗</a></span></label></li><li class="it"><label><input type="checkbox" data-k="y10"><span class="tx">Answer the first comments in the first hour</span></label></li></ul></section><section class="card"><h2>📈 You: after 48 hours</h2><ul><li class="it"><label><input type="checkbox" data-k="y11"><span class="tx">Check CTR, average view duration and where viewers drop off (Studio → Analytics); send me the numbers for the next video</span></label></li><li class="it"><label><input type="checkbox" data-k="y12"><span class="tx">If an A/B test ran: apply the winner and tell me which one</span></label></li></ul></section>
+<p class="note">Your ticks are saved in this browser only. Generated by scripts/make_release.py from perf/release.json.</p>
+</main>
+<script>
+const KEY = "release-MTEB_pzcwBI";
+const st = JSON.parse(localStorage.getItem(KEY) || "{}");
+const boxes = [...document.querySelectorAll("input[data-k]")];
+const must = boxes.filter(b => b.closest(".it").querySelector(".must"));
+function paint() {
+  boxes.forEach(b => b.closest(".it").classList.toggle("ticked", b.checked));
+  const left = must.filter(b => !b.checked).length;
+  document.getElementById("cnt").textContent = left ? `🙋 ${left} MUST item(s) left for you · ${boxes.filter(b => !b.checked).length} in total` : "✅ All MUST items done";
+}
+boxes.forEach(b => { b.checked = !!st[b.dataset.k]; b.onchange = () => { st[b.dataset.k] = b.checked; localStorage.setItem(KEY, JSON.stringify(st)); paint(); }; });
+paint();
+</script></body></html>
