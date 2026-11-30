@@ -99,18 +99,7 @@
 <body>
 <header>
   <div class="brand">📝 Review · How Close Is Local AI to Claude? + My Local AI Plan</div>
-  <div class="links">
-    <select id="vsel" class="vsel" title="Versions: notes are kept per version"></select>
-    <button class="btn primary" id="stagesBtn" title="What happens next">🗺️ Stages</button>
-    <a href="player.html">▶️ Player</a>
-    <a href="script.html">🎙️ Script</a><a href="ai-studio-feedback.html">🎬 AI Studio</a><a href="broll.html">🎞️ B-roll</a><a href="prerequisites.html">✅ Prereqs</a>
-    <a href="comment.html">📌 Comment</a>
-    <a href="pipeline.html">🛤️ Pipeline</a>
-    <a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a>
-    <a href="cost.html">💸 Cost</a>
-    <a href="SPEC.md" target="_blank">📐 Spec</a>
-    <a href="FEEDBACK.md" target="_blank">📋 FEEDBACK.md</a>
-  </div>
+  <div class="links"><select id="vsel" class="vsel" title="Versions: notes are kept per version"></select><a href="ai-studio-feedback.html">🎬 AI Studio</a><a href="script.html">🎙️ Script</a><a href="prerequisites.html">✅ Prereqs</a><a href="broll.html">🎞️ B-roll</a><a href="player.html">▶️ Player</a><a class="on" href="review.html">📝 Feedback</a><a href="comment.html">📌 Comment</a><a href="stages.html">🗺️ Stages</a><a href="pipeline.html">🛤️ Pipeline</a><a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a><a href="cost.html">💸 Cost</a><a href="spec.html">📐 Spec</a></div>
 </header>
 
 <main>
@@ -234,7 +223,7 @@ async function copyText(t, msg) {
 }
 function openStages() { $("stagesModal").hidden = false; $("stagesClose").focus(); }
 function closeStages() { $("stagesModal").hidden = true; }
-$("stagesBtn").onclick = openStages;
+if ($("stagesBtn")) $("stagesBtn").onclick = openStages;
 $("stagesClose").onclick = closeStages;
 $("stagesModal").addEventListener("click", e => { if (e.target.id === "stagesModal") closeStages(); });
 

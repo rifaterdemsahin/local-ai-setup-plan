@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>📐 Spec · How Close Is Local AI to Claude? + My Local AI Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F3EC;--paper:#FFFFFF;--ink:#14202B;--muted:#5F6A7D;--line:rgba(14,22,38,.12);--teal:#08897C;--orange:#C2410C;--dark:#0e1626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 Inter,system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 20px;background:rgba(14,22,38,.96);color:#eaf2f5;border-bottom:1px solid rgba(11,181,164,.25);flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.brand{font:800 16px Outfit,sans-serif}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{color:#eaf2f5;text-decoration:none;font:500 12px 'JetBrains Mono',monospace;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.links a.on{border-color:#0bb5a4;background:rgba(11,181,164,.18)}
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;max-width:1240px;margin:0 auto;padding:24px 20px 80px}
+aside{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:14px;line-height:1.45}
+aside input{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:12px;background:var(--paper)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font:600 13px Inter,sans-serif;cursor:pointer}
+.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+aside ul{list-style:none;margin:0;padding-left:0} aside ul ul{padding-left:14px;border-left:2px solid var(--line);margin:4px 0 8px 4px}
+aside li{margin:3px 0} aside a{color:var(--ink);text-decoration:none} aside a:hover,aside a.cur{color:var(--teal);font-weight:600}
+article{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:40px 56px;max-width:860px}
+article h1{font:800 38px/1.2 Outfit,sans-serif;margin:0 0 20px}
+article h2{font:800 28px/1.25 Outfit,sans-serif;margin:48px 0 12px;padding-top:20px;border-top:2px solid var(--line)}
+article h3{font:700 21px/1.3 Outfit,sans-serif;margin:30px 0 8px;color:var(--teal)}
+article h4{font:700 18px Inter,sans-serif;margin:22px 0 6px}
+article p,article li{max-width:72ch}
+article ul,article ol{padding-left:24px} article li{margin:4px 0}
+article code{font:500 .86em 'JetBrains Mono',monospace;background:#F1EEE6;padding:1px 6px;border-radius:6px}
+article pre{background:var(--dark);color:#eaf2f5;border-radius:12px;padding:16px 18px;overflow:auto;font-size:14px;line-height:1.5}
+article pre code{background:none;padding:0;color:inherit}
+article table{border-collapse:collapse;width:100%;font-size:15px;margin:14px 0;display:block;overflow:auto}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top} article th{background:#F1EEE6}
+article blockquote{margin:16px 0;padding:10px 18px;border-left:4px solid var(--orange);background:#FFF6EF;border-radius:0 10px 10px 0}
+article a{color:var(--teal)}
+.hit{background:#FFE58A}
+.top{position:fixed;right:20px;bottom:20px;background:var(--teal);color:#fff;border-radius:999px;padding:10px 16px;text-decoration:none;font-weight:700}
+[hidden]{display:none!important}
+@media (max-width:900px){.wrap{grid-template-columns:1fr} aside{position:static;max-height:none} article{padding:24px 20px}}
+</style></head><body>
+<header><div class="brand">📐 Spec · How Close Is Local AI to Claude? + My Local AI Plan</div><div class="links"><a href="ai-studio-feedback.html">🎬 AI Studio</a><a href="script.html">🎙️ Script</a><a href="prerequisites.html">✅ Prereqs</a><a href="broll.html">🎞️ B-roll</a><a href="player.html">▶️ Player</a><a href="review.html">📝 Feedback</a><a href="comment.html">📌 Comment</a><a href="stages.html">🗺️ Stages</a><a href="pipeline.html">🛤️ Pipeline</a><a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a><a href="cost.html">💸 Cost</a><a class="on" href="spec.html">📐 Spec</a></div></header>
+<div class="wrap">
+<aside>
+  <div class="tabs"><button class="on" data-t="m">🧭 Master spec</button><button data-t="v">🎬 This video</button></div>
+  <input id="q" placeholder="🔍 Search the spec…" autocomplete="off">
+  <nav id="toc-m"><ul>
+<li><a
+href="#m-compass-master-spec-the-chart-paper-explainer-video-style"
+id="m-toc-compass-master-spec-the-chart-paper-explainer-video-style">🧭
+MASTER SPEC: the "Chart-Paper Explainer" video style</a></li>
+<li><a href="#m-compass-a--the-style" id="m-toc-compass-a--the-style">🧭
+A · THE STYLE</a>
+<ul>
+<li><a href="#m-1-clapper-what-this-style-is"
+id="m-toc-1-clapper-what-this-style-is">1. 🎬 What this style
+is</a></li>
+<li><a href="#m-2-handshake-ways-of-working"
+id="m-toc-2-handshake-ways-of-working">2. 🤝 Ways of working</a></li>
+</ul></li>
+<li><a href="#m-railway_track-b--the-pipeline"
+id="m-toc-railway_track-b--the-pipeline">🛤️ B · THE PIPELINE</a>
+<ul>
+<li><a href="#m-3-world_map-stages-time-and-money"
+id="m-toc-3-world_map-stages-time-and-money">3. 🗺️ Stages, time and
+money</a></li>
+<li><a
+href="#m-4-microscope-stage-0--research-reverse-response-marketing-creator"
+id="m-toc-4-microscope-stage-0--research-reverse-response-marketing-creator">4.
+🔬 Stage 0 · Research: reverse response marketing (creator)</a></li>
+<li><a href="#m-5-toolbox-setup-tools-keys-and-repo"
+id="m-toc-5-toolbox-setup-tools-keys-and-repo">5. 🧰 Setup: tools, keys
+and repo</a></li>
+</ul></li>
+<li><a href="#m-writing_hand-c--making-the-video"
+id="m-toc-writing_hand-c--making-the-video">✍️ C · MAKING THE VIDEO</a>
+<ul>
+<li><a href="#m-6-memo-script-translation-and-adaptation-rules"
+id="m-toc-6-memo-script-translation-and-adaptation-rules">6. 📝 Script:
+translation and adaptation rules</a></li>
+<li><a href="#m-7-art-design-system" id="m-toc-7-art-design-system">7.
+🎨 Design system</a></li>
+<li><a href="#m-8-stopwatch-timing-motion-and-the-generator"
+id="m-toc-8-stopwatch-timing-motion-and-the-generator">8. ⏱️ Timing,
+motion and the generator</a></li>
+<li><a href="#m-9-studio_microphone-voiceover"
+id="m-toc-9-studio_microphone-voiceover">9. 🎙️ Voiceover</a></li>
+<li><a href="#m-10-film_strip-b-roll"
+id="m-toc-10-film_strip-b-roll">10. 🎞️ B-roll</a></li>
+</ul></li>
+<li><a href="#m-repeat-d--rounds" id="m-toc-repeat-d--rounds">🔁 D ·
+ROUNDS</a>
+<ul>
+<li><a href="#m-11-free-phase-1--free-drafts-iterate-here"
+id="m-toc-11-free-phase-1--free-drafts-iterate-here">11. 🆓 Phase 1 ·
+free drafts (iterate here)</a></li>
+<li><a href="#m-12-repeat-review-loop"
+id="m-toc-12-repeat-review-loop">12. 🔁 Review loop</a></li>
+<li><a href="#m-13-credit_card-the-spend-gate"
+id="m-toc-13-credit_card-the-spend-gate">13. 💳 The spend gate</a></li>
+<li><a href="#m-14-moneybag-phase-2--paid-polish-falai"
+id="m-toc-14-moneybag-phase-2--paid-polish-falai">14. 💰 Phase 2 · paid
+polish (fal.ai)</a></li>
+<li><a href="#m-15-white_check_mark-qa-gate-and-render-feedback"
+id="m-toc-15-white_check_mark-qa-gate-and-render-feedback">15. ✅ QA
+gate and render feedback</a></li>
+</ul></li>
+<li><a href="#m-page_facing_up-e--pages-and-delivery"
+id="m-toc-page_facing_up-e--pages-and-delivery">📄 E · PAGES AND
+DELIVERY</a>
+<ul>
+<li><a href="#m-16-page_facing_up-the-pages-and-the-menu"
+id="m-toc-16-page_facing_up-the-pages-and-the-menu">16. 📄 The pages and
+the menu</a></li>
+<li><a href="#m-17-globe_with_meridians-web-hosting"
+id="m-toc-17-globe_with_meridians-web-hosting">17. 🌐 Web
+hosting</a></li>
+<li><a href="#m-18-tv-publishing-to-youtube-private-first"
+id="m-toc-18-tv-publishing-to-youtube-private-first">18. 📺 Publishing
+to YouTube (private first)</a></li>
+</ul></li>
+<li><a href="#m-white_check_mark-f--reference"
+id="m-toc-white_check_mark-f--reference">✅ F · REFERENCE</a>
+<ul>
+<li><a href="#m-19-no_entry_sign-banned-in-this-style"
+id="m-toc-19-no_entry_sign-banned-in-this-style">19. 🚫 Banned in this
+style</a></li>
+<li><a href="#m-20-white_check_mark-new-video-checklist"
+id="m-toc-20-white_check_mark-new-video-checklist">20. ✅ New video
+checklist</a></li>
+<li><a href="#m-21-books-lessons-log"
+id="m-toc-21-books-lessons-log">21. 📚 Lessons log</a></li>
+</ul></li>
+</ul></nav><nav id="toc-v" hidden><ul>
+<li><a href="#v-spec-how-close-is-local-ai-to-claude--my-local-ai-plan"
+id="v-toc-spec-how-close-is-local-ai-to-claude--my-local-ai-plan">SPEC:
+How Close Is Local AI to Claude? + My Local AI Plan</a>
+<ul>
+<li><a href="#v-0-versions" id="v-toc-0-versions">0. Versions</a></li>
+<li><a href="#v-1-source" id="v-toc-1-source">1. Source</a></li>
+<li><a href="#v-2-brief-creator-2026-11-29"
+id="v-toc-2-brief-creator-2026-11-29">2. Brief (creator,
+2026-11-29)</a></li>
+<li><a href="#v-3-thesis" id="v-toc-3-thesis">3. Thesis</a></li>
+<li><a href="#v-4-scene-table-source-chapter--scene"
+id="v-toc-4-scene-table-source-chapter--scene">4. Scene table (source
+chapter → scene)</a></li>
+<li><a href="#v-5-sources-to-verify" id="v-toc-5-sources-to-verify">5.
+Sources to verify</a></li>
+<li><a href="#v-6-asr-fixes" id="v-toc-6-asr-fixes">6. ASR
+fixes</a></li>
+</ul></li>
+</ul></nav>
+  <p style="color:var(--muted);font-size:12px;margin-top:16px">Source: <a href="MASTER_SPEC.md">MASTER_SPEC.md</a> · <a href="SPEC.md">SPEC.md</a><br>Generated by scripts/make_spec.py</p>
+</aside>
+<main><article id="doc-m"><h1 id="m-compass-master-spec-the-chart-paper-explainer-video-style">🧭
+MASTER SPEC: the "Chart-Paper Explainer" video style</h1>
+<p>The reusable recipe for turning <strong>any talk or video (any
+language)</strong> into an <strong>English, voice-led, data
+explainer</strong> in the chart-paper / dark-cockpit style used by <a
+href="https://github.com/rifaterdemsahin/junior-dev-pilots">junior-dev-pilots</a>
+and <a
+href="https://github.com/rifaterdemsahin/november-2026-last-video">november-2026-last-video</a>.</p>
+<p><strong>How to read it:</strong> the sections follow the order a
+video is made in, from picking a source to the YouTube upload. Read top
+to bottom for a new video. A per-video <code>SPEC.md</code> holds only
+what is <strong>specific</strong> to that video (source, thesis, scenes,
+sources to verify); everything else lives here. On every video site this
+file is readable at <strong>📐 Spec</strong>
+(<code>/spec.html</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Sections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🧭 <strong>A · The style</strong></td>
+<td>1 What this style is · 2 Ways of working</td>
+</tr>
+<tr>
+<td>🛤️ <strong>B · The pipeline</strong></td>
+<td>3 Stages, time and money · 4 Stage 0 research + outlier gate · 5
+Setup (tools, keys, repo)</td>
+</tr>
+<tr>
+<td>✍️ <strong>C · Making the video</strong></td>
+<td>6 Script rules · 7 Design system · 8 Timing and motion · 9 Voiceover
+· 10 B-roll</td>
+</tr>
+<tr>
+<td>🔁 <strong>D · Rounds</strong></td>
+<td>11 Phase 1 free drafts · 12 Review loop · 13 Spend gate · 14 Phase 2
+paid polish · 15 QA gate + render feedback</td>
+</tr>
+<tr>
+<td>📄 <strong>E · Pages and delivery</strong></td>
+<td>16 The pages and the menu · 17 Web hosting · 18 YouTube</td>
+</tr>
+<tr>
+<td>✅ <strong>F · Reference</strong></td>
+<td>19 Banned · 20 New video checklist · 21 Lessons log</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="m-compass-a--the-style">🧭 A · THE STYLE</h1>
+<h2 id="m-1-clapper-what-this-style-is">1. 🎬 What this style is</h2>
+<table>
+<tbody>
+<tr>
+<td>📐 <strong>Format</strong></td>
+<td>16:9, 1920×1080, 30 fps, 4–18 min long-form (+ optional 45 s
+shorts)</td>
+</tr>
+<tr>
+<td>💡 <strong>Core message</strong></td>
+<td><strong>AI is moving fast and raising what's expected of everyone's
+skills: we need to build with AI and learn to fix it.</strong> Every
+video carries it, whatever the topic (§6 rule 10).</td>
+</tr>
+<tr>
+<td>🦴 <strong>Spine</strong></td>
+<td>One thesis, argued with real numbers, scene by scene. Every scene =
+one voice line + one picture of one idea.</td>
+</tr>
+<tr>
+<td>🎙️ <strong>Voice</strong></td>
+<td>English narrator drives the clock. No on-camera presenter.</td>
+</tr>
+<tr>
+<td>🎨 <strong>Look</strong></td>
+<td>Light <em>chart paper</em> for numbers and story; <em>dark
+cockpit</em> for turning points and the close. Orange = the decline /
+the loser. Teal = the upswing / the winner.</td>
+</tr>
+<tr>
+<td>⚙️ <strong>Engine</strong></td>
+<td><a href="https://hyperframes.heygen.com">HyperFrames</a>: HTML + CSS
++ GSAP on a paused, seekable timeline → MP4.</td>
+</tr>
+<tr>
+<td>🌐 <strong>Delivery</strong></td>
+<td>A video site (review tool, player, 13 pages, MP4s) on Fly.io or
+GitHub Pages; repo on GitHub.</td>
+</tr>
+<tr>
+<td>🧾 <strong>Honesty</strong></td>
+<td>Every figure is sourced in <code>SPEC.md §Sources</code> and in the
+YouTube description (not on screen: the creator prefers clean frames).
+The source's own caveats stay in the narration.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="m-2-handshake-ways-of-working">2. 🤝 Ways of working</h2>
+<ol start="0" type="1">
+<li>🚦 <strong>Pass the outlier gate first</strong> (views ≥ 20×
+subscribers, <code>check_outlier.py</code>, §4), then <strong>start from
+research</strong>: pick a high-response outlier in the field with the
+youtube-research Outlier Scout. The creator's core message and learning
+points come in during the reviews.</li>
+<li>📦 <strong>One repo per video, one site per video</strong>, built
+from this kit. <code>SPEC.md</code> holds only what is specific to the
+video; this file holds the rest.</li>
+<li>🚀 <strong>Every change is committed, pushed and deployed</strong>,
+in both phases. No local-only states. Commit messages end with the
+co-author line.</li>
+<li>🔁 <strong>Review loop:</strong> the creator watches on the review
+site (📝 Feedback, <code>/review.html</code>), leaves timecoded notes,
+then uses <strong>📋 Copy prompt</strong> on 🗺️ Stages (or 📋 Copy for
+Claude) and pastes it in chat. Each round becomes
+<code>draft-vN+1</code> in the version picker; notes are logged in
+<code>FEEDBACK.md</code>.</li>
+<li>🔎 <strong>Fact-check everything</strong>, creator notes included: a
+claim without a primary source is reworded to what can be verified and
+raised as an open question.</li>
+<li>💳 <strong>Money:</strong> nothing paid before the spend gate. After
+it: live prices → estimate → stay inside the cap → log every call →
+<code>/cost.html</code>. Keys only from Azure Key Vault into a
+session-only env file; never in git, docs, logs, prompts or chat. A key
+pasted in chat is used session-only and should be rotated.</li>
+<li>⏳ <strong>Long jobs</strong> run in the background with
+<code>set -o pipefail</code>; tell the creator what is running and what
+it costs.</li>
+<li>📺 <strong>After the fal.ai content generation, auto upload in
+private mode and check content claims</strong> (creator's rule,
+2026-11-29): before upload, every claim on <code>/claims.html</code>;
+after upload, the Studio claims page must say no claims. Once the paid
+build passes QA: re-check every claim against its source (§18 step 0),
+render the delivery file, upload it <strong>private</strong> without
+waiting for another go-ahead. <strong>Going public, or scheduling a
+release, needs the creator's explicit say-so</strong>; space releases at
+least <strong>2 days</strong> after the channel's last public video
+(<code>publish_youtube.py recent</code>).</li>
+<li>📄 <strong>One menu, 13 real pages</strong> (creator's rule,
+2026-11-30): every page carries the same top menu, in this order, and
+every item opens its own HTML page: 🎬 AI Studio · 🎙️ Script · ✅
+Prereqs · 🎞️ B-roll · ▶️ Player · 📝 Feedback · 📌 Comment · 🗺️ Stages ·
+🛤️ Pipeline · 🔎 Claims · 🩺 Sanity · 💸 Cost · 📐 Spec (§16).</li>
+<li>🗣️ <strong>Feedback at every render</strong> (creator's rule,
+2026-11-30): after each render, the agent watches its own output
+(snapshots of every changed scene + frames pulled from the MP4 +
+loudness) and gives <strong>its own feedback</strong> in the round
+report: what it checked, what looks right, what is still weak, and what
+it would change next. The same points go into
+<code>perf/recommendations.json</code>, so <code>/sanity.html</code>
+shows them.</li>
+<li>📋 <strong>Every round ends with a report:</strong> live URL,
+version, runtime, scene count, spend so far (paid stages), what changed
+per note, the agent's render feedback (rule 9), claims dropped or fixed,
+open questions. Then wait for review.</li>
+<li>📐 <strong>Update this MASTER_SPEC at the end of every task</strong>
+with what was learned (§21), in work-and-meaning, and copy it into the
+video's repo.</li>
+</ol>
+<hr />
+<h1 id="m-railway_track-b--the-pipeline">🛤️ B · THE PIPELINE</h1>
+<h2 id="m-3-world_map-stages-time-and-money">3. 🗺️ Stages, time and
+money</h2>
+<p><strong>Principle: no money is spent until the words, the structure
+and the layout are approved.</strong> Every change in Phase 1 costs
+nothing, so iterate there as much as needed. Paid assets (voice, music,
+footage) are expensive to throw away: a script change after Phase 2
+means paying again for the voice of every changed scene, plus a music
+remix.</p>
+<pre><code>PHASE 1 · FREE DRAFTS (Kokoro)                                   ┃ GATE ┃  PHASE 2 · PAID POLISH (fal.ai)
+URL → outlier gate → download → transcribe → script → Kokoro VO  ┃  💳  ┃  ElevenLabs VO (+word timings) → music
+    → compose → check → render draft-vN → ship → review ─┐       ┃      ┃  → hero media → thumbnails + captions
+                     ▲                                   │       ┃      ┃  → render → ship → 1 review → delivery
+                     └──────────── feedback ─────────────┘       ┃      ┃  → private YouTube upload + claims check</code></pre>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Stage</th>
+<th>Phase</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>🔬 Research</td>
+<td>creator</td>
+<td>Outlier gate, pick the source (§4)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>✍️ Draft rounds</td>
+<td>free</td>
+<td>Kokoro voice, estimated word timing, as many rounds as needed
+(§11–12)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>💳 Spend gate</td>
+<td>approval</td>
+<td>Budget, key, live prices, estimate (§13)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>🎙️ Paid build</td>
+<td>paid</td>
+<td>ElevenLabs voice, music, hero media, captions (§14)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>✨ Polish review</td>
+<td>paid, small</td>
+<td>Re-voice changed scenes only, free music refit</td>
+</tr>
+<tr>
+<td>5</td>
+<td>🎬 Delivery render</td>
+<td>free</td>
+<td><code>-q delivery</code>, 1080p</td>
+</tr>
+<tr>
+<td>6</td>
+<td>📺 YouTube</td>
+<td>free</td>
+<td>Claims, metadata, thumbnail, private upload, Studio check (§18)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="m-stopwatch-expected-cost-per-stage">⏱️ Expected cost per
+stage</h3>
+<p><strong>The clock starts when the GitHub repo is created</strong>
+(<code>gh api repos/&lt;owner&gt;/&lt;repo&gt; --jq .created_at</code>).
+Everything before that is <strong>stage 0, research</strong>, which
+isn't logged. Measured on transformers (5:37 explainer, 16 scenes, repo
+created 2026-11-29 00:49:41 UTC):</p>
+<ul>
+<li><strong>Agent time:</strong> from the start of a round to its
+shipped commit, including the machine jobs. The first round starts at
+repo creation, so it includes the creator writing the brief.</li>
+<li><strong>Elapsed:</strong> time from repo creation to the end of the
+stage.</li>
+<li><strong>Creator review time:</strong> the time between rounds is
+counted separately.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Agent time (measured)</th>
+<th>Machine time inside it</th>
+<th>Elapsed from repo creation</th>
+<th>Money (measured)</th>
+<th>Expect next time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0 · Research · reverse response marketing</strong> (Outlier
+Scout, creator picks one; §4)</td>
+<td><strong>unknown</strong>: creator, before the repo exists</td>
+<td>–</td>
+<td>before +0</td>
+<td>$0 (not logged)</td>
+<td>log it next time: note the start time in the brief</td>
+</tr>
+<tr>
+<td>1 · Draft rounds: brief + first draft (repo + README brief 4 min;
+download, whisper, verify, script, Kokoro, 16 scenes, QA, render,
+deploy)</td>
+<td>22 min</td>
+<td>4 min (Kokoro 1:47, render 1:41)</td>
+<td>draft-v1 live at <strong>+22 min</strong></td>
+<td>$0</td>
+<td>20–30 min, $0</td>
+</tr>
+<tr>
+<td>1 · Draft rounds: each later round (notes → re-voice changed scenes
+→ rebuild → render → deploy)</td>
+<td>13 min</td>
+<td>4 min (two renders)</td>
+<td>draft-v2 live at +5 h 59 min (after an overnight review)</td>
+<td>$0</td>
+<td>10–15 min per round, $0</td>
+</tr>
+<tr>
+<td>2 · Spend gate (key into a session-only env file, live prices,
+estimate)</td>
+<td>2 min</td>
+<td>0</td>
+<td>+6 h 33 min</td>
+<td>$0</td>
+<td>2–5 min, $0</td>
+</tr>
+<tr>
+<td>3 · Paid build (ElevenLabs voice, stills, 1 music track, 2 × 5 s
+Kling + free extension, cost page, render, deploy)</td>
+<td>14 min</td>
+<td>10 min (voice 1:39, stills + music 0:32, Kling + extension 6:02,
+render 1:53)</td>
+<td>draft-v3 live at +6 h 47 min</td>
+<td><strong>$1.39</strong> (video $0.70 · voice $0.47 · stills $0.16 ·
+music $0.06)</td>
+<td>15–25 min, <strong>$1.40–2.40</strong> (each extra 5 s clip +$0.35
+and +2–3.5 min)</td>
+</tr>
+<tr>
+<td>4 · Polish review (re-voice changed scenes only, free music
+remix)</td>
+<td>1 min (no notes)</td>
+<td>0</td>
+<td>+6 h 57 min</td>
+<td>$0</td>
+<td>5–15 min, $0–0.20</td>
+</tr>
+<tr>
+<td>5 · Delivery render (<code>-q delivery</code>, 1080p)</td>
+<td>2 min</td>
+<td>2:13</td>
+<td>+6 h 59 min</td>
+<td>$0</td>
+<td>2–4 min, $0</td>
+</tr>
+<tr>
+<td>6 · YouTube (claims check, captions, free thumbnail, metadata,
+private upload, scheduled release)</td>
+<td>6 min</td>
+<td>2 min (claims check 1:04, upload ~1:00)</td>
+<td>uploaded at <strong>+7 h 05 min</strong>; public 2026-12-01 19:00
+UTC</td>
+<td>$0</td>
+<td>5–10 min, $0 (+$0.24 if AI thumbnails)</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>1 h 00 min</strong> across 7 rounds + <strong>unknown
+research</strong></td>
+<td><strong>23 min</strong></td>
+<td><strong>repo → YouTube: 7 h 05 min</strong> (6 h 04 min of it
+creator review)</td>
+<td><strong>$1.39</strong></td>
+<td><strong>≈ 1–1.5 h agent time + research, $1.40–2.60</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The previous video (november-2026-last-video) cost ≈ $3.45 in fal.ai,
+mostly Kling ($2.10). Fly.io hosting auto-stops when idle: ≈ $0. Biggest
+levers: Kling seconds (money and time), the number of draft rounds
+(time) and the creator's review turnaround (elapsed).</p>
+<p>📊 Logging (feeds 💸 Cost and 🗺️ Stages):</p>
+<ul>
+<li><code>perf/fal_calls.jsonl</code>: every paid call, written by
+<code>fal_client.py</code> from the <strong>first</strong> call (money
+per stage = the calls inside that stage's time window).</li>
+<li><code>perf/stages.json</code>: <code>origin.repo_created</code> (the
+clock's zero), stage 0 research, then each round when it ships:
+<code>{stage n, round id, start, end, what, machine: {job: seconds}}</code>
+(start = the creator's message, end = the shipped commit; job times from
+the background-task outputs) and the creator's review wait after
+it.</li>
+<li><code>perf/cost_config.json</code>: title, cap
+(<strong><code>null</code> until the spend gate</strong>), the previous
+video's figures, the savings worth naming.</li>
+</ul>
+<h2
+id="m-4-microscope-stage-0--research-reverse-response-marketing-creator">4.
+🔬 Stage 0 · Research: reverse response marketing (creator)</h2>
+<p>The creator picks <strong>what to make from what audiences already
+responded to</strong>, not from guesses:</p>
+<ol start="0" type="1">
+<li>🚦 <strong>Outlier gate (first-principles check, before anything
+else):</strong> a video is only reverse-engineered if its <strong>views
+are at least 20× the channel's subscribers</strong>. A 20×+ outlier
+proves the <em>idea</em> travelled beyond the channel's own audience, so
+the topic and hook earned it, not the channel's reach. Example: <a
+href="https://www.youtube.com/watch?v=MXze8s-7C7M">How Close Is Local AI
+To Claude?</a> had <strong>115,353 views on a 5,540-subscriber channel =
+20.8× ✅</strong>. Run
+<code>python3 -I scripts/check_outlier.py &lt;url&gt;</code> (public
+metadata via yt-dlp, no key, no download): it prints the factor, writes
+<code>perf/source.json</code> and <strong>exits 1 below 20×</strong>.
+Below the gate: <strong>stop</strong>, tell the creator the factor, pick
+another video. Never create the repo, download or transcribe first.
+Override only on the creator's explicit say-so, logged in
+<code>SPEC.md §1</code> with the reason. <code>/sanity.html</code> shows
+the gate as its first check.</li>
+<li>🔭 <strong>Scout:</strong> the <a
+href="https://github.com/rifaterdemsahin/youtube-research">youtube-research</a>
+project (YouTube Data API v3 collector + dashboard) finds videos in the
+creator's field whose <strong>views outpaced the channel's
+subscribers</strong> (the <em>outlier factor</em>) and explains the
+narrative drivers. Example: <a
+href="https://rifaterdemsahin.github.io/youtube-research/future-of-work.html">Future
+of Work &amp; AI: Outlier Scout</a>, top 10 at 58×–494×.</li>
+<li>👀 <strong>Watch and choose:</strong> the creator watches the top
+outliers and picks one that fits the channel and can be
+reverse-engineered honestly (claims checkable, rights workable as
+commentary).</li>
+<li>📝 <strong>Brief:</strong> create the repo and put the source URL
+and goal in the README (the clock's zero, §3).</li>
+<li>🧬 <strong>Make it ours:</strong> the source supplies the structure
+and the proven hook. <strong>The creator's core message (§1) and own
+learning points come in during the review rounds</strong>, as notes, and
+the agent works them into the script, scenes and recap.</li>
+</ol>
+<p>Log it: note the research start time and the chosen outlier (URL,
+factor) in the brief, so stage 0 gets a time on the cost page. The
+pipeline page's research step links to the research page
+(<code>perf/stages.json</code> → stage 0 <code>links</code>).</p>
+<h2 id="m-5-toolbox-setup-tools-keys-and-repo">5. 🧰 Setup: tools, keys
+and repo</h2>
+<h3 id="m-51-hammer_and_wrench-tooling-macos-once">5.1 🛠️ Tooling
+(macOS, once)</h3>
+<ul>
+<li><code>brew install ffmpeg yt-dlp openai-whisper flyctl pandoc</code>
+(Homebrew Python blocks <code>pip install</code>: never pip into it).
+<code>pandoc</code> builds <code>/spec.html</code>.</li>
+<li>Kokoro TTS venv:
+<code>uv venv ~/.venvs/kokoro --python 3.12 &amp;&amp; uv pip install --python ~/.venvs/kokoro/bin/python kokoro-onnx soundfile</code>;
+run TTS with
+<code>HYPERFRAMES_PYTHON=~/.venvs/kokoro/bin/python</code>.</li>
+<li>HyperFrames CLI via the skill launcher:
+<code>node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs &lt;cmd&gt;</code>
+(≙ <code>npx hyperframes &lt;cmd&gt;</code>, but never call
+<code>npx hyperframes</code> directly: it can hang on an install
+prompt); pin the version in <code>package.json</code>.</li>
+<li>Never pipe a long job into <code>| tail</code> without
+<code>set -o pipefail</code>: it hides failures.</li>
+<li>Reusable across projects (once per machine / account):
+<code>az login</code> for the Key Vault, Playwright pipx venv, Kokoro
+venv, YouTube channel tokens in the Key Vault (§18).</li>
+</ul>
+<h3 id="m-52-old_key-where-the-keys-are">5.2 🗝️ Where the keys are</h3>
+<p>All API keys live in the creator's <strong>Azure Key Vault
+<code>dp-kv-deliverypilot</code></strong> (resource group
+<code>deliverypilot-rg</code>). Access needs the creator's Azure sign-in
+(<code>az login</code>), so the name alone exposes nothing. Load keys
+<strong>into a session-only env file</strong> (scratchpad,
+<code>umask 077</code>), never into git, docs, memory or chat. List
+<strong>names only</strong>
+(<code>az keyvault secret list --query "[].name"</code>); never print
+values.</p>
+<div class="sourceCode" id="m-cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="m-cb2-1"><a href="#m-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">az</span> keyvault secret show <span class="at">--vault-name</span> dp-kv-deliverypilot <span class="at">--name</span> <span class="op">&lt;</span>SECRET-NAME<span class="op">&gt;</span> --query value <span class="at">-o</span> tsv</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Secret name(s)</th>
+<th>Env var used by scripts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fal.ai (voice, music, SFX, media, thumbnails)</td>
+<td><code>fal-key-liquidation</code> (active, updated 2026-11-18; older
+<code>FAL-AI-KEY</code> / <code>fal-key</code> were rotated)</td>
+<td><code>FAL_KEY</code></td>
+</tr>
+<tr>
+<td>Cloudflare Browser Rendering (B-roll rung 2)</td>
+<td><code>CLOUDFLARE-BROWSER-TOKEN</code> +
+<code>cloudflare-account-id</code></td>
+<td><code>CF_BROWSER_TOKEN</code>, <code>CF_ACCOUNT_ID</code></td>
+</tr>
+<tr>
+<td>Canva connector OAuth app</td>
+<td><code>canva-mcp-CANVA-CLIENT-ID/SECRET</code></td>
+<td>(connector, via <code>/mcp</code>)</td>
+</tr>
+<tr>
+<td>YouTube OAuth desktop client (mints channel tokens)</td>
+<td><code>youtube-client-secret</code> (JSON, <code>installed</code>
+client)</td>
+<td>read by <code>scripts/youtube_auth.py</code></td>
+</tr>
+<tr>
+<td>YouTube upload token, <strong>rifaterdemsahin</strong> channel</td>
+<td><code>youtube-token-rifaterdemsahin</code> (JSON: client_id,
+client_secret, refresh_token)</td>
+<td>read by <code>scripts/publish_youtube.py</code></td>
+</tr>
+<tr>
+<td>YouTube upload token, <em>Pexabo LTD Admin</em> channel
+(<strong>not</strong> this channel)</td>
+<td><code>youtube-token</code></td>
+<td>(other projects)</td>
+</tr>
+<tr>
+<td>YouTube Data API key (read-only public data)</td>
+<td><code>YOUTUBE-API-KEY</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The generic <code>google-oauth-*</code> set is
+<strong>Gmail-only</strong> (no YouTube scope). One Google login manages
+several brand channels, and <strong>every channel needs its own
+token</strong>: name new ones
+<code>youtube-token-&lt;channel&gt;</code>. Before every commit, scan
+for leaked keys:
+<code>grep -rIl "&lt;key prefix&gt;" . --exclude-dir=.git</code> must
+return nothing.</p>
+<h3 id="m-53-file_folder-repository-layout">5.3 📁 Repository
+layout</h3>
+<pre><code>/
+├── MASTER_SPEC.md          ← this file (style + process, reused across videos)
+├── SPEC.md                 ← this video: source, thesis, scene table, ASR fixes, sources to verify
+├── FINAL_SCRIPT.md         ← generated: read-through + shooting script
+├── FEEDBACK.md             ← carried-over rules, known gaps, review rounds
+├── README.md               ← links: live site, MP4, repo
+├── versions.json           ← every draft + current version + stage + stage prompts
+├── transcripts/&lt;id&gt;.*      ← source-language transcript (mp3 ignored)
+├── scripts/
+│   ├── vo.json             ← SOURCE OF TRUTH for the words: [{id, label, visual, text}]
+│   ├── scenes.py           ← scene markup + reveal cues + rule numbers (EDIT THIS for visuals)
+│   ├── build_composition.py← scenes.py + durations → index.html, scenes.json, player.html, then every page
+│   ├── composition.css     ← the design system (§7)
+│   ├── nav.py              ← the one 13-item menu, applied to every page
+│   ├── check_outlier.py    ← stage-0 gate: views ≥ 20× subs → perf/source.json
+│   ├── make_vo.py · make_audio.py · make_media.py · make_thumbs.py · make_captions.py
+│   ├── make_studio_feedback.py · make_script.py · make_prereqs.py · make_broll.py · make_comment.py
+│   ├── make_stages.py · make_pipeline.py · make_claims.py · make_sanity.py · make_cost.py · make_spec.py
+│   └── make_final_script.py · make_youtube_meta.py · publish_youtube.py · fal_client.py
+├── perf/                   ← stages, cost, claims, broll, recommendations, AI Studio, source, uploads
+├── assets/vo-NN.wav        ← voice lines
+├── assets/media/src/       ← own images: creator photo, rig, certification badges, Skool logo
+├── assets/media/sNN.mp4    ← B-roll footage per scene + .sources.json
+├── assets/broll/           ← B-roll stills (Commons + Flux, canva/), src/ = originals
+├── index.html              ← GENERATED HyperFrames root composition (never hand-edit)
+├── player.template.html    ← web player; generator injects SCENES + TOTAL_DURATION
+├── *.html                  ← the 13 pages (§16), all generated except review.html
+├── renders/draft-vN.mp4    ← renders (ignore renders/.* temp dirs)
+└── Dockerfile · nginx.conf · fly.toml · package.json · hyperframes.json · CLAUDE.md</code></pre>
+<hr />
+<h1 id="m-writing_hand-c--making-the-video">✍️ C · MAKING THE VIDEO</h1>
+<h2 id="m-6-memo-script-translation-and-adaptation-rules">6. 📝 Script:
+translation and adaptation rules</h2>
+<ol type="1">
+<li>🏗️ <strong>Structure first.</strong> Read the whole transcript; list
+its arguments in order; map each to one scene (12–20 scenes for 5–8
+min).</li>
+<li>⏱️ <strong>One scene = one voice line ≈ 35–60 words ≈ 14–25
+s.</strong> About 19 spoken words per idea revealed.</li>
+<li>✂️ <strong>Condense, don't transcribe.</strong> Keep every argument
+and its strongest number; drop repetition and asides. Target ~150
+English words per minute; expect ~3:1 compression from a casual
+talk.</li>
+<li>🧼 <strong>Clean language.</strong> No profanity, no insults.</li>
+<li>🌍 <strong>Localise.</strong> Drop references only the source
+audience knows; keep vivid images that travel.</li>
+<li>🔤 <strong>Fix ASR errors before translating</strong> and list each
+fix in <code>SPEC.md</code> ("EI" → AI, "Golden Sachs" → Goldman Sachs,
+"VIX" → Wix…).</li>
+<li>🔢 <strong>Numbers:</strong> say them as words in
+<code>vo.json</code> ("fifty three", "four point seven five billion") so
+TTS reads them right; show them as figures on screen.</li>
+<li>🗑️ <strong>Drop what you can't reconstruct.</strong> Garbled claims
+or unclear sources → leave out and note "left out of vN" in
+<code>SPEC.md §Sources</code>.</li>
+<li>⚖️ <strong>Keep the honesty beats</strong> (the source's own
+caveats) and add one where a number is contested.</li>
+<li>🧲 <strong>Retention structure:</strong>
+<ul>
+<li><strong>Hook (scene 1):</strong> the bold line plus the headline
+number within ~12 s. <strong>Name badge:</strong> a bottom-right card
+with the creator's name <em>Rifat Erdem Sahin</em> and the
+<strong>Claude Certified Architect + Developer</strong> badges
+(<code>assets/media/src/architect.png</code>,
+<code>developer.png</code>), on screen from the first second (creator's
+rule, 2026-11-30).</li>
+<li><strong>Creator intro (right after the hook):</strong> "Quick intro
+before we start. I'm Rifat Erdem Şahin, based in the UK..." with the
+real photo (<code>assets/rifat erdem sahin.jpeg</code> in
+work-and-meaning, resized to <code>assets/me.jpg</code> &lt; 2 MB; never
+a monogram), employer chips (IBM, Microsoft, Goldman Sachs, Accenture,
+Capgemini, <strong>+ more</strong>) and next to them the <strong>GitHub
+chip: GitHub logo + "Top 1% of GitHub committers"</strong>, the mission
+line and "views are my own". In the voice text write
+<strong>Şahin</strong> so TTS pronounces it the Turkish way.</li>
+<li><strong>Scene 2:</strong> the old deal is dead; <strong>state the
+core message</strong> (AI raises the bar, so build with it and learn to
+fix it); promise the N rules.</li>
+<li><strong>Core message throughout:</strong> tie at least one rule to
+<em>building with AI</em> and one to <em>fixing it</em>, and say it
+again in the recap and the CTA ("Rule one: know the machine, so you can
+build with it").</li>
+<li><strong>Rule 2 / Agency banner:</strong> whenever a rule is about
+building agency or practical skills over credentials, add a bottom
+banner for <strong>Delivery Pilot Skool courses</strong>
+(<code>skool.com/delivery-pilot-8938</code>, free for students).</li>
+<li><strong>Signpost every rule</strong> as its section starts ("Rule
+two: …").</li>
+<li><strong>A pattern interrupt</strong> every ~60 s or after 3+ data
+scenes ("Too many numbers? Remember one.").</li>
+<li><strong>An open loop</strong> at the end of a section that bridges
+into the next rule.</li>
+<li><strong>Second-last scene:</strong> centred recap of the rules (with
+build/fix clauses) + one line of the core message → a comment
+question.</li>
+<li><strong>Last scene:</strong> the <strong>outro kit</strong> (§7.6):
+centred CTA end card with the <strong>Skool logo</strong>, Delivery
+Pilot on Skool (<code>https://www.skool.com/delivery-pilot-8938</code>),
+free for students, "link in the description", "see you in the cockpit",
+over the cockpit clip. Never GitHub as the primary CTA. The CTA gets its
+own scene and voice line.</li>
+</ul></li>
+<li>📖 <strong>Tell it as a story.</strong> Narrate what the speaker
+said, conceded or did. Leave interviewers and hosts out unless their
+question is the point.</li>
+<li>🙏 <strong>Credit the source</strong> in the description (no
+on-screen credit). If the source is a third party, confirm the rights or
+frame the piece as commentary.</li>
+</ol>
+<p><strong><code>scripts/vo.json</code> format:</strong></p>
+<div class="sourceCode" id="m-cb4"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="m-cb4-1"><a href="#m-cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span><span class="fu">{</span><span class="dt">&quot;id&quot;</span><span class="fu">:</span><span class="st">&quot;s01&quot;</span><span class="fu">,</span><span class="dt">&quot;label&quot;</span><span class="fu">:</span><span class="st">&quot;Hook: the $100 split&quot;</span><span class="fu">,</span><span class="dt">&quot;visual&quot;</span><span class="fu">:</span><span class="st">&quot;Animated $100 bill splits ...&quot;</span><span class="fu">,</span><span class="dt">&quot;text&quot;</span><span class="fu">:</span><span class="st">&quot;If you&#39;re not wealthy today, ...&quot;</span><span class="fu">}</span><span class="ot">]</span></span></code></pre></div>
+<p><code>id</code> = scene id (<code>sNN</code>), <code>label</code> =
+player menu + FINAL_SCRIPT heading, <code>visual</code> = the
+shooting-script visual note, <code>text</code> = exactly what the
+narrator says.</p>
+<h2 id="m-7-art-design-system">7. 🎨 Design system</h2>
+<h3 id="m-71-art-tokens">7.1 🎨 Tokens</h3>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Value</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--paper</code></td>
+<td><code>#F3F0E8</code> + 96 px grid lines
+<code>rgba(14,22,38,.055)</code> 2 px</td>
+<td>light scenes</td>
+</tr>
+<tr>
+<td>dark ground</td>
+<td><code>#0A1020</code> + 96 px grid
+<code>rgba(11,181,164,.09)</code></td>
+<td>dark scenes (<code>.scene.dark</code>)</td>
+</tr>
+<tr>
+<td><code>--ink</code></td>
+<td><code>#0E1626</code></td>
+<td>text, structural lines, "baseline" bars</td>
+</tr>
+<tr>
+<td><code>--grey</code></td>
+<td><code>#5F6A7D</code></td>
+<td>labels, source lines</td>
+</tr>
+<tr>
+<td><code>--orange</code></td>
+<td><code>#E5470E</code> (labels on white: <code>#C2410C</code> for
+4.5:1 contrast)</td>
+<td>decline, cost, the loser, the warning</td>
+</tr>
+<tr>
+<td><code>--teal</code></td>
+<td><code>#08897C</code> on paper, <code>#0BB5A4</code> on dark</td>
+<td>growth, the winner, the answer</td>
+</tr>
+<tr>
+<td>card</td>
+<td><code>#FFFFFF</code>, 3 px <code>rgba(14,22,38,.12)</code> border,
+28 px radius, shadow <code>0 24px 60px rgba(14,22,38,.09)</code></td>
+<td>a stat or a claim</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Colour grammar:</strong> orange and teal are
+<em>meaning</em>, not decoration. One accent idea per scene: the thing
+going down is orange, the thing going up is teal, everything else is
+ink.</p>
+<h3
+id="m-72-abc-type-all-bundled-in-hyperframes-no-font-face-needed">7.2 🔤
+Type (all bundled in HyperFrames; no @font-face needed)</h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Face</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Headline <code>.h</code></td>
+<td>Outfit 800, −2% tracking, 1.04 line-height</td>
+<td>84 px, top 120 px, max-width 1700 px</td>
+</tr>
+<tr>
+<td>Kicker <code>.kick</code></td>
+<td>JetBrains Mono 600, +14% tracking, caps, orange (teal on dark)</td>
+<td><strong>28 px</strong>, top 64 px</td>
+</tr>
+<tr>
+<td>Big numbers <code>.num</code> / <code>.big</code></td>
+<td>Archivo Black, −3% tracking</td>
+<td>90–300 px</td>
+</tr>
+<tr>
+<td>Body <code>.sub</code>, card <code>p</code></td>
+<td>Inter 500</td>
+<td>32–36 px</td>
+</tr>
+<tr>
+<td>Labels <code>.mono</code></td>
+<td>JetBrains Mono 600 caps</td>
+<td><strong>≥ 28 px</strong> (small badge text ≥ 18 px only inside a
+name badge)</td>
+</tr>
+<tr>
+<td>Source line <code>.src</code></td>
+<td>JetBrains Mono 500, grey, bottom 40 px</td>
+<td>28 px</td>
+</tr>
+<tr>
+<td>Accent classes</td>
+<td><code>.org</code> / <code>.or</code> (orange, <code>#C2410C</code>
+on white cards), <code>.tl</code> (teal), <code>.gr</code> (grey)</td>
+<td>support both <code>.org</code> and <code>.or</code></td>
+</tr>
+</tbody>
+</table>
+<p>Headline emphasis: <code>&lt;em&gt;</code> = orange word,
+<code>&lt;strong&gt;</code> = teal word. One emphasised phrase per
+headline.</p>
+<h3 id="m-73-straight_ruler-grid-safety-and-scene-anatomy">7.3 📏 Grid,
+safety and scene anatomy</h3>
+<ul>
+<li>96 px outer margins; content inside x 96–1824, y 64–1040.
+<strong>Keep y &gt; 960 free in rule scenes</strong>: the rule tracker
+sits there.</li>
+<li>Reading text ≥ 28 px (phone floor). Too many words → cut words,
+never shrink type.</li>
+<li>A hero (number, chart, object) fills ≥ 40% of the frame width or
+height.</li>
+</ul>
+<pre><code>.kick       CONTEXT IN MONO CAPS            (who / where / when)
+.h          The claim, with one &lt;em&gt;/&lt;strong&gt; word
+[hero]      the one picture: bars | big number | cards | diagram | receipt | list
+.sub/.chip  one supporting sentence or the honesty caveat (optional)
+.tracker    1 OWN · 2 PILOT · 3 … · 4 …      (rule progress, scenes inside a rule section)</code></pre>
+<h3 id="m-74-bricks-component-library-scriptscompositioncss">7.4 🧱
+Component library (<code>scripts/composition.css</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Markup</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vertical bars</strong></td>
+<td><code>.bars &gt; .col &gt; (.v.num, .b[height], .lbl)</code></td>
+<td>then vs now; forecasts (2–4 bars)</td>
+</tr>
+<tr>
+<td><strong>Horizontal bars</strong></td>
+<td><code>.hbars &gt; .row &gt; (span, .hb[width], b)</code></td>
+<td>comparing 2–3 rates</td>
+</tr>
+<tr>
+<td><strong>Stat card</strong></td>
+<td><code>.card</code> + <code>.mono</code> label +
+<code>.num</code></td>
+<td>one figure with its label; border colour = meaning</td>
+</tr>
+<tr>
+<td><strong>Card pair / trio</strong></td>
+<td>2–3 <code>.card</code> at fixed lefts</td>
+<td>before/after, contrast; a trio only when genuinely parallel</td>
+</tr>
+<tr>
+<td><strong>Big number</strong></td>
+<td><code>.big</code> / <code>.num</code> + <code>count</code> cue</td>
+<td>the headline figure counts up</td>
+</tr>
+<tr>
+<td><strong>Strike &amp; replace</strong></td>
+<td><code>.big.strike</code> + <code>.bar</code> + new
+<code>.big</code></td>
+<td>myth → truth</td>
+</tr>
+<tr>
+<td><strong>Line chart (SVG)</strong></td>
+<td><code>&lt;path class="ln" pathLength="1"&gt;</code> +
+<code>draw</code> cue</td>
+<td>trends, divergence</td>
+</tr>
+<tr>
+<td><strong>Step line</strong></td>
+<td>SVG path of steps</td>
+<td>erosion over time</td>
+</tr>
+<tr>
+<td><strong>Metaphor diagram</strong></td>
+<td>SVG (road vs wild path, a well draining, a pie slice)</td>
+<td>the abstract idea as an object</td>
+</tr>
+<tr>
+<td><strong>Hardware build-up</strong></td>
+<td>inline SVG motherboard (<code>.mb</code>, rises on
+<code>w:motherboard</code>) + a row of GPU slots (<code>.gpu</code>,
+first lit, the rest dashed ghosts fading in) above a <code>.stats</code>
+strip</td>
+<td>"what the rig is made of": base part first, then the parts you add
+(local-ai-vs-claude s11)</td>
+</tr>
+<tr>
+<td><strong>Receipt</strong></td>
+<td><code>.receipt &gt; .line &gt; (span, b)</code></td>
+<td>prices, per-unit costs</td>
+</tr>
+<tr>
+<td><strong>Stats strip</strong></td>
+<td><code>.stats &gt; .st &gt; (.num, p)</code></td>
+<td>a story in 4–5 numbers</td>
+</tr>
+<tr>
+<td><strong>Rules list</strong></td>
+<td><code>.rules &gt; .r &gt; (.n, text)</code></td>
+<td>the close: the numbered takeaways</td>
+</tr>
+<tr>
+<td><strong>Stamp</strong></td>
+<td><code>.stamp</code></td>
+<td>a disruptor arriving ("+ AI")</td>
+</tr>
+<tr>
+<td><strong>Chip</strong></td>
+<td><code>.chip</code></td>
+<td>the honesty caveat</td>
+</tr>
+<tr>
+<td><strong>Rule banner</strong></td>
+<td><code>rule_banner(n, title)</code> →
+<code>.rule-banner &gt; (.rn, .rt)</code></td>
+<td>replaces the headline at the start of each rule section</td>
+</tr>
+<tr>
+<td><strong>Rule tracker</strong></td>
+<td><code>rule: n</code> on the scene →
+<code>.tracker &gt; .pill(.done/.on)</code></td>
+<td>persistent 1-2-3-4 progress, bottom-left</td>
+</tr>
+<tr>
+<td><strong>Money bill split</strong></td>
+<td><code>.bill &gt; .bill-in &gt; .seg.wk/.seg.ow</code> +
+<code>to</code> flexGrow + <code>count</code> with
+<code>from</code></td>
+<td>"of every $100": a share shrinking</td>
+</tr>
+<tr>
+<td><strong>Emoji / icon rider</strong></td>
+<td><code>.emo</code> or <code>.plane</code> + <code>ride</code> cue on
+an SVG path id</td>
+<td>a character travelling along a line</td>
+</tr>
+<tr>
+<td><strong>Old vs new price</strong></td>
+<td><code>.cmp.old</code> (struck through) + <code>.receipt</code></td>
+<td>pricing-model shift</td>
+</tr>
+<tr>
+<td><strong>B-roll slot</strong></td>
+<td><code>.broll</code> (dashed, labelled)</td>
+<td>real footage to capture: never fake a real product UI or a real
+person's post</td>
+</tr>
+<tr>
+<td><strong>Hero / B-roll media</strong></td>
+<td><code>media={"kind": "bg"}</code> ·
+<code>{"kind": "frame", "rect": [x,y,w,h]}</code> ·
+<code>{"kind": "frame", "fit": "contain", "rect": …}</code></td>
+<td><code>bg</code>: full-bleed behind a dark scene (scene background
+transparent). <code>frame</code>: a window onto footage. The generator
+puts media at the root and adds a last-frame hold</td>
+</tr>
+<tr>
+<td><strong>🪪 Name badge</strong></td>
+<td><code>.presenter</code> (bottom-right, dark opaque card):
+<code>architect.png</code> + <code>developer.png</code> (≈ 92 px) + name
+(Outfit 800, <code>white-space:nowrap</code>) + "CLAUDE CERTIFIED /
+ARCHITECT · DEVELOPER"</td>
+<td>scene 1, from the first second</td>
+</tr>
+<tr>
+<td><strong>👋 Creator intro card</strong></td>
+<td><code>.intro-card</code> (<code>.avatar.photo</code> from
+<code>assets/me.jpg</code>) + <code>.hi</code> + <code>.fullname</code>
++ <code>.cos</code> (employer chips, <code>+ more</code>,
+<strong><code>.co.gh</code> GitHub chip</strong>: inline GitHub mark SVG
++ "Top 1% of GitHub committers") + <code>.ichip</code> +
+<code>.mission</code> + <code>.own-views</code></td>
+<td>right after the hook, ~15–20 s. Give <code>.cos</code>
+<code>max-width:1060px</code> so the GitHub chip sits next to
+<code>+ more</code></td>
+</tr>
+<tr>
+<td><strong>Rule 2 Skool banner</strong></td>
+<td><code>.card.skool-ban</code></td>
+<td>hands-on Delivery Pilot Skool courses
+(<code>skool.com/delivery-pilot-8938</code>)</td>
+</tr>
+<tr>
+<td><strong>Centred recap</strong></td>
+<td><code>.h.center</code> + <code>.rules.center</code></td>
+<td>the rules recap and the comment question</td>
+</tr>
+<tr>
+<td><strong>Star field</strong></td>
+<td><code>stars(seed, n, w, h)</code> (deterministic)</td>
+<td>the unknown / scale / ambition</td>
+</tr>
+<tr>
+<td><strong>🎬 CTA end card</strong></td>
+<td>the outro kit (§7.6)</td>
+<td>the last scene of every video</td>
+</tr>
+</tbody>
+</table>
+<h3 id="m-75-grinning-emoji">7.5 😀 Emoji</h3>
+<p><strong>Use emojis wherever they make sense</strong> (creator's rule,
+2026-11-29): about one per headline, rule banner, card label, chip or
+recap row, chosen for meaning (🧠 know · 🎨 taste · 🛠️ build · 🔧 fix ·
+📈 growth · ⚖️ rights · ✂️ cut · 🏆 award · 🤝 deal · 🧾 receipt · ⚠️
+caveat). Also as characters (riders on a chart, a 🎓 in a CTA). Never
+inside a number or a count-up, never several in a row, never as bullet
+decoration. Renders use Apple Color Emoji on macOS: check them in the
+snapshots. The same rule applies to the pages and to this spec: one
+emoji per heading.</p>
+<h3 id="m-76-clapper-the-outro-is-a-kit-not-a-build-step-reuse-it">7.6
+🎬 The outro is a kit, not a build step (reuse it)</h3>
+<p>Every video ends on the same <strong>Delivery Pilot on Skool</strong>
+end card over the <strong>cockpit-at-dusk</strong> clip. The kit lives
+in <strong><code>work-and-meaning/kit/outro/</code></strong>:
+<code>cockpit-dusk.mp4</code> (10 s, paid once),
+<code>logo-skool.png</code>, <code>outro_scene.py</code>,
+<code>outro.css</code>, <code>outro_vo.json</code> and a README with the
+steps.</p>
+<ul>
+<li>🛫 <strong>Cockpit video: reuse, never regenerate.</strong>
+<code>{"id": "sNN", "seconds": "10", "reuse": "../work-and-meaning/kit/outro/cockpit-dusk.mp4"}</code>
+in <code>scripts/media.json</code> (or copy it to
+<code>assets/media/sNN.mp4</code>) costs $0.</li>
+<li>🟦 <strong>Skool logo</strong> (creator's rule, 2026-11-30):
+<code>logo-skool.png</code> →
+<code>assets/media/src/logo-skool.png</code>, on a <strong>white rounded
+pill</strong> at the top of the CTA card (the dark-blue "s" disappears
+on the dark card without it).</li>
+<li>🎙️ Only the voice line is re-voiced per video (≈ $0.03 with
+ElevenLabs).</li>
+<li>Change the kit itself only on the creator's say-so, and copy any
+change back into the kit.</li>
+</ul>
+<h3 id="m-77-last_quarter_moon-light-vs-dark">7.7 🌗 Light vs dark</h3>
+<ul>
+<li><strong>Light (paper):</strong> data, evidence, case studies (≈ 70%
+of scenes).</li>
+<li><strong>Dark (cockpit):</strong> the reframe (scene 2), the
+principle, a hero case, and the close.</li>
+<li>Alternate so no more than ~4 light scenes run in a row.</li>
+</ul>
+<h2 id="m-8-stopwatch-timing-motion-and-the-generator">8. ⏱️ Timing,
+motion and the generator</h2>
+<h3 id="m-81-abacus-timeline-maths-in-build_compositionpy">8.1 🧮
+Timeline maths (in <code>build_composition.py</code>)</h3>
+<pre><code>VO_LEAD = 0.4 s   voice starts after the cut
+GAP     = 1.0 s   breath after each line
+OVERLAP = 0.7 s   wipe transition overlap
+END_HOLD= 3.0 s   last frame hold
+
+start[i+1] = start[i] + VO_LEAD + vo[i] + GAP
+dur[i]     = VO_LEAD + vo[i] + GAP + OVERLAP        (last: + END_HOLD instead of OVERLAP)
+total      = start[last] + dur[last]</code></pre>
+<h3 id="m-82-film_strip-motion-vocabulary-the-only-moves-allowed">8.2 🎞️
+Motion vocabulary (the only moves allowed)</h3>
+<table>
+<thead>
+<tr>
+<th>Cue</th>
+<th>Motion</th>
+<th>Ease / duration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scene in</td>
+<td>left-to-right <code>clipPath</code> wipe</td>
+<td>power3.inOut, 0.7 s</td>
+</tr>
+<tr>
+<td>scene life</td>
+<td>whole scene pushes 1.00 → 1.03</td>
+<td>linear, full duration</td>
+</tr>
+<tr>
+<td>headline</td>
+<td>rise 40 px + fade</td>
+<td>power3.out, 0.8 s, at +0.5 s</td>
+</tr>
+<tr>
+<td><code>rise</code> / <code>riseX</code></td>
+<td>up 50 px / in from right 80 px + fade</td>
+<td>power3.out, 0.8 s</td>
+</tr>
+<tr>
+<td><code>pop</code></td>
+<td>scale 0 → 1 (+ fade from 0)</td>
+<td>back.out(2), 0.6 s</td>
+</tr>
+<tr>
+<td><code>fade</code></td>
+<td>opacity</td>
+<td>power2.out, 1 s</td>
+</tr>
+<tr>
+<td><code>grow</code> / <code>growX</code></td>
+<td>bar from its base</td>
+<td>power3.out 1.2 s / power2.out 1 s</td>
+</tr>
+<tr>
+<td><code>draw</code></td>
+<td>SVG stroke draws on</td>
+<td>power2.inOut, 2.5–4 s</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>number counts to its value
+(<code>extra=[to, pre, suf, dec, from?]</code>), fades in at its
+cue</td>
+<td>power2.out, 1.6 s</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td>any GSAP vars (<code>extra={...}</code>)</td>
+<td>per vars</td>
+</tr>
+<tr>
+<td><code>ride</code></td>
+<td>element follows an SVG path
+(<code>extra=["#pathId", seconds, rotate?]</code>)</td>
+<td>power2.inOut</td>
+</tr>
+<tr>
+<td><code>drain</code></td>
+<td>fill sinks to 12%</td>
+<td>power2.inOut, 4 s</td>
+</tr>
+</tbody>
+</table>
+<h3 id="m-83-dart-cues">8.3 🎯 Cues</h3>
+<p>Each reveal is cued <code>(selector, kind, cue, extra)</code>, where
+<code>cue</code> is a <strong>fraction</strong> of the voice line or a
+<strong>word cue</strong> <code>"w:word"</code> /
+<code>"w:word#2"</code> (n-th occurrence), exact from the ElevenLabs
+word timings in Phase 2 and <strong>estimated from the word's
+position</strong> in Phase 1. Write word cues from the start so they
+snap in when the paid voice arrives. <strong>Reveal a thing on the word
+that names it.</strong> Never cue in the last 10 % of a line (it fires
+too late). <strong>No number on screen before the animation that reveals
+it.</strong></p>
+<p>Selector rules: scope everything under the scene id. To pick the
+<em>n</em>-th match use <code>"selector@n"</code> (0-based).
+<strong>Never use <code>:nth-of-type</code> on
+<code>.card</code></strong>: it counts every <code>div</code> and
+silently matches nothing.</p>
+<h3
+id="m-84-gear-the-generator-contract-scenespy--build_compositionpy">8.4
+⚙️ The generator contract (<code>scenes.py</code> →
+<code>build_composition.py</code>)</h3>
+<div class="sourceCode" id="m-cb7"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="m-cb7-1"><a href="#m-cb7-1" aria-hidden="true" tabindex="-1"></a>S.append(<span class="bu">dict</span>(</span>
+<span id="m-cb7-2"><a href="#m-cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">id</span><span class="op">=</span><span class="st">&quot;s04&quot;</span>, dark<span class="op">=</span><span class="va">False</span>, rule<span class="op">=</span><span class="dv">0</span>, kick<span class="op">=</span><span class="st">&quot;BLOCK (CASH APP)&quot;</span>,</span>
+<span id="m-cb7-3"><a href="#m-cb7-3" aria-hidden="true" tabindex="-1"></a>  html<span class="op">=</span><span class="st">&quot;&quot;&quot;&lt;div class=&quot;h&quot;&gt;Fewer people. &lt;strong&gt;More profit.&lt;/strong&gt;&lt;/div&gt; ... &quot;&quot;&quot;</span>,</span>
+<span id="m-cb7-4"><a href="#m-cb7-4" aria-hidden="true" tabindex="-1"></a>  anims<span class="op">=</span>[(<span class="st">&quot;.card@0&quot;</span>,<span class="st">&quot;rise&quot;</span>,<span class="fl">0.10</span>,<span class="va">None</span>), (<span class="st">&quot;.c1&quot;</span>,<span class="st">&quot;count&quot;</span>,<span class="fl">0.25</span>,[<span class="op">-</span><span class="dv">40</span>,<span class="st">&quot;&quot;</span>,<span class="st">&quot;%&quot;</span>,<span class="dv">0</span>]), (<span class="st">&quot;.chip&quot;</span>,<span class="st">&quot;rise&quot;</span>,<span class="fl">0.62</span>,<span class="va">None</span>)]))</span></code></pre></div>
+<ul>
+<li>The generator writes <code>index.html</code> (root
+<code>data-composition-id="main"</code>, one
+<code>&lt;section class="scene clip"&gt;</code> per scene, one
+<code>&lt;audio id="voNN" class="clip"&gt;</code> per line),
+<code>scenes.json</code> and <code>player.html</code>, then
+<strong>builds every page</strong> (§16) and applies the menu
+(<code>nav.py</code>).</li>
+<li><code>index.html</code> and <code>player.html</code> are
+<strong>build outputs</strong>. Edit the generator, CSS or
+<code>vo.json</code>, then rebuild.</li>
+<li>HyperFrames contract: every timed element has
+<code>class="clip"</code>, <code>data-start</code> and
+<code>data-duration</code>; one paused root timeline on
+<code>window.__timelines["main"]</code>; no <code>Date.now()</code>, no
+random values, no network calls; audio as separate
+<code>&lt;audio&gt;</code> elements with ids.</li>
+</ul>
+<h2 id="m-9-studio_microphone-voiceover">9. 🎙️ Voiceover</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Phase 1 · free drafts</th>
+<th>Phase 2 · paid polish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engine</td>
+<td><strong>Kokoro</strong> (local, free): <code>make_vo.py</code>
+default</td>
+<td><strong>ElevenLabs George via fal</strong>:
+<code>make_vo.py --engine elevenlabs --paid</code>, or the creator's
+voice clone</td>
+</tr>
+<tr>
+<td>Voice</td>
+<td><code>bm_george</code> (British male), speed 1.0</td>
+<td><code>George</code> (British storyteller)</td>
+</tr>
+<tr>
+<td>Word timings</td>
+<td>estimated (word position ÷ words × line length)</td>
+<td>exact (character timestamps)</td>
+</tr>
+<tr>
+<td>Level</td>
+<td><code>VO_VOL = 0.63</code>, mean ≈ −22 dB, peak ≈ −5 dB</td>
+<td><strong><code>VO_VOL 0.68</code> + music
+<code>data-volume 0.76</code></strong> ≈ −22 dB (0.9 + 1.0 measured
+−19.6 dB, too hot)</td>
+</tr>
+<tr>
+<td>Music</td>
+<td>none (judge the story, not the polish)</td>
+<td>one CassetteAI track sized to the edit, looped with a crossfade</td>
+</tr>
+<tr>
+<td>SFX</td>
+<td>auto-placed by cue kind (wipe → whoosh, pop → thud, count → tick …),
+only if asked</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>One WAV per scene. Durations are measured into
+<code>assets/vo.durations.json</code>; <strong>timing is derived from
+them, never typed by hand.</strong></p>
+<h2 id="m-10-film_strip-b-roll">10. 🎞️ B-roll</h2>
+<h3
+id="m-101-handshake-hybrid-and-cost-first-creators-rule-2026-11-30">10.1
+🤝 Hybrid and cost-first (creator's rule, 2026-11-30)</h3>
+<p><strong>Hybrid is the rule (creator-approved after the Canva
+trial):</strong> Canva Pro is part of the pipeline, but never the only
+source. Each scene gets the cheapest source that's honest about what it
+shows:</p>
+<ul>
+<li><strong>real things</strong> (the creator's rig, dashboards, tools):
+own footage, or licensed photos restyled with local Flux;</li>
+<li><strong>ideas and concepts</strong> (three gaps, hybrid routing, a
+buyer's guide): <strong>Canva</strong> AI images/designs, exported
+1920×1080;</li>
+<li><strong>everyday real-world clips:</strong> free stock (the Canva
+connector can't search Canva's stock library);</li>
+<li><strong>AI video:</strong> last resort, only with the creator's
+approval.</li>
+</ul>
+<p>Why Canva is worth paying for: on-brand concept frames in minutes
+(5/5 usable first time), editable designs that double as thumbnails and
+posts, one set of licence terms instead of per-photo CC credits, hours
+saved per video. <code>/broll.html</code> carries a <strong>🤝 Why buy
+Canva + why hybrid</strong> card and the 💳 trial verdict.</p>
+<p>Collect the initial B-roll <strong>in Phase 1</strong>, scene by
+scene, cheapest and most trusted first:</p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Source</th>
+<th>Use it for</th>
+<th>Licensing / workflow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>📷 Own footage</strong>: photos, phone clips, screen
+recordings (⌘⇧5)</td>
+<td>the creator's real setup</td>
+<td>free, most trusted. Crop out hostnames, keys, client data</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>🎨 Canva Pro</strong> (via the Canva connector:
+<code>/mcp</code> → <em>claude.ai Canva</em>)</td>
+<td>design-led overlays, concept frames, backgrounds</td>
+<td>export the <strong>composed design</strong> (MP4/PNG). Never extract
+a raw Canva stock element. Flag personal-use-only items; check audio
+licences</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>🆓 Free no-watermark stock</strong>: Pexels, Pixabay,
+Mixkit, Coverr</td>
+<td>everyday scenes</td>
+<td>free for commercial video. Don't resell unaltered clips. Avoid faces
+and brand UIs</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>🖼️ Real product photos → local Flux restyle</strong>:
+Wikimedia Commons (no key) or Google Images with <em>Usage rights →
+Creative Commons</em>, then
+<code>mflux-generate-flux2-edit --image-paths src.jpg --prompt "…same object on deep navy #0A1020, soft teal rim light, no text, no logos" --steps 4 --width 1024 --height 768</code>
+(≈ 1 min each, free)</td>
+<td>real hardware that must look original and on-brand</td>
+<td><strong>restyling does not create a licence</strong>: start from
+CC/free images, log author + licence in <code>perf/broll.json</code>,
+credit in the description ("Author, licence, via Wikimedia Commons
+(modified)")</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>♻️ Reuse</strong> a clip already paid for</td>
+<td>the cockpit, recurring motifs</td>
+<td>free</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>🤖 AI video</strong> (fal, after the spend gate)</td>
+<td>bespoke concepts nothing else covers</td>
+<td>paid: estimate first, 5 s max per clip</td>
+</tr>
+</tbody>
+</table>
+<p><strong>🎨 Canva via the connector (proven 2026-11-30, 5/5
+usable):</strong> <code>generate-image</code> (16:9, house palette, "no
+text, no logos") returns a media id, but its downloads are only 200×112
+previews. For full resolution, wrap each image in a design:
+<code>create-design</code> (<em>Presentation (16:9)</em>, references
+<code>[media id]</code>, brief "only the referenced image, full bleed,
+no text") → <code>export-design</code> PNG 1920×1080 →
+<code>assets/broll/canva/</code>. Log the media id and design link in
+<code>perf/broll.json</code>. Canva AI video (<code>create-video</code>)
+uses the creator's monthly AI limit and needs their explicit OK. Canva
+AI images aren't real footage: never use them where the creator's real
+setup is the point.</p>
+<p><strong>🧩 Placement patterns that worked:</strong></p>
+<ul>
+<li><strong>Full-frame opener that dims:</strong> the image fills the
+scene, then
+<code>(".cbg", "to", "w:coding", {"opacity": 0.14, "duration": 0.8})</code>
+so the cards read on top.</li>
+<li><strong>Texture under data:</strong> a static full-bleed image at
+~0.2 opacity under bars or charts.</li>
+<li><strong>Motif reveal:</strong> start at opacity 0 and fade to ~0.24
+on the concept's word. Cards over imagery get an <strong>opaque</strong>
+fill (<code>rgba(10,16,32,.9)</code>).</li>
+<li><strong>Split layout:</strong> illustration left (700×394, rounded),
+content right.</li>
+<li><strong>Wide strip + label:</strong> a cropped strip next to a big
+number, with an <strong>"illustrative"</strong> chip whenever an AI
+image looks like the creator's real thing.</li>
+<li>Full-frame <code>&lt;img&gt;</code> sits inside the scene with
+<code>data-layout-ignore</code>. Kickers stay on top
+(<code>.scene .kick{z-index:3}</code>).</li>
+</ul>
+<p>Process: write <code>perf/broll.json</code>
+(<code>principles[]</code>,
+<code>shots[] {scene, shot, keywords, orient, dur, source, site, why, watch, status, file}</code>),
+make what's free, place it in <code>scenes.py</code>, build
+<code>/broll.html</code>. Shots that need a sign-in or the creator stay
+listed as 🔐 / 🙋 until done.</p>
+<h3 id="m-102-ladder-real-footage-the-strategy-ladder">10.2 🪜 Real
+footage: the strategy ladder</h3>
+<p>Every <code>.broll</code> slot gets <strong>real</strong> footage of
+the real product. Work down the ladder, stop at the first rung that
+works, record the method in
+<code>assets/media/&lt;scene&gt;.recording.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Rung</th>
+<th>Method</th>
+<th>When</th>
+<th>Tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Local headless Chrome</strong> recording (DevTools
+screencast → ffmpeg 30 fps)</td>
+<td>public site that lets automated browsers in</td>
+<td><code>scripts/record_broll.py &lt;shot&gt;</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Cloudflare Browser Rendering</strong> (self-identified
+service; screenshots composed into eased scrolls)</td>
+<td>the site challenges local headless browsers but serves Cloudflare's
+service</td>
+<td><code>scripts/record_broll_cf.py &lt;shot&gt;</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Creator recording</strong>: ⌘⇧5 in the creator's own
+Chrome</td>
+<td>logged-in views, or rungs 1–2 blocked</td>
+<td><code>docs/SCREEN_RECORDING.md</code> → converted</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Stills + Ken Burns</strong> (press kits, Wikimedia, Unsplash
+/ Pexels)</td>
+<td>nothing above works, or a still tells it better</td>
+<td><code>scripts/kenburns.py &lt;scene&gt; img1 img2 … --seconds N</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Keep the <strong>labelled placeholder</strong></td>
+<td>last resort; never fake a UI</td>
+<td><code>.broll</code></td>
+</tr>
+</tbody>
+</table>
+<p>Rules on every rung: <strong>public pages only</strong> for automated
+rungs (never sign up, log in or enter credentials; a prompt may be typed
+but never submitted) · <strong>cookie banners:</strong> the
+privacy-preserving choice · <strong>bot checks:</strong> never click,
+solve or evade; move down the ladder · <strong>cosmetic hiding</strong>
+only for small non-content elements, recorded (<code>hide_text</code>) ·
+<strong>rung 4 images need clearance</strong> (press kit, own
+screenshots, CC, Unsplash/Pexels, or UK fair dealing with credit),
+logged in <code>assets/media/&lt;scene&gt;.sources.json</code> · the
+generator drops a <code>.broll</code> placeholder once
+<code>assets/media/&lt;scene&gt;.mp4</code> exists.</p>
+<hr />
+<h1 id="m-repeat-d--rounds">🔁 D · ROUNDS</h1>
+<h2 id="m-11-free-phase-1--free-drafts-iterate-here">11. 🆓 Phase 1 ·
+free drafts (iterate here)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Command / file</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>🚦 <strong>Outlier gate (stop if it fails)</strong></td>
+<td><code>python3 -I scripts/check_outlier.py "&lt;URL&gt;"</code></td>
+<td><code>perf/source.json</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>⬇️ Download audio</td>
+<td><code>yt-dlp -x --audio-format mp3 -o "%(id)s.%(ext)s" "&lt;URL&gt;"</code>
+(in <code>transcripts/</code>)</td>
+<td><code>transcripts/&lt;id&gt;.mp3</code>
+(<strong>git-ignored</strong>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>📜 Transcribe</td>
+<td><code>whisper &lt;id&gt;.mp3 --language &lt;tr|..&gt; --model small --output_format all --output_dir .</code></td>
+<td><code>transcripts/&lt;id&gt;.{txt,srt,vtt,json,tsv}</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>✍️ Script</td>
+<td><code>scripts/vo.json</code> (§6)</td>
+<td>1 English line per scene</td>
+</tr>
+<tr>
+<td>4</td>
+<td>🎙️ Voiceover (<strong>free</strong>)</td>
+<td><code>python3 scripts/make_vo.py</code> (Kokoro
+<code>bm_george</code>)</td>
+<td><code>assets/vo-NN.wav</code>, <code>vo.durations.json</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>🧱 Compose</td>
+<td><code>python3 scripts/build_composition.py</code></td>
+<td><code>index.html</code>, <code>scenes.json</code>,
+<code>player.html</code>, all pages</td>
+</tr>
+<tr>
+<td>6</td>
+<td>🔍 Check</td>
+<td><code>plugin-cli.mjs check</code> + <code>snapshot --at …</code>,
+then <strong>look at the frames</strong></td>
+<td>0 errors</td>
+</tr>
+<tr>
+<td>7</td>
+<td>🎬 Render</td>
+<td><code>plugin-cli.mjs render -q draft -o renders/draft-vN.mp4</code></td>
+<td>MP4</td>
+</tr>
+<tr>
+<td>8</td>
+<td>🗣️ Render feedback</td>
+<td>the agent's own review of the render (§15.2)</td>
+<td>round report + <code>perf/recommendations.json</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>🚀 Ship</td>
+<td>commit → push → deploy</td>
+<td>live</td>
+</tr>
+<tr>
+<td>10</td>
+<td>📝 Review</td>
+<td>📝 Feedback → 📋 Copy for Claude → paste → <code>FEEDBACK.md</code>
+→ back to 3 / 5</td>
+<td>next draft</td>
+</tr>
+</tbody>
+</table>
+<p>Phase 1 visuals use only HTML/SVG, own images, free B-roll and
+labelled <strong>B-roll placeholders</strong> (<code>.broll</code>). No
+music yet: judge the story, not the polish.</p>
+<h2 id="m-12-repeat-review-loop">12. 🔁 Review loop</h2>
+<ol start="0" type="1">
+<li>🗂️ <strong>Versions and stages.</strong> <code>versions.json</code>
+lists every draft (<code>id</code>, date, runtime, MP4, per-version
+scene map and script in <code>renders/&lt;id&gt;.scenes.json</code> /
+<code>renders/&lt;id&gt;.vo.json</code>, and what changed), plus
+<code>current</code> and the <code>stage</code>. The review tool reads
+it: a <strong>version picker</strong> (<code>?v=draft-v1</code>; notes
+are stored per version and stay aligned because each version keeps its
+scene map) and <strong>🕘 Previous changes</strong> under the video.
+<code>stages[].prompt</code> holds a ready prompt per stage with
+<code>{current}</code>, <code>{next}</code>, <code>{site}</code> and
+<code>{notes}</code> filled in; it is shown on <strong>🗺️
+Stages</strong> (<code>/stages.html</code>) with a copy button. Prompts
+never contain keys. Reference implementation: <a
+href="https://github.com/rifaterdemsahin/transformers/blob/main/review.html">transformers
+<code>review.html</code></a> + <a
+href="https://github.com/rifaterdemsahin/transformers/blob/main/versions.json"><code>versions.json</code></a>.</li>
+<li>👀 <strong>The reviewer</strong> opens 📝 Feedback
+(<code>/review.html</code>) or 🎙️ Script (<code>/script.html</code>).
+<ul>
+<li>⌨️ <strong>Playback shortcuts (both <code>/review.html</code> and
+<code>/player.html</code>):</strong>
+<strong><code>Space</code></strong>/<strong><code>K</code></strong>
+play/pause (even when the video or a button has focus; blur buttons so
+<code>Space</code> never double-triggers) ·
+<strong><code>J</code></strong> −5 s · <strong><code>L</code></strong>
++5 s · <strong><code>←</code>/<code>→</code></strong> ±2 s (±5 s in
+player) · <strong><code>,</code>/<code>.</code></strong> ±1 frame.</li>
+<li>🕐 <strong>Timecoded and general notes:</strong>
+<strong><code>N</code></strong> for a timecoded note,
+<strong><code>G</code></strong> (or <strong>🌐 No timecode</strong>) for
+a general note (<code>[GENERAL] ALL</code> in the export). Type (visual
+/ voice / script / timing / fact / other), priority (must / should /
+nice), <strong>⌘+Enter</strong>.</li>
+<li>🎙️ <strong>Script page:</strong> latest version + changelog, changed
+scenes with <code>&lt;del&gt;</code>/<code>&lt;ins&gt;</code> word
+diffs, <strong>🎬 Shooting Script</strong> and <strong>📖 Clean
+Read-Through</strong> tabs, shared <code>localStorage</code> feedback
+with the review tool.
+<ul>
+<li><strong>🎞️ Screenplay tab</strong> (<code>?view=play</code>):
+Courier Prime on white. Title page → <code>FADE IN:</code> → numbered
+sluglines (<code>INT. CHART-PAPER STUDIO — DAY</code> /
+<code>INT. DARK COCKPIT — NIGHT</code>) → <code>visual</code> as action
+→ <code>SUPER: "headline"</code> → <code>NARRATOR (V.O.)</code> →
+timecode parenthetical → narration as dialogue → <code>WIPE TO:</code>
+(last: <code>FADE OUT.</code>, <code>THE END</code>). Revised scenes
+carry a <code>*</code> mark. <strong>🖨️ Print / PDF</strong>, <strong>⬇
+.fountain</strong>, <strong>📋 Copy text</strong>.</li>
+<li><strong>Scene navigation:</strong> floating <strong>▲ / ▼</strong>
+with <code>SNN / total</code>, <strong>↑/↓ or K/J</strong>,
+<strong>Home/End</strong>, <strong>Enter</strong> opens feedback. Keys
+ignored while typing.</li>
+<li><strong>Script-only proposal rounds:</strong> keep the previous
+script as <code>scripts/vo.vN.json</code>, copy the new one to
+<code>renders/draft-vN+1.vo.json</code>, add <code>draft-vN+1</code>
+with <code>runtime: "script only (not voiced)"</code>, run only
+<code>make_script.py</code>, open <code>/script.html</code> for
+approval. Re-voice and render only after approval.</li>
+</ul></li>
+</ul></li>
+<li>📋 <strong>Copy for Claude</strong> produces
+<code>N. **[mm:ss.s] SNN · type · PRIORITY**: note</code> + that scene's
+voice line → paste in chat.</li>
+<li>🧭 Log the notes in <code>FEEDBACK.md</code> and act by type: voice
+/ script → <code>vo.json</code> → <code>make_vo.py</code> · visual /
+timing → <code>scenes.py</code> / <code>composition.css</code> · fact →
+<code>SPEC.md §Sources</code>.</li>
+<li>🔨 <strong>Phase 1:</strong> rebuild with Kokoro (free).
+<strong>Phase 2:</strong> re-voice only the changed scenes
+(<code>--only sNN</code>), then <code>make_audio.py --remix</code>. Then
+check → render <code>draft-v(N+1).mp4</code> → <strong>render feedback
+(§15.2)</strong> → copy <code>scenes.json</code> + <code>vo.json</code>
+to <code>renders/draft-v(N+1).{scenes,vo}.json</code> → add the version
+to <code>versions.json</code> (set <code>current</code>; bump
+<code>stage</code> when a stage is passed) and <code>SPEC.md §0</code> →
+commit, push, deploy. Keep older MP4s.</li>
+<li>📚 A larger rewrite → keep the previous <code>vo.json</code> as
+<code>scripts/vo.vN.json</code> and log the brief in
+<code>FEEDBACK.md</code>.</li>
+</ol>
+<h2 id="m-13-credit_card-the-spend-gate">13. 💳 The spend gate</h2>
+<p>Move to Phase 2 only when <strong>all</strong> of these are true, and
+the creator says so explicitly ("go to fal" / "start spending"):</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />🔒 <strong>Script locked:</strong>
+no more wording changes expected (each later change re-buys that scene's
+voice).</label></li>
+<li><label><input type="checkbox" />🧱 <strong>Structure
+locked:</strong> scene order, rules and CTA approved.</label></li>
+<li><label><input type="checkbox" />🖼️ <strong>Layout approved:</strong>
+every scene's composition and its hero-media slots agreed.</label></li>
+<li><label><input type="checkbox" />🔎 <strong>Facts checked</strong>
+(or accepted as-is by the creator).</label></li>
+<li><label><input type="checkbox" />💰 <strong>Budget agreed:</strong>
+the creator states a cap; <strong>check current prices on
+fal.ai</strong> before the gate.</label></li>
+<li><label><input type="checkbox" />🗝️ A <code>FAL_KEY</code> for the
+session (session-only env file; never committed, never in memory or
+docs).</label></li>
+</ul>
+<h2 id="m-14-moneybag-phase-2--paid-polish-falai">14. 💰 Phase 2 · paid
+polish (fal.ai)</h2>
+<p>Every paid script <strong>refuses to run without
+<code>--paid</code></strong>, and every fal call is appended to
+<code>perf/fal_calls.jsonl</code>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Command</th>
+<th>fal calls per full pass</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>🎙️ Voice + word timings</td>
+<td><code>make_vo.py --engine elevenlabs --paid</code> (one scene:
+<code>--only sNN</code>)</td>
+<td>1 per scene (~4–5k chars total)</td>
+<td><code>assets/vo-NN.wav</code> + <code>vo-NN.words.json</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>🧱 Re-compose</td>
+<td><code>build_composition.py</code> (word cues now
+<strong>exact</strong>)</td>
+<td>0</td>
+<td>timings follow the new voice</td>
+</tr>
+<tr>
+<td>12</td>
+<td>🎵 Music</td>
+<td><code>make_audio.py --paid --single</code> (after VO changes, only
+<code>--remix</code>, free)</td>
+<td>1 track</td>
+<td><code>assets/music.mp3</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>🎥 Hero media</td>
+<td><code>make_media.py --paid</code> (<code>--only sNN</code>)</td>
+<td>1 still + 1 i2v clip per hero scene</td>
+<td><code>assets/media/sNN.mp4</code></td>
+</tr>
+<tr>
+<td>13b</td>
+<td>🎞️ Real B-roll (<strong>free</strong>, can run in Phase 1)</td>
+<td>§10.2 ladder</td>
+<td>0 fal</td>
+<td><code>assets/media/sNN.mp4</code> +
+<code>.recording.json</code></td>
+</tr>
+<tr>
+<td>14</td>
+<td>🖼️ Thumbnails</td>
+<td><code>make_thumbs.py --paid</code> → <code>/thumbnails.html</code> →
+headless Chrome</td>
+<td>3 stills</td>
+<td><code>renders/thumb-*.png</code> (⬇️ Download PNG + ↗ Open on each
+card)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>💬 Captions</td>
+<td><code>make_captions.py</code> (free; word timings)</td>
+<td>0</td>
+<td><code>captions/en.srt</code></td>
+</tr>
+<tr>
+<td>16</td>
+<td>🎬 Render, ship, review</td>
+<td>as §11 steps 6–10, <strong>one</strong> review round on the
+polish</td>
+<td>0</td>
+<td><code>draft-vN.mp4</code></td>
+</tr>
+<tr>
+<td>17</td>
+<td>📦 Delivery</td>
+<td><code>plugin-cli.mjs render -q delivery -o renders/final.mp4</code></td>
+<td>0</td>
+<td>publishable MP4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>fal endpoints:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Endpoint</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voice</td>
+<td><code>fal-ai/elevenlabs/tts/multilingual-v2</code>, voice
+<code>George</code>, <code>timestamps: true</code></td>
+<td>character timestamps → word timings → <code>w:</code> cues +
+SRT</td>
+</tr>
+<tr>
+<td>SFX</td>
+<td><code>fal-ai/elevenlabs/sound-effects/v2</code></td>
+<td>~4 s per effect (v1 failed)</td>
+</tr>
+<tr>
+<td>Music</td>
+<td><code>cassetteai/music-generator</code> (<code>prompt</code>,
+<code>duration</code> s, <strong>max 180</strong>)</td>
+<td>one track, looped with a crossfade past 180 s</td>
+</tr>
+<tr>
+<td>Stills</td>
+<td><code>fal-ai/nano-banana-2</code>
+(<code>aspect_ratio: 16:9</code>)</td>
+<td>never ask for text inside images</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td><code>fal-ai/kling-video/v2.5-turbo/pro/image-to-video</code>
+(<code>duration: "5"</code>)</td>
+<td>animate an approved still only; slow camera moves;
+<code>--extend</code> covers the rest for free</td>
+</tr>
+</tbody>
+</table>
+<p>Client: <code>scripts/fal_client.py</code> (stdlib queue client:
+submit → poll → download).</p>
+<p><strong>🧯 Cost controls (creator's rules):</strong></p>
+<ol type="1">
+<li><strong>Lock before you spend:</strong> script and pacing are final
+before the voice; stills are generated and <em>looked at</em> before any
+video call (<code>make_media.py --images</code> → check →
+<code>--video</code>). No full-length video retries.</li>
+<li><strong>Animate only what benefits:</strong> Kling clips are
+<strong>5 s</strong> and only where motion adds something (opening, a
+"picture this" moment, the CTA). Everything else stays a diagram, or a
+still with a free slow zoom.</li>
+<li><strong>Reuse before you generate:</strong> a clip or still already
+paid for is copied (<code>"reuse": "&lt;path&gt;"</code> in
+<code>scripts/media.json</code>), e.g. the cockpit (§7.6).</li>
+<li><strong>Trim narration</strong> before TTS (35–60 words per scene,
+numbers as words); one voice pass, then <code>--only sNN</code>.</li>
+<li><strong>One music track</strong> sized to the final edit
+(<code>--single</code>). No trial tracks; SFX only if asked.</li>
+<li><strong>Estimate before every paid batch</strong> (live prices from
+<code>https://api.fal.ai/v1/models/pricing?endpoint_id=…</code>), state
+it, stay inside the cap.</li>
+<li><strong>Log and publish the spend</strong> on 💸 Cost.</li>
+</ol>
+<p>Reference prices (fal, 2026-11-29): nano-banana-2 $0.08/image · Kling
+v2.5 turbo pro i2v $0.07/s · ElevenLabs multilingual-v2 $0.10 per 1k
+characters · CassetteAI $0.02/min · ElevenLabs SFX v2 $0.002/s.
+<strong>Re-spend rules:</strong> a wording change re-voices only the
+changed scenes (<code>--only</code>), then a free <code>--remix</code>.
+A layout change is free. A new hero clip costs one still plus one clip.
+Never regenerate cached music (<code>--force</code>) unless the creator
+asks.</p>
+<h2 id="m-15-white_check_mark-qa-gate-and-render-feedback">15. ✅ QA
+gate and render feedback</h2>
+<h3 id="m-151-mag-qa-gate-before-every-ship">15.1 🔍 QA gate (before
+every ship)</h3>
+<ol type="1">
+<li><code>plugin-cli.mjs check</code>: <strong>0 errors</strong>.
+Acceptable warnings: <code>nested_structure_needs_subcomposition</code>,
+<code>composition_file_too_large</code>,
+<code>timeline_track_too_dense</code>. Fix everything else:
+<ul>
+<li><code>GSAP target not found</code> → a dead selector (§8.3).</li>
+<li><code>text_below_floor</code> → raise to 28 px.</li>
+<li><code>contrast</code> → darken the orange label
+(<code>#C2410C</code>).</li>
+<li><code>text_occluded</code> exactly at a scene start → false positive
+from the wipe; accept after the snapshot.</li>
+<li><code>text_box_overflow</code> / <code>canvas_overflow</code> →
+shrink that number or widen its card.</li>
+</ul></li>
+<li><code>snapshot --at &lt;each changed scene at 90%&gt;</code> → read
+the frames: no collisions (watch the rule tracker at y ≈ 985), no
+off-frame paths, every number readable, no text wrapping it
+shouldn't.</li>
+<li>After the render: <code>ffprobe</code> (h264 + aac, expected
+duration), frames pulled from the MP4,
+<code>ffmpeg -af volumedetect</code> (mean ≈ −22 dB).</li>
+<li>Live: <code>curl</code> every page in the menu, the MP4
+(<code>video/mp4</code>) and one WAV for 200.</li>
+<li>🩺 <strong>Sanity gate:</strong> <code>/sanity.html</code> shows
+<strong>0 FAIL</strong>; every WARN is fixed or named in the round
+report.</li>
+<li>📊 <strong>Telemetry gate (<code>perf/</code>):</strong>
+<code>perf/stages.json</code> exists with <code>origin.repo</code>,
+<code>origin.repo_created</code> and the active round
+(<code>start</code>, <code>end</code>, <code>what</code>,
+<code>machine</code>); <code>cost.json</code> has
+<code>agent_minutes &gt; 0</code>; <code>perf/cost_config.json</code>
+keeps <code>"cap": null</code> in Phase 1 (a numeric cap marks the spend
+gate done); no dead or unstyled classes (<code>org</code> vs
+<code>or</code>, leftover scene-specific CSS); <code>w:</code> cues
+instead of raw fractions wherever possible.</li>
+</ol>
+<h3
+id="m-152-speaking_head-render-feedback-every-render-creators-rule-2026-11-30">15.2
+🗣️ Render feedback (every render, creator's rule 2026-11-30)</h3>
+<p>After every render the agent reviews its own output
+<strong>before</strong> reporting, and writes it up in the round report
+under <strong>🗣️ My feedback on this render</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Look at</th>
+<th>How</th>
+<th>Say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🎯 Each note</td>
+<td>the changed scene's frame at its cue + at 90%</td>
+<td>done as asked / done differently (why)</td>
+</tr>
+<tr>
+<td>🧱 Layout</td>
+<td>the contact sheet of changed scenes</td>
+<td>collisions, wrapping, tracker clashes, dead space</td>
+</tr>
+<tr>
+<td>🔢 Numbers and words</td>
+<td>read every on-screen figure against <code>vo.json</code> and
+<code>claims.json</code></td>
+<td>mismatches, unsourced figures</td>
+</tr>
+<tr>
+<td>🔊 Sound</td>
+<td><code>volumedetect</code> mean/peak, listen to changed lines</td>
+<td>level, pronunciation (e.g. "WRX80", "Şahin")</td>
+</tr>
+<tr>
+<td>⏱️ Runtime</td>
+<td><code>ffprobe</code> vs the cap</td>
+<td>headroom</td>
+</tr>
+<tr>
+<td>🔭 Next</td>
+<td>—</td>
+<td>the top 1–3 things the agent would still change</td>
+</tr>
+</tbody>
+</table>
+<p>Keep it short and concrete (one line per point). The same "next"
+items go into <code>perf/recommendations.json</code> so
+<code>/sanity.html</code> ranks them.</p>
+<hr />
+<h1 id="m-page_facing_up-e--pages-and-delivery">📄 E · PAGES AND
+DELIVERY</h1>
+<h2 id="m-16-page_facing_up-the-pages-and-the-menu">16. 📄 The pages and
+the menu</h2>
+<h3 id="m-161-compass-one-menu-13-pages-creators-rule-2026-11-30">16.1
+🧭 One menu, 13 pages (creator's rule, 2026-11-30)</h3>
+<p>Every page has the same top menu, <strong>in this order</strong>, and
+every item is a <strong>real HTML page</strong> (no <code>.md</code>
+links in the menu). <code>scripts/nav.py</code> holds the list and
+rewrites the menu inside <code>&lt;div class="links"&gt;</code> /
+<code>&lt;div class="header-links"&gt;</code> of every page at the end
+of every build (<code>build_composition.py</code> calls
+<code>nav.apply()</code>), so no page ships an old menu. Version pickers
+(<code>&lt;select&gt;</code>) stay; everything else in the menu is
+replaced. The current page gets <code>class="on"</code>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Menu</th>
+<th>Page</th>
+<th>Built by</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>🎬 AI Studio</td>
+<td><code>/ai-studio-feedback.html</code></td>
+<td><code>make_studio_feedback.py</code> ←
+<code>perf/ai_studio_feedback.json</code></td>
+<td>YouTube Studio <em>Ask Studio</em> review of the script, one card
+per note</td>
+</tr>
+<tr>
+<td>2</td>
+<td>🎙️ Script</td>
+<td><code>/script.html</code></td>
+<td><code>make_script.py</code></td>
+<td>latest script, diffs, read-through, screenplay, feedback</td>
+</tr>
+<tr>
+<td>3</td>
+<td>✅ Prereqs</td>
+<td><code>/prerequisites.html</code></td>
+<td><code>make_prereqs.py</code></td>
+<td>tools, logins, gates. <strong>Open it first in a new
+round</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>🎞️ B-roll</td>
+<td><code>/broll.html</code></td>
+<td><code>make_broll.py</code> ← <code>perf/broll.json</code></td>
+<td>shot list, sources, licences, gallery</td>
+</tr>
+<tr>
+<td>5</td>
+<td>▶️ Player</td>
+<td><code>/player.html</code></td>
+<td><code>build_composition.py</code> ←
+<code>player.template.html</code></td>
+<td>the composition with synced audio, scene menu</td>
+</tr>
+<tr>
+<td>6</td>
+<td>📝 Feedback</td>
+<td><code>/review.html</code> (also <code>/</code>)</td>
+<td>hand-kept (copy from transformers)</td>
+<td>the review tool: versions, timecoded notes, 📋 Copy for Claude</td>
+</tr>
+<tr>
+<td>7</td>
+<td>📌 Comment</td>
+<td><code>/comment.html</code></td>
+<td><code>make_comment.py</code></td>
+<td>3 pinned-comment variants + Copy &amp; Open YouTube</td>
+</tr>
+<tr>
+<td>8</td>
+<td>🗺️ Stages</td>
+<td><code>/stages.html</code></td>
+<td><code>make_stages.py</code> ← <code>versions.json</code> +
+<code>perf/stages.json</code></td>
+<td>the 7 stages, "now", rounds with times, copy prompts</td>
+</tr>
+<tr>
+<td>9</td>
+<td>🛤️ Pipeline</td>
+<td><code>/pipeline.html</code></td>
+<td><code>make_pipeline.py</code></td>
+<td>every step from research to the A/B test</td>
+</tr>
+<tr>
+<td>10</td>
+<td>🔎 Claims</td>
+<td><code>/claims.html</code></td>
+<td><code>make_claims.py</code> ← <code>perf/claims.json</code></td>
+<td>content claims + sources, YouTube copyright check</td>
+</tr>
+<tr>
+<td>11</td>
+<td>🩺 Sanity</td>
+<td><code>/sanity.html</code></td>
+<td><code>make_sanity.py</code> (runs last)</td>
+<td>is this round safe to ship? + recommendations</td>
+</tr>
+<tr>
+<td>12</td>
+<td>💸 Cost</td>
+<td><code>/cost.html</code></td>
+<td><code>make_cost.py</code></td>
+<td>time and money per stage, every call</td>
+</tr>
+<tr>
+<td>13</td>
+<td>📐 Spec</td>
+<td><code>/spec.html</code></td>
+<td><code>make_spec.py</code> (pandoc) ← <code>MASTER_SPEC.md</code> +
+<code>SPEC.md</code></td>
+<td>this spec, readable</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Relative links only</strong> on every page (and in
+<code>versions.json</code>), so the same site works at <code>/</code> on
+Fly and under a sub-path on GitHub Pages
+(<code>/&lt;repo&gt;/video/</code>). Every page that toggles
+<code>hidden</code> carries
+<code>[hidden]{display:none!important}</code>.</p>
+<h3 id="m-162-book-reading-comfort-every-page">16.2 📖 Reading comfort
+(every page)</h3>
+<p>Pages are read, not admired: <strong>ease of reading first</strong>
+(creator's rule, 2026-11-30). Body text 16–18 px with line-height ≥ 1.5;
+a reading column of ~72 characters for long text; one emoji per heading;
+status as words + colour (✅ DONE, 🟢 NOW, ⏳ NEXT), never colour alone;
+sticky menu that wraps on small screens; tables scroll sideways instead
+of shrinking. <code>/spec.html</code> uses a light paper theme with a
+sticky <strong>contents sidebar</strong> (h2/h3, current section
+highlighted), a <strong>🔍 search</strong> box that highlights matching
+paragraphs, tabs for <strong>🧭 Master spec</strong> and <strong>🎬 This
+video</strong>, and ↑ Top.</p>
+<h3 id="m-163-clipboard-what-each-page-holds">16.3 📋 What each page
+holds</h3>
+<ul>
+<li>🎬 <strong>AI Studio:</strong> when the creator pastes an Ask Studio
+review (paste the <code>.fountain</code> export from
+<code>/script.html</code> into Ask Studio, then its answer back in
+chat), store it as <code>perf/ai_studio_feedback.json</code>
+(<code>overview</code>,
+<code>notes[] {emoji, area, scenes, finding, action, why, take, status}</code>,
+<code>titles {matches_style, most_engaging, architecture_first, take}</code>,
+<code>fit {verdict, themes[], risk, fix, question, caveat, take}</code>).
+<strong>Reformat, don't rewrite</strong> (keep Studio's points, tighten
+the wording, one emoji per heading). <strong>Map every note to
+scenes</strong> and give <strong>our take</strong> (agree / conflicts
+with this spec / needs the creator); nothing goes into
+<code>vo.json</code> until the creator approves, then the status flips
+to ✅ applied. Titles feed the A/B kit. The page holds channel stats
+(CTR, views): tell the creator before pushing it to a public host.</li>
+<li>🎙️ <strong>Script:</strong> see §12 step 1.</li>
+<li>✅ <strong>Prereqs:</strong> tools checked live (✅ ready / ❌
+missing, with the install command); logins only the creator can do are
+🙋 with numbered steps (🎨 Canva via <code>/mcp</code> → <em>claude.ai
+Canva</em> → sign in → Allow · 🗝️ <code>az login</code> · 🐙
+<code>gh auth login</code> · 🪁 <code>fly auth login</code> · 📺 YouTube
+token · 🌐 Chrome + Studio); the gates (outlier, spend). Never shows
+account names, emails or secret values. <strong>Connector logins can't
+be started by the agent:</strong> when a tool says <em>"Ask the user to
+run /mcp"</em>, stop that branch, keep working on the rest, and point
+the creator to the page's <code>/mcp</code> box.</li>
+<li>🎞️ <strong>B-roll:</strong> see §10.</li>
+<li>▶️ <strong>Player:</strong> iframe of <code>index.html</code> +
+synced <code>&lt;audio&gt;</code>, scene menu, scrubber, playback
+shortcuts.</li>
+<li>📝 <strong>Feedback:</strong> see §12.</li>
+<li>📌 <strong>Comment:</strong> 3 editable variants (A: the rules +
+question + Skool link; B: short, mobile-first Skool link; C: builder
+challenge). The Data API has no pin endpoint and returns 403 on
+<code>commentThreads.insert</code> while a video is private, so the page
+has <strong>📋 Copy &amp; Open YouTube ↗</strong>; the creator pastes
+and pins (⋮ → 📌 Pin).</li>
+<li>🗺️ <strong>Stages:</strong> a track of the 7 stages with "now", then
+one card per stage: what it does, the rounds already run (id, start,
+minutes, what), and its prompt with a copy button.</li>
+<li>🛤️ <strong>Pipeline:</strong> the whole flow as ~21 steps across
+Research · Phase 1 · Gate · Phase 2 · Delivery · Release · A/B test ·
+Launch · After launch. Each step: status (✓ done · ◷ scheduled · ○
+remaining · <strong>! needs fix</strong> · ? not logged), who, links,
+images. Status is <strong>derived from the files each step
+produces</strong>, so it can't drift; creator-only Studio steps are
+ticked in <code>perf/pipeline_status.json</code>. The A/B kit sits at
+the bottom. Two views: ↕ vertical (detailed) and ↔︎ compact
+(<code>?view=compact</code>).</li>
+<li>🔎 <strong>Claims:</strong> every content claim with result, scenes
+and sources; what was left out; the YouTube copyright check (§18).</li>
+<li>🩺 <strong>Sanity:</strong> verdict tiles (PASS / CHECK / FAIL +
+counts + runtime vs cap) and checks grouped as <strong>Script</strong>
+(scene count, words per scene, numbers as words, core message in s02 /
+recap / CTA, intro with <em>Şahin</em>, Skool CTA, comment question) ·
+<strong>Runtime</strong> · <strong>Sync</strong> (every scene voiced,
+script vs last voiced version, every <code>w:</code> cue spoken, no
+reveal in the last 10 %, ids match) · <strong>Build</strong>
+(<code>index.html</code> fresh, MP4 length, loudness ≈ −22 dB, last
+check) · <strong>Facts</strong> · <strong>Money</strong>
+(<code>cap: null</code> and no fal calls before the gate) ·
+<strong>Process</strong> · <strong>Secrets</strong> (regex scan) ·
+<strong>Delivery</strong> (every page built, no root-absolute links,
+Dockerfile sources, git). <strong>💡 Recommendations</strong> from
+<code>perf/recommendations.json</code>
+(<code>[{priority: must|should|nice, scenes, title, why, do}]</code>,
+written every round, incl. the render feedback "next" items) ranked at
+the top. Thresholds in <code>perf/sanity_config.json</code>. It never
+fails the build: the QA gate reads the verdict.</li>
+<li>💸 <strong>Cost:</strong> research stage at the top (time unknown),
+repo → YouTube elapsed, spend vs cap, agent / machine / elapsed time and
+money per stage, money by model, the previous video, what kept it down,
+every fal call. Built from the first draft.</li>
+<li>📐 <strong>Spec:</strong> §16.2.</li>
+</ul>
+<p>Also published (linked from the pages, not the menu):
+<code>/renders/draft-vN.mp4</code> (all versions kept),
+<code>/versions.json</code>, <code>/SPEC.md</code>,
+<code>/FEEDBACK.md</code>, <code>/FINAL_SCRIPT.md</code>,
+<code>/MASTER_SPEC.md</code>, <code>/renders/final.mp4</code>,
+<code>captions/en.srt</code>,
+<code>/transcripts/&lt;id&gt;.txt</code>.</p>
+<h2 id="m-17-globe_with_meridians-web-hosting">17. 🌐 Web hosting</h2>
+<ul>
+<li>🪁 <strong>Fly.io:</strong> nginx:alpine on 8080;
+<strong><code>/</code> → <code>review.html</code></strong>
+(<code>index review.html</code>); <code>.md/.txt/.srt/.vtt</code> as
+UTF-8 text; <code>/assets/</code> sets
+<code>types { audio/wav wav; audio/mpeg mp3; }</code> and
+<code>Accept-Ranges</code>; <code>/renders/</code> cacheable with
+ranges. <code>Dockerfile</code> copies every page,
+<code>index.html</code>, <code>*.md</code>, <code>scenes.json</code>,
+<code>versions.json</code>, <code>scripts/vo.json</code>,
+<code>assets/</code>, transcripts, <code>renders/</code>.
+<code>fly.toml</code>: <code>primary_region = "lhr"</code>,
+<code>auto_stop_machines = "stop"</code>,
+<code>min_machines_running = 0</code>, 256 MB. First deploy:
+<code>fly apps create &lt;repo-name&gt;</code>, then
+<code>fly deploy --ha=false</code>. Watch the org machine limit (destroy
+old review apps).</li>
+<li>🐙 <strong>GitHub Pages inside another repo:</strong>
+<code>git subtree pull --prefix=video &lt;video repo&gt; main</code>
+into the host repo, served at <code>/&lt;host-repo&gt;/video/</code>
+(hence relative links). Wait for the Pages build whose
+<code>headSha</code> matches the push before checking URLs.</li>
+</ul>
+<h2 id="m-18-tv-publishing-to-youtube-private-first">18. 📺 Publishing
+to YouTube (private first)</h2>
+<p><strong>Full guide: <a
+href="docs/YOUTUBE_UPLOAD.md"><code>docs/YOUTUBE_UPLOAD.md</code></a>.</strong>
+Proven on 2026-11-28 (<a
+href="https://youtu.be/mJn4_SS80xc">https://youtu.be/mJn4_SS80xc</a>).
+<strong>Metadata A/B testing (Test &amp; Compare) is always a manual
+step in Studio</strong>: the API can't start it; the pipeline prepares
+the variants (<a href="docs/AB_TEST.md">docs/AB_TEST.md</a>). Tokens
+come from the Key Vault (§5.2) and are never printed or saved to
+disk.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Command</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0. 🔎 Claims check (<strong>before every upload</strong>)</td>
+<td>re-fetch every source; each claim SUPPORTED / PARTLY / NOT FOUND;
+replace bot-blocked (403) sources with another primary source;
+paraphrase anything not said word for word; log in <code>SPEC.md</code>
++ <code>perf/claims.json</code></td>
+<td>🔎 Claims page</td>
+</tr>
+<tr>
+<td>🛡️ YouTube copyright check (<strong>after every upload, must
+PASS</strong>)</td>
+<td>open <code>https://studio.youtube.com/video/&lt;id&gt;/claims</code>
+in the creator's signed-in Chrome (read-only) and record it in
+<code>perf/claims.json</code> → <code>youtube_check</code></td>
+<td>PASS = "No claims were found in this video". Anything else: stop,
+tell the creator</td>
+</tr>
+<tr>
+<td>💬 Captions (free)</td>
+<td><code>make_captions.py</code></td>
+<td><code>captions/en.srt</code></td>
+</tr>
+<tr>
+<td>🖼️ Thumbnail (free)</td>
+<td><code>thumbnail.html</code> (1280×720, headline over a keyframe
+already paid for) → headless Chrome
+<code>--screenshot=renders/thumb.png</code></td>
+<td>no new spend; no faces of real people</td>
+</tr>
+<tr>
+<td>📅 Release slot (read-only)</td>
+<td><code>publish_youtube.py recent</code></td>
+<td>schedule ≥ 2 days after the last public video, UK evening
+(19:00–23:00)</td>
+</tr>
+<tr>
+<td>🏷️ Metadata</td>
+<td><code>make_youtube_meta.py</code></td>
+<td><code>youtube.json</code>: title, description with <strong>chapters
+from <code>scenes.json</code></strong>, intro, "views are my own", CTA
+link, sources, CC credits, AI disclosure, tags</td>
+</tr>
+<tr>
+<td>🔐 One-time auth (<strong>creator</strong> clicks consent)</td>
+<td><code>uv run --with google-auth-oauthlib python3 scripts/youtube_auth.py</code></td>
+<td>stored as <code>youtube-token-&lt;channel&gt;</code> <strong>only if
+the channel title matches</strong></td>
+</tr>
+<tr>
+<td>✔️ Check / dry run</td>
+<td><code>publish_youtube.py check</code> ·
+<code>publish_youtube.py upload</code></td>
+<td>channel mismatch = exit 1; dry run prints what would be sent</td>
+</tr>
+<tr>
+<td>⬆️ Upload</td>
+<td><code>publish_youtube.py upload --go --file renders/final.mp4 [--publish-at …]</code></td>
+<td><strong>always PRIVATE</strong>; <code>--publish-at</code> only on
+the creator's say-so; <code>containsSyntheticMedia: true</code>;
+thumbnail + captions best-effort; logged in
+<code>perf/youtube_uploads.jsonl</code></td>
+</tr>
+<tr>
+<td>🔁 Post-upload metadata</td>
+<td><code>publish_youtube.py update &lt;id&gt; --go [--thumb …]</code> ·
+<code>verify &lt;id&gt;</code></td>
+<td>keeps <code>publishAt</code>. The API doesn't echo
+<code>containsSyntheticMedia</code>: <strong>tick "Altered or synthetic
+content" in Studio</strong></td>
+</tr>
+<tr>
+<td>♻️ Replace a version</td>
+<td><code>upload --go</code> (new) → <code>verify &lt;new&gt;</code> →
+<code>delete &lt;old&gt;</code> (dry run) →
+<code>delete &lt;old&gt; --go</code></td>
+<td>upload first, delete only after the new one processed</td>
+</tr>
+<tr>
+<td>🅰️🅱️ A/B kit (free)</td>
+<td>`thumbnail.html?v=A</td>
+<td>B</td>
+</tr>
+<tr>
+<td>🅰️🅱️ A/B check</td>
+<td>read-only look at Studio → <code>perf/ab_check.json</code> →
+<code>check_ab.py</code></td>
+<td>writes <code>perf/pipeline_status.json</code>; "Ineligible: not
+public" is normal for a scheduled video</td>
+</tr>
+<tr>
+<td>🌍 Go public (<strong>creator</strong>)</td>
+<td>Studio</td>
+<td>after sources and links are final, synthetic content ticked, A/B
+started, pinned comment posted</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Studio browser rules:</strong> read-only by default.
+Expanding a section can make Studio mark the form changed: never press
+Save for that; press <strong>Undo changes</strong>. "Start a new
+experiment? This deletes your current experiment" is destructive:
+<strong>Cancel</strong> and ask the creator. When the agent sets up the
+A/B test (creator's go-ahead): Details → <em>A/B testing</em> → Continue
+→ <strong>Title and thumbnail</strong> → slot 1 = current → type titles
+2 and 3 → attach <code>thumb-B.jpg</code> / <code>thumb-C.jpg</code> to
+the hidden file inputs (never click them) → <strong>Set test</strong> →
+<strong>Save</strong> → reload and verify → <code>check_ab.py</code>
+reports no issues.</p>
+<p><strong>🗑️ Deletion rule:</strong> only a video <strong>we created in
+this session</strong>: in <code>perf/youtube_uploads.jsonl</code>, still
+<strong>private</strong>, on the expected channel, uploaded
+<strong>within 24 h</strong>.
+<code>publish_youtube.py delete &lt;id&gt;</code> enforces all four.
+Deletion is permanent: the creator names the video, the dry run shows
+it, the new version is uploaded first, every deletion is logged.</p>
+<p><strong>Channel guard:</strong> the uploader refuses any channel
+whose title doesn't contain <code>YT_EXPECT_CHANNEL</code> (default
+<code>rifaterdemsahin</code>). For another channel set
+<code>YT_EXPECT_CHANNEL</code> and
+<code>YT_TOKEN_SECRET=youtube-token-&lt;channel&gt;</code>, and run
+<code>youtube_auth.py</code> once.</p>
+<hr />
+<h1 id="m-white_check_mark-f--reference">✅ F · REFERENCE</h1>
+<h2 id="m-19-no_entry_sign-banned-in-this-style">19. 🚫 Banned in this
+style</h2>
+<p>neon, glow, lens flares, particles · purple/blue gradients, glass
+cards · everything appearing at once · text that moves while it's read ·
+KPI grids of decorative numbers · logos docked in corners (the name
+badge in scene 1 and the Skool logo on the CTA card are the only logos,
+both inside cards) · profanity · <code>VERIFY</code>/source lower-thirds
+on screen · a finished diagram dropped on screen in one go (build it as
+the voice names each part).</p>
+<h2 id="m-20-white_check_mark-new-video-checklist">20. ✅ New video
+checklist</h2>
+<p><strong>🆓 Phase 1 · free</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />🚦 <strong>Outlier gate passed:
+views ≥ 20× subscribers</strong> (<code>check_outlier.py</code> → exit
+0, <code>perf/source.json</code>). Below 20×: stop. Before the repo, the
+download and everything else.</label></li>
+<li><label><input type="checkbox" />📦 New repo; copy
+<code>MASTER_SPEC.md</code>, <code>scripts/</code> (incl.
+<code>nav.py</code>, <code>make_stages.py</code>,
+<code>make_spec.py</code>), <code>player.template.html</code>,
+<code>review.html</code> + <code>versions.json</code> (from
+transformers), <code>thumbnails.html</code>, <code>nginx.conf</code>,
+<code>Dockerfile</code>, <code>.dockerignore</code>,
+<code>.gitignore</code>, <code>package.json</code>,
+<code>hyperframes.json</code>, <code>CLAUDE.md</code>; set the
+<code>fly.toml</code> app name</label></li>
+<li><label><input type="checkbox" />🧹 <strong>Clean carried-over
+state:</strong> remove scene-specific CSS at the bottom of
+<code>composition.css</code>; reset <code>perf/cost_config.json</code>
+(<code>"cap": null</code>, <code>previous</code> = last video); init
+<code>perf/stages.json</code> with <code>origin.repo</code> and
+<code>origin.repo_created</code></label></li>
+<li><label><input type="checkbox" />✅ <strong>Open
+<code>/prerequisites.html</code> first</strong>: every tool ✅, every 🙋
+login done. A connector that needs <code>/mcp</code> blocks only its own
+branch</label></li>
+<li><label><input type="checkbox" />🪪 Copy own images into
+<code>assets/media/src/</code>: <code>architect.png</code>,
+<code>developer.png</code> (name badge), <code>logo-skool.png</code>
+(outro), <code>assets/me.jpg</code> (intro)</label></li>
+<li><label><input type="checkbox" />⬇️ Download and transcribe (§11
+steps 1–2)</label></li>
+<li><label><input type="checkbox" />📝 <code>SPEC.md</code> (source,
+thesis, scenes, ASR fixes, sources) and
+<code>perf/claims.json</code></label></li>
+<li><label><input type="checkbox" />✍️ <code>scripts/vo.json</code> (§6:
+numbers as words, <code>Şahin</code>, core message in scene 2 + recap +
+CTA) → <code>make_vo.py</code></label></li>
+<li><label><input type="checkbox" />🎨 <code>scripts/scenes.py</code>
+(§7.4: vary the visual grammar; name badge in s01; intro with GitHub
+chip; <code>w:</code> cues from the start; outro kit last) →
+build</label></li>
+<li><label><input type="checkbox" />🎞️ <strong>Initial B-roll in Phase
+1</strong> (§10): <code>perf/broll.json</code>, free ones made, Canva
+once signed in, <code>/broll.html</code> checked</label></li>
+<li><label><input type="checkbox" />📊 Log the round in
+<code>perf/stages.json</code> → rebuild so 💸 Cost, 🗺️ Stages and 🛤️
+Pipeline are right</label></li>
+<li><label><input type="checkbox" />🔍 QA gate (§15) → render
+<code>draft-v1.mp4</code> → 🗣️ render feedback → commit, push,
+deploy</label></li>
+<li><label><input type="checkbox" />🔁 Review loop (§12) until the
+script, structure and layout are approved</label></li>
+</ul>
+<p><strong>💳 Gate (§13):</strong> explicit go-ahead, a budget, a
+<code>FAL_KEY</code></p>
+<p><strong>💰 Phase 2 · paid</strong></p>
+<ul class="task-list">
+<li><label><input
+type="checkbox" /><code>make_vo.py --engine elevenlabs --paid</code> →
+build (exact word cues)</label></li>
+<li><label><input
+type="checkbox" /><code>make_audio.py --paid --single</code> →
+<code>make_media.py --paid</code> → <code>make_thumbs.py --paid</code> →
+<code>make_captions.py</code></label></li>
+<li><label><input type="checkbox" />Wire hero media → QA gate → render →
+🗣️ render feedback → ship</label></li>
+<li><label><input type="checkbox" />One polish review → fix →
+<code>render -q delivery</code></label></li>
+<li><label><input type="checkbox" />Reconcile spend from
+<code>perf/fal_calls.jsonl</code></label></li>
+<li><label><input type="checkbox" /><code>make_youtube_meta.py</code> →
+<code>publish_youtube.py check</code> → dry run →
+<code>upload --go</code> (<strong>private</strong>) → Studio claims
+check → creator ticks synthetic content and makes it public</label></li>
+</ul>
+<h2 id="m-21-books-lessons-log">21. 📚 Lessons log</h2>
+<p>Lessons from videos built on this kit. Each entry says whether the
+generator already has the fix.</p>
+<p><strong>🤖 transformers, "The Remix Engine" (2026-11-29,
+draft-v1)</strong> · <a
+href="https://github.com/rifaterdemsahin/transformers">repo</a>:</p>
+<ul>
+<li><strong><code>pop</code> vs the scene push:</strong> the push tweens
+<code>scale</code> on every direct child of a scene, which overrides
+<code>pop</code>'s scale-from-0, so a popped element is visible before
+its cue. Fix: <code>pop</code> also fades from <code>opacity: 0</code>.
+Check an early frame of any scene with pops, not only the 90%
+snapshot.</li>
+<li><strong>Phase 1 loudness:</strong> Kokoro at
+<code>data-volume="0.9"</code> measures ≈ −19 dB mean; use
+<strong>0.63</strong> (<code>VO_VOL</code>) to land at ≈ −22 dB.</li>
+<li><strong>Copying the kit:</strong> delete scene-specific CSS from the
+previous video (e.g.
+<code>#s09.scene,#s15.scene{background-color:transparent}</code>); left
+in, it made the next video's dark CTA render on paper.</li>
+<li><strong>Kicker at 28 px</strong>, not 26, to clear the reading
+floor.</li>
+<li><strong>Short sources:</strong> a 2-minute clip can't fill a 4–18
+min explainer; add only verified facts, each listed in SPEC with a
+primary source.</li>
+<li><strong>Fly org limit:</strong> 153 of 160 machines. Destroy or
+scale down old review apps first.</li>
+</ul>
+<p><strong>🤖 transformers (draft-v2 → v3, delivery)</strong>:</p>
+<ul>
+<li>Core message, emojis, story-telling became style rules; the review
+tool became the home page with versions and stages.</li>
+<li><strong>Centred flex rows wrap:</strong> <code>.rules.center</code>
+shrinks to half the frame; wrap each row's text in one
+<code>&lt;span&gt;</code> with <code>white-space:nowrap</code>.</li>
+<li><strong>Big numbers in cards</strong> can wrap and push captions out
+without <code>check</code> flagging it: <code>white-space:nowrap</code>,
+size to the card, look at the 90% snapshot <em>and</em> a frame from the
+MP4.</li>
+<li><strong>Prefix new UI classes</strong> in <code>review.html</code>
+(<code>.now</code> collided with <code>.stage.now</code>).</li>
+<li><strong>Fact-check creator notes too</strong>; use a verifiable
+version and ask.</li>
+<li>First paid build ≈ $1.40 of a $4 cap; <strong>log from the first
+call</strong>; CassetteAI max 180 s → loop; a pasted key goes
+session-only and gets rotated.</li>
+<li>Polish round with no notes → straight to the delivery render.
+<code>publish_youtube.py update</code> now keeps <code>publishAt</code>.
+Claims page 10/10, Studio check PASS; pipeline 17/21; A/B title 3
+mismatch caught by <code>check_ab.py</code> and fixed on the creator's
+go-ahead.</li>
+</ul>
+<p><strong>🌍 work-and-meaning, "Why 2027 Will Break Traditional
+Careers" (2026-11-29)</strong> · <a
+href="https://github.com/rifaterdemsahin/work-and-meaning">repo</a>:</p>
+<ul>
+<li><strong>~25 min repo → draft-v1</strong>: 11:31 source, 8 claims
+verified, 16 Kokoro scenes, 0 errors, 6:07 at −21.9 dB.</li>
+<li><strong><code>perf/stages.json</code> must exist in Phase
+1</strong>, or the cost page shows 0 min and the pipeline marks "Repo +
+brief" remaining.</li>
+<li><strong>No numeric cap before stage 2</strong>: it falsely marks the
+spend gate done.</li>
+<li><strong>Alias <code>.org</code> and <code>.or</code></strong>; strip
+leftover <code>#sNN.scene{transparent}</code> rules; mix the full
+component vocabulary and use <code>w:</code> cues in Phase 1.</li>
+<li>J/K/L + Space playback, 🌐 No timecode notes, creator photo resized
+to <code>assets/me.jpg</code>, Rule 2 Skool banner, the script page and
+the pinned-comment page were added here.</li>
+<li><strong>Never <code>npx hyperframes</code></strong> (it hung 34 min
+on an install prompt): use the skill launcher. Active fal key:
+<code>fal-key-liquidation</code>.</li>
+<li><strong>Cards over background video need an opaque fill</strong>
+(<code>rgba(10,16,32,.92)</code>); recap rule cards each get their own
+SVG badge.</li>
+</ul>
+<p><strong>🖥️ local-ai-vs-claude, "How Close Is Local AI to Claude? + My
+Local AI Plan" (2026-11-29/30)</strong> · hosted at
+<code>local-ai-setup-plan/video/</code>:</p>
+<ul>
+<li><strong>Condensing to ≤ 5 min:</strong> 13:34 → 15–16 scenes, ~750
+words → 4:34–4:56. Budget ≈ 18 s per 45-word scene.</li>
+<li><strong>Description vs narration can disagree</strong> (Kimi memory
+1.5 TB vs 1.4 TB): use the spoken, worked figure and log the
+conflict.</li>
+<li><strong>Cues on a line's last words fire too late:</strong> cue on
+an earlier word that names the thing.</li>
+<li><strong><code>[hidden]</code> vs <code>display:flex</code>:</strong>
+add <code>[hidden]{display:none!important}</code> to every page that
+toggles <code>hidden</code>.</li>
+<li><strong>Body <code>overflow:hidden</code> + inner scroll pane = dead
+arrow keys:</strong> explicit ▲/▼ buttons + a <code>document</code> key
+handler.</li>
+<li><strong>Generators must tolerate <code>null</code> in
+<code>perf/</code>:</strong> use <code>""</code> for not-yet-known
+values.</li>
+<li><strong>A public repo is the creator's choice</strong> (it publishes
+photos, plan figures, transcript). Hosting inside another repo:
+<code>git subtree</code> under <code>video/</code> + relative
+links.</li>
+<li><strong>Sanity page</strong> caught late cues, a scene over the word
+limit and root-absolute links on its first run.</li>
+<li><strong>Outlier gate made a hard first step:</strong> this source
+passed narrowly (20.4× → 20.8× a day later), so the factor is re-checked
+and logged with a date.</li>
+<li><strong>Count-ups showed "0" before their cue:</strong>
+<code>count()</code> now fades in at its cue.</li>
+<li><strong>Initial B-roll in Phase 1:</strong> Commons photos restyled
+with local Flux ($0) + the creator's rig photo; Canva after the
+<code>/mcp</code> sign-in (5/5 usable, approved; hybrid became the
+rule).</li>
+<li><strong>draft-v7 → v8 (paid polish, $0.03):</strong> only s14
+re-voiced; music refit free. Paid mix at 0.9 + 1.0 = −19.6 dB;
+<strong>0.68 + 0.76 ≈ −22 dB</strong>.</li>
+<li><strong>Ask the source for model names:</strong> "DeepSeek 1017" was
+<strong>DeepSeek V4.1 Flash 1017</strong>, a Flash-class model, which
+explained $34.79 for 3.34B tokens.</li>
+<li><strong>draft-v8 → v9 ($0.04, s11 re-voiced):</strong>
+<ul>
+<li><strong>One menu, 13 real pages:</strong> menus had drifted (some
+pages lacked Comment or Player; "Spec" opened a raw <code>.md</code>;
+Stages was only a modal). <code>nav.py</code> now owns the list and
+rewrites every page's menu at the end of every build; new
+<code>/stages.html</code> and <code>/spec.html</code> (pandoc, contents
+sidebar, search).</li>
+<li><strong>Name badge + intro proof:</strong> s01 carries <em>Rifat
+Erdem Sahin</em> with the Claude Certified Architect + Developer badges;
+s03 adds the GitHub "Top 1% of GitHub committers" chip next to "+ more"
+(<code>.cos</code> widened to 1060 px so it fits on the same row).</li>
+<li><strong>Show the base part first:</strong> for a hardware plan, the
+motherboard (WRX80 + 3995WX) installs on the left before the GPU slots
+light up on the right; the voice says "for starters, you need a
+motherboard". Moving the stats strip up freed the bottom chip from the
+rule tracker (y ≈ 985).</li>
+<li><strong>Skool logo on a white pill</strong> in the outro kit: the
+logo's dark-blue "s" vanishes on the dark card otherwise.</li>
+<li><strong>Render feedback at every render</strong> became a rule
+(§15.2).</li>
+</ul></li>
+</ul>
+</article><article id="doc-v" hidden><h1 id="v-spec-how-close-is-local-ai-to-claude--my-local-ai-plan">SPEC:
+How Close Is Local AI to Claude? + My Local AI Plan</h1>
+<p>Style and process: <a href="MASTER_SPEC.md">MASTER_SPEC.md</a>
+(copied from <a
+href="https://github.com/rifaterdemsahin/work-and-meaning/blob/main/MASTER_SPEC.md">work-and-meaning</a>).
+This file holds only what is specific to this video.</p>
+<h2 id="v-0-versions">0. Versions</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Runtime</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>draft-v1</td>
+<td>2026-11-29</td>
+<td>4:34</td>
+<td>Phase 1 (Kokoro <code>bm_george</code>, free). 15 scenes</td>
+</tr>
+<tr>
+<td>draft-v2, v3</td>
+<td>2026-11-30</td>
+<td>script only</td>
+<td>Plan updates (rig running, hybrid + Jev), 4 review notes</td>
+</tr>
+<tr>
+<td>draft-v4</td>
+<td>2026-11-30</td>
+<td>4:57</td>
+<td>16 scenes (new s11b), AI Studio + sanity recommendations, rig photo
+B-roll</td>
+</tr>
+<tr>
+<td>draft-v5</td>
+<td>2026-11-30</td>
+<td>4:54</td>
+<td>10 review notes on draft-v4 + initial B-roll round</td>
+</tr>
+<tr>
+<td>draft-v6</td>
+<td>2026-11-30</td>
+<td>4:54</td>
+<td>Canva B-roll placed (no script change): s02 icon trio opens
+full-frame then dims under the gap cards; s04 scoreboard texture; s08
+hybrid-rou</td>
+</tr>
+<tr>
+<td>draft-v7</td>
+<td>2026-11-30</td>
+<td>4:52</td>
+<td>Stage 3 paid build ($1.24 of the $3 cap): ElevenLabs George voice on
+all 16 scenes with exact word timings (cues now land on the spoken
+word</td>
+</tr>
+<tr>
+<td>draft-v8</td>
+<td>2026-11-30</td>
+<td>4:52</td>
+<td>Polish round on draft-v7 (9 notes), $0.03: only s14 re-voiced; music
+refit free</td>
+</tr>
+<tr>
+<td>draft-v9</td>
+<td>2026-11-30</td>
+<td>4:56</td>
+<td>draft-v8 notes (3): s11 says and shows you need a motherboard first:
+WRX80 board installs on the left, 7 GPU slots on the right (1 lit =
+690</td>
+</tr>
+</tbody>
+</table>
+<h2 id="v-1-source">1. Source</h2>
+<ul>
+<li><strong>Video:</strong> "How Close Is Local AI To Claude?" by
+<em>Locally</em>. <a
+href="https://www.youtube.com/watch?v=MXze8s-7C7M">https://www.youtube.com/watch?v=MXze8s-7C7M</a></li>
+<li>13:34 long, uploaded 2026-11-23. <strong>Outlier gate ✅
+20.8×</strong>: 115,353 views ÷ 5,540 subscribers
+(<code>check_outlier.py</code>, 2026-11-30; 112,537 ÷ 5,520 = 20.4× at
+download). Evidence: <code>perf/source.json</code>.</li>
+<li>The narration is synthesised. Sources and workings: <a
+href="https://locallyexplains.site/how-far-behind-claude-is-local-ai/">https://locallyexplains.site/how-far-behind-claude-is-local-ai/</a></li>
+<li>Transcript:
+<code>transcripts/MXze8s-7C7M.{txt,srt,vtt,json,tsv}</code> (Whisper
+small, English).</li>
+</ul>
+<h2 id="v-2-brief-creator-2026-11-29">2. Brief (creator,
+2026-11-29)</h2>
+<blockquote>
+<p>Reverse-engineer this video using MASTER_SPEC. After getting the
+transcript, simplify it: a video of at most 5 minutes with the main
+points. Mention I am considering setting up a local AI, and give my plan
+based on the unknowns and what needs to happen to make it work. Goal:
+reach the initial draft video.</p>
+</blockquote>
+<h2 id="v-3-thesis">3. Thesis</h2>
+<p>Local AI is not one number behind Claude. It is <strong>three
+gaps</strong>: about <strong>18 months on coding</strong>, well behind
+on <strong>reasoning</strong>, and <strong>already ahead on
+speed</strong>. Smarts cost memory, and memory costs money. My own 7-GPU
+plan is therefore <strong>wait → test → measure → act</strong>, gated by
+real numbers.</p>
+<p>Core message (§0): AI raises the bar, so build with it and learn to
+fix it. It appears in s02, s14 and s15.</p>
+<h2 id="v-4-scene-table-source-chapter--scene">4. Scene table (source
+chapter → scene)</h2>
+<table>
+<thead>
+<tr>
+<th>Scene</th>
+<th>Part</th>
+<th>Source chapter</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>s01</td>
+<td>Hook</td>
+<td>0:00</td>
+<td>18 months behind on coding vs a $22,299 Mac below Haiku</td>
+</tr>
+<tr>
+<td>s02</td>
+<td>Reframe</td>
+<td>0:00</td>
+<td>Three gaps + core message + 4 parts</td>
+</tr>
+<tr>
+<td>s03</td>
+<td>Intro</td>
+<td>(creator)</td>
+<td>Who's talking</td>
+</tr>
+<tr>
+<td>s04</td>
+<td>–</td>
+<td>0:34 scoreboard</td>
+<td>AA index: Opus 59, Haiku 36; SWE-bench month matching</td>
+</tr>
+<tr>
+<td>s05</td>
+<td>1 Gap</td>
+<td>3:02, 4:07</td>
+<td>3060 12GB $460; 5060 Ti 16GB $800, 21 months behind</td>
+</tr>
+<tr>
+<td>s06</td>
+<td>1 Gap</td>
+<td>5:11, 6:12</td>
+<td>Used 3090: 73.4 vs Sonnet 4 72.7; but 34% of Opus</td>
+</tr>
+<tr>
+<td>s07</td>
+<td>2 Speed</td>
+<td>7:24, 8:14</td>
+<td>3090 102 tok/s ≈ Opus 110; 5090 271 &gt; Haiku 254</td>
+</tr>
+<tr>
+<td>s08</td>
+<td>2 Speed</td>
+<td>–</td>
+<td>Pattern interrupt: fast, not yet smart</td>
+</tr>
+<tr>
+<td>s09</td>
+<td>3 Budget</td>
+<td>9:02, 10:01, 11:28</td>
+<td>EVO-X2 49%; Mac Studio 33 &lt; Haiku; Kimi needs 1.5TB</td>
+</tr>
+<tr>
+<td>s10</td>
+<td>3 Budget</td>
+<td>12:18</td>
+<td>Buyer's guide</td>
+</tr>
+<tr>
+<td>s11</td>
+<td>4 My plan</td>
+<td>(creator)</td>
+<td>7× AMD GPUs, 112GB, £450/mo, free power</td>
+</tr>
+<tr>
+<td>s11b</td>
+<td>4 My plan</td>
+<td>(creator)</td>
+<td>Runs 24/7, built for the long run; monitor heat, internet,
+workload</td>
+</tr>
+<tr>
+<td>s12</td>
+<td>4 My plan</td>
+<td>(creator)</td>
+<td>Four unknowns: volume (3.34B tokens / $34.79, mostly Flash →
+break-even ≈ 56B/mo), AMD speed, model fit, clients</td>
+</tr>
+<tr>
+<td>s13</td>
+<td>4 My plan</td>
+<td>(creator)</td>
+<td>Hybrid: cloud reasoning + local everyday work, Jev (routing layer)
+routes 300 bots; card ladder 1 → 3 → 5 → 7, each step after 2 clients or
+bots doing meaningful work</td>
+</tr>
+<tr>
+<td>s14</td>
+<td>Recap</td>
+<td>–</td>
+<td>4 takeaways + comment question</td>
+</tr>
+<tr>
+<td>s15</td>
+<td>CTA</td>
+<td>–</td>
+<td>Delivery Pilot on Skool</td>
+</tr>
+</tbody>
+</table>
+<h2 id="v-5-sources-to-verify">5. Sources to verify</h2>
+<p>See <code>perf/claims.json</code> → <code>/claims.html</code>. Claims
+1–7 are reported by the source and are <strong>pending</strong> re-check
+against its workings page and Artificial Analysis. Claim 8 is the
+creator's own plan (<a
+href="https://github.com/rifaterdemsahin/local-ai-setup-plan">local-ai-setup-plan</a>).</p>
+<p><strong>Resolved in draft-v4:</strong> s12 uses the DeepInfra bill
+($34.79 for 3.34B tokens, mostly Flash; break-even ≈ 56B/mo at that
+price), per the creator. The bill's period isn't stated on the
+dashboard, so the line says "my last DeepInfra bill".</p>
+<h3 id="v-image-credits-b-roll-for-the-youtube-description">Image
+credits (B-roll, for the YouTube description)</h3>
+<ul>
+<li>GPU (s05): “Gigabyte GeForce RTX 3090 Eagle OC 24G” by
+PantheraLeo1359531, CC BY 4.0, via Wikimedia Commons (modified: restyled
+with FLUX.2-klein).</li>
+<li>Mac Studio (s09): “Mac Studio - 1” by KKPCW, CC BY-SA 4.0, via
+Wikimedia Commons (modified; the edit is CC BY-SA 4.0).</li>
+<li>Mini PC (s09): “Antec ISK110 mini-PC” by Nemo bis, CC BY-SA 3.0, via
+Wikimedia Commons (modified; the edit is CC BY-SA 3.0). Illustrative of
+the 128GB mini-PC class, not the EVO-X2.</li>
+<li>Rig (s11): the creator's own photo.</li>
+</ul>
+<h2 id="v-6-asr-fixes">6. ASR fixes</h2>
+<table>
+<thead>
+<tr>
+<th>Whisper heard</th>
+<th>Fixed to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quen 3</td>
+<td>Qwen3.6 / Qwen 3.8</td>
+</tr>
+<tr>
+<td>Lama CPP</td>
+<td>llama.cpp</td>
+</tr>
+<tr>
+<td>GMK TechEvo X2 / EvoX2</td>
+<td>GMKtec EVO-X2</td>
+</tr>
+</tbody>
+</table>
+<p>Checked against the transcript: 21 months (16GB tier), 34% ≈ a third
+(24GB tier), Haiku 36, EVO-X2 29 on the index = 49% of Opus, Mac Studio
+33. Kimi K3.1 Pro memory: the narration says ~1.4 TB at 4-bit, the
+description says over 1.5 TB, so the video uses 1.4 TB.</p>
+</article></main>
+</div>
+<a class="top" href="#">↑ Top</a>
+<script>
+const tabs = document.querySelectorAll(".tabs button");
+function show(t) {
+  tabs.forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  ["m", "v"].forEach(k => { document.getElementById("doc-" + k).hidden = k !== t; document.getElementById("toc-" + k).hidden = k !== t; });
+}
+tabs.forEach(b => b.onclick = () => { show(b.dataset.t); history.replaceState(null, "", b.dataset.t === "v" ? "#video" : "#"); });
+if (location.hash === "#video" || location.hash.startsWith("#v-")) show("v");
+const q = document.getElementById("q");
+q.oninput = () => {
+  const term = q.value.trim().toLowerCase();
+  document.querySelectorAll("article:not([hidden]) > *").forEach(el => {
+    el.classList.toggle("hit", !!term && el.textContent.toLowerCase().includes(term));
+  });
+  const first = document.querySelector("article:not([hidden]) .hit"); if (first) first.scrollIntoView({block: "center"});
+};
+const heads = [...document.querySelectorAll("article h2, article h3")];
+addEventListener("scroll", () => {
+  let cur = null; for (const h of heads) { if (h.offsetParent && h.getBoundingClientRect().top < 120) cur = h.id; }
+  document.querySelectorAll("aside a").forEach(a => a.classList.toggle("cur", a.getAttribute("href") === "#" + cur));
+}, {passive: true});
+</script></body></html>

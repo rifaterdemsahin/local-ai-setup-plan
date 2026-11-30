@@ -1,13 +1,13 @@
 {
  "verdict": "CHECK",
  "counts": {
-  "pass": 28,
-  "warn": 2,
+  "pass": 26,
+  "warn": 3,
   "fail": 0,
-  "info": 1
+  "info": 2
  },
- "estimated_runtime": 291.9,
- "proposal": false,
+ "estimated_runtime": 297.9,
+ "proposal": true,
  "checks": [
   {
    "group": "Source",
@@ -26,8 +26,8 @@
   {
    "group": "Script",
    "name": "35–62 words per scene",
-   "status": "pass",
-   "detail": "all inside (short by design: s15 (30w))",
+   "status": "warn",
+   "detail": "s11 (73w)",
    "fix": "Trim or expand those lines (§4 rule 2)."
   },
   {
@@ -69,14 +69,14 @@
    "group": "Runtime",
    "name": "Estimated runtime ≤ 5:00",
    "status": "pass",
-   "detail": "≈ 4:51.9 (from measured voice)",
+   "detail": "≈ 4:57.9 (estimated from words for unvoiced lines)",
    "fix": "Cut words: about 2.5 words = 1 s."
   },
   {
    "group": "Runtime",
    "name": "Headroom under the cap",
    "status": "warn",
-   "detail": "only 8 s left",
+   "detail": "only 2 s left",
    "fix": "Any new line needs a cut elsewhere."
   },
   {
@@ -88,16 +88,16 @@
   },
   {
    "group": "Sync",
-   "name": "Voice matches the script",
-   "status": "pass",
-   "detail": "no unvoiced changes",
-   "fix": ""
+   "name": "Script changed since the last voiced version (draft-v8)",
+   "status": "info",
+   "detail": "needs re-voice: s11 · expected while the script proposal awaits approval",
+   "fix": "After approval: make_vo.py --only each scene → build → render."
   },
   {
    "group": "Sync",
    "name": "Every word cue (w:…) is spoken in its scene",
    "status": "pass",
-   "detail": "98 word cues resolve",
+   "detail": "109 word cues resolve",
    "fix": "Cue on a word that is in the line (§6.3)."
   },
   {
@@ -123,16 +123,16 @@
   },
   {
    "group": "Build",
-   "name": "Latest render final.mp4 matches the composition length",
+   "name": "Latest render draft-v9.mp4 matches the composition length",
    "status": "pass",
-   "detail": "MP4 291.9 s · composition 291.9 s",
+   "detail": "MP4 296.5 s · composition 296.5 s",
    "fix": ""
   },
   {
    "group": "Build",
    "name": "Latest render ≤ 5:00",
    "status": "pass",
-   "detail": "4:51.9",
+   "detail": "4:56.5",
    "fix": ""
   },
   {
@@ -146,7 +146,7 @@
    "group": "Build",
    "name": "Last hyperframes check",
    "status": "pass",
-   "detail": "0 errors · 3.0 h ago",
+   "detail": "0 errors · 0.2 h ago",
    "fix": "node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs check"
   },
   {
@@ -174,14 +174,14 @@
    "group": "Money",
    "name": "No paid calls in Phase 1",
    "status": "pass",
-   "detail": "21 fal calls logged",
+   "detail": "22 fal calls logged",
    "fix": ""
   },
   {
    "group": "Process",
    "name": "Telemetry logged (perf/stages.json)",
    "status": "pass",
-   "detail": "9 rounds logged",
+   "detail": "10 rounds logged",
    "fix": "Append each round (§0b)."
   },
   {
@@ -195,7 +195,7 @@
    "group": "Delivery",
    "name": "Every page is built",
    "status": "pass",
-   "detail": "review.html, player.html, script.html, claims.html, cost.html, pipeline.html, comment.html, ai-studio-feedback.html, broll.html, prerequisites.html, sanity.html",
+   "detail": "review.html, player.html, script.html, claims.html, cost.html, pipeline.html, comment.html, ai-studio-feedback.html, broll.html, prerequisites.html, sanity.html, stages.html, spec.html",
    "fix": ""
   },
   {
@@ -223,11 +223,32 @@
    "group": "Delivery",
    "name": "Working tree committed",
    "status": "info",
-   "detail": "42 uncommitted paths",
+   "detail": "47 uncommitted paths",
    "fix": ""
   }
  ],
  "recommendations": [
+  {
+   "priority": "should",
+   "scenes": "s11",
+   "title": "GPU slots appear late in s11",
+   "why": "Render review draft-v9: the motherboard rises mid-line, but the 7 GPU slots only light on 'graphics', in the last ~20% of the line, so they are on screen for ~4 s.",
+   "do": "If you want them longer, I can bring the ghost slots in with the motherboard and light only the first card on 'graphics' (free, no re-voice)."
+  },
+  {
+   "priority": "nice",
+   "scenes": "s11",
+   "title": "Rig photo barely visible behind the new graphics",
+   "why": "The darker shade that keeps the motherboard and stats readable hides most of the real rig photo.",
+   "do": "Option: show the photo clear for the first 2 s, then darken as the graphics arrive (free)."
+  },
+  {
+   "priority": "nice",
+   "scenes": "s01",
+   "title": "Name badge text is small at phone size",
+   "why": "The 'CLAUDE CERTIFIED / ARCHITECT · DEVELOPER' line is 18 px; the badges carry the same words, so it reads, but it is under the 28 px floor.",
+   "do": "Keep (the badge images say it), or drop the small line and keep only the name."
+  },
   {
    "priority": "done",
    "scenes": "s12",

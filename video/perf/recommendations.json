@@ -1,5 +1,26 @@
 [
  {
+  "priority": "should",
+  "scenes": "s11",
+  "title": "GPU slots appear late in s11",
+  "why": "Render review draft-v9: the motherboard rises mid-line, but the 7 GPU slots only light on 'graphics', in the last ~20% of the line, so they are on screen for ~4 s.",
+  "do": "If you want them longer, I can bring the ghost slots in with the motherboard and light only the first card on 'graphics' (free, no re-voice)."
+ },
+ {
+  "priority": "nice",
+  "scenes": "s11",
+  "title": "Rig photo barely visible behind the new graphics",
+  "why": "The darker shade that keeps the motherboard and stats readable hides most of the real rig photo.",
+  "do": "Option: show the photo clear for the first 2 s, then darken as the graphics arrive (free)."
+ },
+ {
+  "priority": "nice",
+  "scenes": "s01",
+  "title": "Name badge text is small at phone size",
+  "why": "The 'CLAUDE CERTIFIED / ARCHITECT · DEVELOPER' line is 18 px; the badges carry the same words, so it reads, but it is under the 28 px floor.",
+  "do": "Keep (the badge images say it), or drop the small line and keep only the name."
+ },
+ {
   "priority": "done",
   "scenes": "s12",
   "title": "Check the DeepInfra figure: $34.79 for 3.34B tokens ≈ $0.01 per million",
