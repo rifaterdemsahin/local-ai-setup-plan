@@ -26,10 +26,14 @@
    "orient": "landscape",
    "dur": "3 s overlay",
    "source": "canva",
-   "site": "Canva (info@pexabo.com)",
+   "site": "Canva AI image (generate-image) → 16:9 design → PNG export 1920×1080",
    "why": "Design-led overlay: Canva Pro graphics are fastest and match the brand kit.",
-   "watch": "Canva Pro content is licensed for use inside designs; export the composed overlay (PNG/MP4), never the raw element on its own.",
-   "status": "pending-canva"
+   "watch": "Canva AI-generated (Magic Media): check Canva's AI terms for commercial use; tick YouTube's 'altered or synthetic content'. Not real footage of your rig: label s11b as illustrative.",
+   "status": "done",
+   "file": "assets/broll/canva/s02-three-gaps.png",
+   "canva_media": "MAHcWX-b3Go",
+   "canva_design": "https://canva.link/uf0ffzsjk6glxmz",
+   "placement": "Overlay behind the three gap cards (coding · reasoning · speed), or a 2 s cutaway before them."
   },
   {
    "scene": "s03",
@@ -51,10 +55,14 @@
    "orient": "landscape",
    "dur": "5 s",
    "source": "canva",
-   "site": "Canva",
+   "site": "Canva AI image (generate-image) → 16:9 design → PNG export 1920×1080",
    "why": "Subtle design background; Canva motion graphics export cleanly as MP4.",
-   "watch": "Keep it under the chart (opacity ≤ 15%) so the real numbers stay the hero.",
-   "status": "pending-canva"
+   "watch": "Canva AI-generated (Magic Media): check Canva's AI terms for commercial use; tick YouTube's 'altered or synthetic content'. Not real footage of your rig: label s11b as illustrative.",
+   "status": "done",
+   "file": "assets/broll/canva/s04-scoreboard-texture.png",
+   "canva_media": "MAHcWfU7FTI",
+   "canva_design": "https://canva.link/10ehabw5boore0x",
+   "placement": "Background under the scoreboard bars at ~15% opacity."
   },
   {
    "scene": "s05",
@@ -100,10 +108,14 @@
    "orient": "landscape",
    "dur": "3 s overlay",
    "source": "canva",
-   "site": "Canva",
+   "site": "Canva AI image (generate-image) → 16:9 design → PNG export 1920×1080",
    "why": "Concept overlay: design-led, fastest in Canva.",
-   "watch": "Export the composed design; check that no element is marked 'Free for personal use only'.",
-   "status": "pending-canva"
+   "watch": "Canva AI-generated (Magic Media): check Canva's AI terms for commercial use; tick YouTube's 'altered or synthetic content'. Not real footage of your rig: label s11b as illustrative.",
+   "status": "done",
+   "file": "assets/broll/canva/s08-hybrid-routing.png",
+   "canva_media": "MAHcWSXiwvI",
+   "canva_design": "https://canva.link/xxt5prt50n0um7g",
+   "placement": "Full-frame cutaway on 'can a hybrid make it smarter?', before the Jev cards."
   },
   {
    "scene": "s09",
@@ -125,10 +137,14 @@
    "orient": "landscape",
    "dur": "2 s overlay",
    "source": "canva",
-   "site": "Canva",
+   "site": "Canva AI image (generate-image) → 16:9 design → PNG export 1920×1080",
    "why": "A simple graphic, no need for footage.",
-   "watch": "—",
-   "status": "pending-canva"
+   "watch": "Canva AI-generated (Magic Media): check Canva's AI terms for commercial use; tick YouTube's 'altered or synthetic content'. Not real footage of your rig: label s11b as illustrative.",
+   "status": "done",
+   "file": "assets/broll/canva/s10-buyers-guide.png",
+   "canva_media": "MAHcWTGl5l8",
+   "canva_design": "https://canva.link/brk95jydfk5pxd6",
+   "placement": "Left half of the buyer's guide, or a 2 s intro before the receipt rows."
   },
   {
    "scene": "s11",
@@ -150,10 +166,14 @@
    "orient": "landscape",
    "dur": "3 × 3 s",
    "source": "canva",
-   "site": "Canva Pro stock (fallback: Pexels)",
+   "site": "Canva AI image (generate-image) → 16:9 design → PNG export 1920×1080",
    "why": "Canva Pro has strong data-centre stock that fits a design-led triptych; Pexels is the standalone fallback.",
-   "watch": "Canva stock video used outside a Canva export can be restricted: compose the triptych in Canva and export the MP4.",
-   "status": "pending-canva"
+   "watch": "Canva AI-generated (Magic Media): check Canva's AI terms for commercial use; tick YouTube's 'altered or synthetic content'. Not real footage of your rig: label s11b as illustrative.",
+   "status": "done",
+   "file": "assets/broll/canva/s11b-rig-storage-unit.png",
+   "canva_media": "MAHcWdDYWL8",
+   "canva_design": "https://canva.link/0lpunanp1f7habq",
+   "placement": "Full-bleed behind the 24/7 + heat/internet/workload cards (dark shade), with a Ken Burns push."
   },
   {
    "scene": "s12",
@@ -203,5 +223,50 @@
    "watch": "—",
    "status": "todo"
   }
- ]
+ ],
+ "canva_trial": {
+  "date": "2026-11-30",
+  "account": "info@pexabo.com (via the claude.ai Canva connector)",
+  "question": "Would this make Canva worth a paid subscription for these videos?",
+  "results": [
+   [
+    "✅",
+    "5 of 5 images usable first time",
+    "On the house palette (navy #0A1020, teal, orange), no stray text, no logos. One prompt each, no retries."
+   ],
+   [
+    "✅",
+    "Full resolution for video",
+    "Each image was wrapped in a 1920×1080 Canva design and exported as PNG: exactly the HyperFrames frame size."
+   ],
+   [
+    "✅",
+    "Fast",
+    "About 10–15 s per image, about 30 s per design + export. The whole round of 5 took a few minutes."
+   ],
+   [
+    "✅",
+    "Editable later",
+    "Every image is saved as an editable Canva design (links below), so text, crops or variants can be done in Canva."
+   ],
+   [
+    "⚠️",
+    "No stock library through the connector",
+    "The connector can generate images, designs and AI video, but it can't search or export Canva's Pro stock photos/videos. Real stock footage still means the Canva web app by hand, or free sites (Pexels, Pixabay, Mixkit, Coverr)."
+   ],
+   [
+    "⚠️",
+    "AI video uses your Canva AI limit",
+    "Short clips are possible (create-video, 5–30 s), but each one uses part of your monthly AI limit, so it needs your OK first. Not run in this round."
+   ],
+   [
+    "⚠️",
+    "AI images aren't real footage",
+    "s11b looks like a rig but it isn't yours: use your own photo/clip where trust matters, Canva for concepts."
+   ]
+  ],
+  "vs_free": "Free path (Commons photo + local FLUX.2-klein restyle): $0, ~1 min each, needs a licensed source photo and credits in the description. Canva: text-to-image, no source photo, faster, design-ready, editable, covered by Canva's terms instead of CC attribution.",
+  "verdict": "Successful for graphics, illustrations and concept B-roll: buy the subscription if you'll make videos regularly and want on-brand overlays in minutes. It doesn't replace stock footage through the agent (no stock search via the connector), so keep the free stock sites for real-world clips.",
+  "next": "Optional: approve one Canva AI video clip (e.g. 6 s of the rig's fans spinning for s11b) to test footage before deciding."
+ }
 }
