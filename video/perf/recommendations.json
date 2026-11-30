@@ -1,10 +1,17 @@
 [
  {
+  "priority": "must",
+  "scenes": "s12",
+  "title": "Check the DeepInfra figure: $34.79 for 3.34B tokens ≈ $0.01 per million",
+  "why": "That's far below any DeepSeek price on DeepInfra (DeepSeek V3-class is roughly $0.3 per million or more). Either most tokens were a cheaper model or cache, or the bill covers a different period. You also mentioned 'DeepSeek 1017', which I couldn't match to a model name.",
+  "do": "Open https://deepinfra.com/dash/usage, read tokens and cost per model for one month, and send me the DeepSeek line. I'll update s12 and the break-even (now ≈ 56B/mo at the blended price)."
+ },
+ {
   "priority": "should",
-  "scenes": "all",
-  "title": "Headroom: 4:57 of a 5:00 cap",
-  "why": "Any new line now needs a cut elsewhere. The sanity page warns below 15 s of headroom.",
-  "do": "Next trims, if needed: s09 (56 words) and s13 (60 words)."
+  "scenes": "s02, s08, s11b",
+  "title": "Sign in to Canva so the design-led B-roll can be made",
+  "why": "5 shots are planned in Canva Pro (overlays and the 24/7 ops triptych). The Canva connector refused its stored sign-in.",
+  "do": "Run /mcp → claude.ai Canva → sign in with info@pexabo.com, then ask for the Canva B-roll round."
  },
  {
   "priority": "done",

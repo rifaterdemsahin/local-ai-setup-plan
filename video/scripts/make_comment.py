@@ -220,7 +220,7 @@ page = f"""<!DOCTYPE html>
   <div class="links">
     <a href="review.html">📝 Review</a>
     <a href="player.html">▶️ Player</a>
-    <a href="script.html">🎙️ Script</a><a href="ai-studio-feedback.html">🎬 AI Studio</a>
+    <a href="script.html">🎙️ Script</a><a href="ai-studio-feedback.html">🎬 AI Studio</a><a href="broll.html">🎞️ B-roll</a>
     <a class="on" href="comment.html">📌 Comment</a>
     <a href="pipeline.html">🛤️ Pipeline</a>
     <a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a>

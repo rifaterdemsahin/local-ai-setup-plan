@@ -6,7 +6,7 @@
   "fail": 0,
   "info": 1
  },
- "estimated_runtime": 296.9,
+ "estimated_runtime": 294.5,
  "proposal": false,
  "checks": [
   {
@@ -27,7 +27,7 @@
    "group": "Script",
    "name": "35–62 words per scene",
    "status": "pass",
-   "detail": "all inside (short by design: s08 (32w), s15 (30w))",
+   "detail": "all inside (short by design: s15 (30w))",
    "fix": "Trim or expand those lines (§4 rule 2)."
   },
   {
@@ -69,14 +69,14 @@
    "group": "Runtime",
    "name": "Estimated runtime ≤ 5:00",
    "status": "pass",
-   "detail": "≈ 4:56.9 (from measured voice)",
+   "detail": "≈ 4:54.5 (from measured voice)",
    "fix": "Cut words: about 2.5 words = 1 s."
   },
   {
    "group": "Runtime",
    "name": "Headroom under the cap",
    "status": "warn",
-   "detail": "only 3 s left",
+   "detail": "only 6 s left",
    "fix": "Any new line needs a cut elsewhere."
   },
   {
@@ -97,7 +97,7 @@
    "group": "Sync",
    "name": "Every word cue (w:…) is spoken in its scene",
    "status": "pass",
-   "detail": "89 word cues resolve",
+   "detail": "94 word cues resolve",
    "fix": "Cue on a word that is in the line (§6.3)."
   },
   {
@@ -123,16 +123,16 @@
   },
   {
    "group": "Build",
-   "name": "Latest render draft-v4.mp4 matches the composition length",
+   "name": "Latest render draft-v5.mp4 matches the composition length",
    "status": "pass",
-   "detail": "MP4 296.9 s · composition 296.9 s",
+   "detail": "MP4 294.5 s · composition 294.5 s",
    "fix": ""
   },
   {
    "group": "Build",
    "name": "Latest render ≤ 5:00",
    "status": "pass",
-   "detail": "4:56.9",
+   "detail": "4:54.5",
    "fix": ""
   },
   {
@@ -146,14 +146,14 @@
    "group": "Build",
    "name": "Last hyperframes check",
    "status": "pass",
-   "detail": "0 errors · 1.3 h ago",
+   "detail": "0 errors · 1.8 h ago",
    "fix": "node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs check"
   },
   {
    "group": "Facts",
    "name": "Every claim checked against a source",
    "status": "warn",
-   "detail": "1/8 supported · pending: #1, #2, #3, #4, #5, #6, #7",
+   "detail": "0/8 supported · pending: #1, #2, #3, #4, #5, #6, #7, #8",
    "fix": "Re-check before the spend gate (§9b step 0)."
   },
   {
@@ -181,7 +181,7 @@
    "group": "Process",
    "name": "Telemetry logged (perf/stages.json)",
    "status": "pass",
-   "detail": "2 rounds logged",
+   "detail": "3 rounds logged",
    "fix": "Append each round (§0b)."
   },
   {
@@ -195,7 +195,7 @@
    "group": "Delivery",
    "name": "Every page is built",
    "status": "pass",
-   "detail": "review.html, player.html, script.html, claims.html, cost.html, pipeline.html, comment.html, ai-studio-feedback.html, sanity.html",
+   "detail": "review.html, player.html, script.html, claims.html, cost.html, pipeline.html, comment.html, ai-studio-feedback.html, broll.html, sanity.html",
    "fix": ""
   },
   {
@@ -223,17 +223,24 @@
    "group": "Delivery",
    "name": "Working tree committed",
    "status": "info",
-   "detail": "46 uncommitted paths",
+   "detail": "5 uncommitted paths",
    "fix": ""
   }
  ],
  "recommendations": [
   {
+   "priority": "must",
+   "scenes": "s12",
+   "title": "Check the DeepInfra figure: $34.79 for 3.34B tokens ≈ $0.01 per million",
+   "why": "That's far below any DeepSeek price on DeepInfra (DeepSeek V3-class is roughly $0.3 per million or more). Either most tokens were a cheaper model or cache, or the bill covers a different period. You also mentioned 'DeepSeek 1017', which I couldn't match to a model name.",
+   "do": "Open https://deepinfra.com/dash/usage, read tokens and cost per model for one month, and send me the DeepSeek line. I'll update s12 and the break-even (now ≈ 56B/mo at the blended price)."
+  },
+  {
    "priority": "should",
-   "scenes": "all",
-   "title": "Headroom: 4:57 of a 5:00 cap",
-   "why": "Any new line now needs a cut elsewhere. The sanity page warns below 15 s of headroom.",
-   "do": "Next trims, if needed: s09 (56 words) and s13 (60 words)."
+   "scenes": "s02, s08, s11b",
+   "title": "Sign in to Canva so the design-led B-roll can be made",
+   "why": "5 shots are planned in Canva Pro (overlays and the 24/7 ops triptych). The Canva connector refused its stored sign-in.",
+   "do": "Run /mcp → claude.ai Canva → sign in with info@pexabo.com, then ask for the Canva B-roll round."
   },
   {
    "priority": "done",

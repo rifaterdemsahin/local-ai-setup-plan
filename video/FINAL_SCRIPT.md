@@ -1,6 +1,6 @@
 # 🎙️ FINAL SCRIPT: How Close Is Local AI to Claude? + My Local AI Plan
 
-**Version:** draft-v4 · **Runtime:** 04:56.9 · **Scenes:** 16 · **Narration:** 734 words · **Voice:** kokoro · bm_george
+**Version:** draft-v5 · **Runtime:** 04:54.5 · **Scenes:** 16 · **Narration:** 731 words · **Voice:** kokoro · bm_george
 
 **Based on:** “How Close Is Local AI To Claude?” by Locally (https://youtu.be/MXze8s-7C7M), condensed to ≤ 5 min plus the creator's own local AI plan. Style and process: [MASTER_SPEC.md](MASTER_SPEC.md) · sources: [SPEC.md](SPEC.md).
 
@@ -24,7 +24,7 @@ The sweet spot is a used RTX thirty ninety with twenty four gigabytes. Running Q
 
 Part two: speed, where local already wins. The used thirty ninety writes about one hundred and two tokens a second, close to Opus at one hundred and ten. An RTX fifty ninety hits two hundred and seventy one, faster than any Claude model.
 
-Too many numbers? Remember one thing. Local AI is already fast. It is not yet as smart. And the only fix for smart is more memory, which is where the price climbs.
+Too many numbers? Remember one thing. Local AI is already fast, but not yet as smart. So can a hybrid make it smarter? That is my bet: Jev, my routing layer, sends the hard thinking to Claude and keeps the everyday work local.
 
 Part three: the budget. A one hundred and twenty eight gigabyte mini PC, about three and a half thousand dollars, reaches forty nine percent of Opus. A twenty two thousand dollar Mac Studio with five hundred and twelve gigabytes scores thirty three, below Haiku. The open model closest to Claude needs about one point four terabytes.
 
@@ -34,9 +34,9 @@ Part four: my plan. I already pay four hundred and fifty pounds a month for a st
 
 This machine runs around the clock, and I am building it for the long run, because agents are here to stay. So the real job is operations: heat, internet and workload are what I monitor, every day.
 
-Four unknowns. My volume: my last DeepInfra bill was three point three billion tokens for thirty five dollars, mostly cheap Flash models, so the rig only breaks even near fifty six billion a month. Real AMD speed, because these benchmarks are NVIDIA. Which model fits in one hundred and twelve gigabytes. And whether clients will pay.
+Four unknowns. Volume: three point three billion tokens on DeepInfra, mostly DeepSeek, for thirty five dollars, so the rig only breaks even near fifty six billion a month. Real AMD speed. How many models can run at once in one hundred and twelve gigabytes, and does that make sense? And will clients pay for bots enough to cover storage and hardware?
 
-So here is what needs to happen: a hybrid. Reasoning stays on cloud models like Claude. Everyday work runs on the local model. And Jev, my routing layer, decides where each of my three hundred bots runs. Cards come one step at a time: one, three, five, then seven, each unlocked by two signed clients, or bots doing meaningful work.
+So here is what needs to happen. Jev routes each of my three hundred bots, cloud or local. Cards come one step at a time: one, three, five, then seven, each unlocked by two signed clients, or bots doing meaningful work.
 
 Recap. Local AI is about eighteen months behind on coding, and already wins on speed. Smarts cost memory. Running AI reliably on premise is hard, so no big bang: small build ups, adapting as models and cards change. Build with it, and learn to fix it. Would you run AI at home? Tell me in the comments.
 
@@ -87,7 +87,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 
 **On screen:** ENTRY CARDS · US STREET PRICES, NOV 2026 · *PART 1The gap 📏*
 
-**Visual:** Paper. Rule 1 banner. Two receipt lines: RTX 3060 12GB $460 · free chat; RTX 5060 Ti 16GB $800 · 21 months behind.
+**Visual:** Paper. Part 1 banner. Receipt (left): RTX 3060 12GB $460 · free chat; RTX 5060 Ti 16GB $800 · 21 months behind. Right: GPU photo (CC BY 4.0, restyled with local Flux).
 
 **Narrator:** Part one: the gap. A twelve gigabyte RTX thirty sixty, about four hundred and sixty dollars, handles free chat and small scripts. A sixteen gigabyte card at eight hundred dollars codes about twenty one months behind Claude.
 
@@ -109,26 +109,26 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 
 **Narrator:** Part two: speed, where local already wins. The used thirty ninety writes about one hundred and two tokens a second, close to Opus at one hundred and ten. An RTX fifty ninety hits two hundred and seventy one, faster than any Claude model.
 
-### 08 · Pattern interrupt: remember one
-`02:02.4 → 02:13.8` · 11.0 s voice · 32 words · dark scene
+### 08 · Pattern interrupt: fast, not smart, so go hybrid
+`02:02.4 → 02:17.7` · 14.9 s voice · 43 words · dark scene
 
 **On screen:** TOO MANY NUMBERS? · *Remember one thing.*
 
-**Visual:** Dark. Centred quote: 'Local is fast. It is not yet smart.' with ⚡ and 🧠.
+**Visual:** Dark. 'Local is fast. Not yet smart.' then '= hybrid?': 🧭 Jev sends hard thinking → ☁️ Claude, everyday work → 🖥️ local.
 
-**Narrator:** Too many numbers? Remember one thing. Local AI is already fast. It is not yet as smart. And the only fix for smart is more memory, which is where the price climbs.
+**Narrator:** Too many numbers? Remember one thing. Local AI is already fast, but not yet as smart. So can a hybrid make it smarter? That is my bet: Jev, my routing layer, sends the hard thinking to Claude and keeps the everyday work local.
 
 ### 09 · Budget: 128GB vs 512GB
-`02:14.8 → 02:36.5` · 21.3 s voice · 56 words · light scene
+`02:18.7 → 02:40.4` · 21.3 s voice · 56 words · light scene
 
 **On screen:** % OF OPUS 5.5 ON THE INDEX · *PART 3The budget 💷*
 
-**Visual:** Paper. Rule 3 banner. Two stat cards: GMKtec EVO-X2 128GB $3,500 → 49% of Opus (teal); Mac Studio 512GB $22,299 → 33 < Haiku 36 (orange). Chip: Kimi K3.1 Pro 78% needs >1.5TB.
+**Visual:** Paper. Part 3 banner. Two stat cards with restyled photos: 128GB mini PC $3,500 → 49% of Opus (teal); Mac Studio 512GB $22,299 → 33 < Haiku 36 (orange). Chip: Kimi K3.1 Pro 78% needs ~1.4TB.
 
 **Narrator:** Part three: the budget. A one hundred and twenty eight gigabyte mini PC, about three and a half thousand dollars, reaches forty nine percent of Opus. A twenty two thousand dollar Mac Studio with five hundred and twelve gigabytes scores thirty three, below Haiku. The open model closest to Claude needs about one point four terabytes.
 
 ### 10 · Who should buy what
-`02:37.5 → 02:57.4` · 19.5 s voice · 51 words · light scene
+`02:41.4 → 03:01.3` · 19.5 s voice · 51 words · light scene
 
 **On screen:** THE BUYER'S GUIDE · *Who should buy what? 🛒*
 
@@ -137,7 +137,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** So who buys what? A twelve gigabyte card for free chat. A used thirty ninety for daily coding. A dedicated one hundred and twenty eight gigabyte AI box, like an EVO-X2 or an NVIDIA Spark, for half of Claude's smarts. And a Claude plan for long agent jobs across a codebase.
 
 ### 11 · My plan: the rig is already running
-`02:58.4 → 03:19.0` · 20.2 s voice · 61 words · dark scene
+`03:02.3 → 03:22.9` · 20.2 s voice · 61 words · dark scene
 
 **On screen:** ALREADY RUNNING · *PART 4My local AI plan 🖥️*
 
@@ -146,7 +146,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** Part four: my plan. I already pay four hundred and fifty pounds a month for a storage unit, with free electricity for now. They could ask me to leave if the bill climbs, but I could do worse at that price. The rig runs there: a Threadripper Pro thirty nine ninety five WX, starting with one Radeon sixty nine hundred XT.
 
 ### 12 · Running 24/7: the operation
-`03:20.0 → 03:33.5` · 13.1 s voice · 37 words · light scene
+`03:23.9 → 03:37.4` · 13.1 s voice · 37 words · light scene
 
 **On screen:** 24/7 OPERATIONS · *Agents are here to stay: run it like ops.*
 
@@ -155,25 +155,25 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** This machine runs around the clock, and I am building it for the long run, because agents are here to stay. So the real job is operations: heat, internet and workload are what I monitor, every day.
 
 ### 13 · My unknowns
-`03:34.5 → 03:56.5` · 21.6 s voice · 56 words · light scene
+`03:38.4 → 04:00.6` · 21.9 s voice · 61 words · light scene
 
 **On screen:** FOUR UNKNOWNS · *What I don't know yet. ❓*
 
-**Visual:** Paper. Four question cards: ❓ 3.34B tokens for $34.79, mostly Flash → break-even ≈ 56B/mo · ❓ real AMD speed · ❓ which model fits 112GB · ❓ will clients pay.
+**Visual:** Paper. Four question cards: ❓ 3.34B tokens on DeepInfra, mostly DeepSeek, $34.79 → break-even ≈ 56B/mo · ❓ real AMD speed · ❓ how many models at once in 112GB+, and does it make sense · ❓ will clients pay a price that covers storage + hardware (any bots, not just £225 email bots).
 
-**Narrator:** Four unknowns. My volume: my last DeepInfra bill was three point three billion tokens for thirty five dollars, mostly cheap Flash models, so the rig only breaks even near fifty six billion a month. Real AMD speed, because these benchmarks are NVIDIA. Which model fits in one hundred and twelve gigabytes. And whether clients will pay.
+**Narrator:** Four unknowns. Volume: three point three billion tokens on DeepInfra, mostly DeepSeek, for thirty five dollars, so the rig only breaks even near fifty six billion a month. Real AMD speed. How many models can run at once in one hundred and twelve gigabytes, and does that make sense? And will clients pay for bots enough to cover storage and hardware?
 
 ### 14 · What needs to happen: go hybrid
-`03:57.5 → 04:19.7` · 21.8 s voice · 60 words · light scene
+`04:01.6 → 04:17.2` · 15.2 s voice · 41 words · light scene
 
-**On screen:** WHAT NEEDS TO HAPPEN · *Go hybrid, then climb one card at a time.*
+**On screen:** WHAT NEEDS TO HAPPEN · *Jev routes, then I climb one card at a time.*
 
-**Visual:** Paper. Router: 300 bots → Jev (routing layer) → ☁️ cloud reasoning | 🖥️ local everyday work. Below: card ladder 1 → 3 → 5 → 7 GPUs (16 → 48 → 80 → 112GB), each rung unlocked by 2 signed clients or bots doing meaningful work.
+**Visual:** Paper. Router: 300 bots → Jev → ☁️ cloud | 🖥️ local. Card ladder 1 GPU (16GB, now) → 3 (48GB+) → 5 (80GB+) → 7 (112GB+), each rung unlocked by 2 signed clients or bots doing meaningful work.
 
-**Narrator:** So here is what needs to happen: a hybrid. Reasoning stays on cloud models like Claude. Everyday work runs on the local model. And Jev, my routing layer, decides where each of my three hundred bots runs. Cards come one step at a time: one, three, five, then seven, each unlocked by two signed clients, or bots doing meaningful work.
+**Narrator:** So here is what needs to happen. Jev routes each of my three hundred bots, cloud or local. Cards come one step at a time: one, three, five, then seven, each unlocked by two signed clients, or bots doing meaningful work.
 
 ### 15 · Recap + question
-`04:20.7 → 04:41.7` · 20.6 s voice · 57 words · light scene
+`04:18.2 → 04:39.3` · 20.6 s voice · 57 words · light scene
 
 **On screen:** RECAP · *Four things to remember 🧭*
 
@@ -182,7 +182,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** Recap. Local AI is about eighteen months behind on coding, and already wins on speed. Smarts cost memory. Running AI reliably on premise is hard, so no big bang: small build ups, adapting as models and cards change. Build with it, and learn to fix it. Would you run AI at home? Tell me in the comments.
 
 ### 16 · CTA: Delivery Pilot on Skool
-`04:42.7 → 04:52.9` · 9.8 s voice · 30 words · dark scene
+`04:40.3 → 04:50.5` · 9.8 s voice · 30 words · dark scene
 
 **On screen:**  · **
 

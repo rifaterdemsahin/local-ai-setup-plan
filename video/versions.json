@@ -1,5 +1,5 @@
 {
- "current": "draft-v4",
+ "current": "draft-v5",
  "stage": 1,
  "stages": [
   {
@@ -52,6 +52,25 @@
   }
  ],
  "versions": [
+  {
+   "id": "draft-v5",
+   "date": "2026-11-30",
+   "runtime": "4:54",
+   "mp4": "renders/draft-v5.mp4",
+   "scenes": "renders/draft-v5.scenes.json",
+   "vo": "renders/draft-v5.vo.json",
+   "changes": [
+    "10 review notes on draft-v4 + initial B-roll round",
+    "s04, s07: numbers stay hidden until their animation (count-ups fade in at their cue; static labels fade in with their bars)",
+    "s05: GPU photo (Wikimedia Commons CC BY 4.0, restyled with local FLUX.2-klein)",
+    "s08: pattern interrupt now asks 'can a hybrid make it smarter?': Jev (routing layer) sends hard thinking to Claude, everyday work stays local",
+    "s09: mini PC + Mac Studio photos (Commons CC BY-SA, Flux restyle)",
+    "s11: goal 7 cards, 112GB+",
+    "s12: volume = 3.34B tokens on DeepInfra, mostly DeepSeek, $34.79; unknown 3 = how many models at once in 112GB+, and does it make sense; unknown 4 = will clients pay enough to cover storage + hardware (any bots, not just £225 email bots)",
+    "s13: shorter (the hybrid moved to s08); ladder 16GB → 48GB+ → 80GB+ → 112GB+",
+    "New /broll.html: 16-shot B-roll plan (own · Canva · free stock · Commons+Flux · reuse · AI), 4 created, 5 waiting for the Canva sign-in"
+   ]
+  },
   {
    "id": "draft-v4",
    "date": "2026-11-30",

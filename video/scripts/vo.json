@@ -26,7 +26,7 @@
  {
   "id": "s05",
   "label": "Gap: the cheap cards",
-  "visual": "Paper. Rule 1 banner. Two receipt lines: RTX 3060 12GB $460 · free chat; RTX 5060 Ti 16GB $800 · 21 months behind.",
+  "visual": "Paper. Part 1 banner. Receipt (left): RTX 3060 12GB $460 · free chat; RTX 5060 Ti 16GB $800 · 21 months behind. Right: GPU photo (CC BY 4.0, restyled with local Flux).",
   "text": "Part one: the gap. A twelve gigabyte RTX thirty sixty, about four hundred and sixty dollars, handles free chat and small scripts. A sixteen gigabyte card at eight hundred dollars codes about twenty one months behind Claude."
  },
  {
@@ -43,14 +43,14 @@
  },
  {
   "id": "s08",
-  "label": "Pattern interrupt: remember one",
-  "visual": "Dark. Centred quote: 'Local is fast. It is not yet smart.' with ⚡ and 🧠.",
-  "text": "Too many numbers? Remember one thing. Local AI is already fast. It is not yet as smart. And the only fix for smart is more memory, which is where the price climbs."
+  "label": "Pattern interrupt: fast, not smart, so go hybrid",
+  "visual": "Dark. 'Local is fast. Not yet smart.' then '= hybrid?': 🧭 Jev sends hard thinking → ☁️ Claude, everyday work → 🖥️ local.",
+  "text": "Too many numbers? Remember one thing. Local AI is already fast, but not yet as smart. So can a hybrid make it smarter? That is my bet: Jev, my routing layer, sends the hard thinking to Claude and keeps the everyday work local."
  },
  {
   "id": "s09",
   "label": "Budget: 128GB vs 512GB",
-  "visual": "Paper. Rule 3 banner. Two stat cards: GMKtec EVO-X2 128GB $3,500 → 49% of Opus (teal); Mac Studio 512GB $22,299 → 33 < Haiku 36 (orange). Chip: Kimi K3.1 Pro 78% needs >1.5TB.",
+  "visual": "Paper. Part 3 banner. Two stat cards with restyled photos: 128GB mini PC $3,500 → 49% of Opus (teal); Mac Studio 512GB $22,299 → 33 < Haiku 36 (orange). Chip: Kimi K3.1 Pro 78% needs ~1.4TB.",
   "text": "Part three: the budget. A one hundred and twenty eight gigabyte mini PC, about three and a half thousand dollars, reaches forty nine percent of Opus. A twenty two thousand dollar Mac Studio with five hundred and twelve gigabytes scores thirty three, below Haiku. The open model closest to Claude needs about one point four terabytes."
  },
  {
@@ -74,14 +74,14 @@
  {
   "id": "s12",
   "label": "My unknowns",
-  "visual": "Paper. Four question cards: ❓ 3.34B tokens for $34.79, mostly Flash → break-even ≈ 56B/mo · ❓ real AMD speed · ❓ which model fits 112GB · ❓ will clients pay.",
-  "text": "Four unknowns. My volume: my last DeepInfra bill was three point three billion tokens for thirty five dollars, mostly cheap Flash models, so the rig only breaks even near fifty six billion a month. Real AMD speed, because these benchmarks are NVIDIA. Which model fits in one hundred and twelve gigabytes. And whether clients will pay."
+  "visual": "Paper. Four question cards: ❓ 3.34B tokens on DeepInfra, mostly DeepSeek, $34.79 → break-even ≈ 56B/mo · ❓ real AMD speed · ❓ how many models at once in 112GB+, and does it make sense · ❓ will clients pay a price that covers storage + hardware (any bots, not just £225 email bots).",
+  "text": "Four unknowns. Volume: three point three billion tokens on DeepInfra, mostly DeepSeek, for thirty five dollars, so the rig only breaks even near fifty six billion a month. Real AMD speed. How many models can run at once in one hundred and twelve gigabytes, and does that make sense? And will clients pay for bots enough to cover storage and hardware?"
  },
  {
   "id": "s13",
   "label": "What needs to happen: go hybrid",
-  "visual": "Paper. Router: 300 bots → Jev (routing layer) → ☁️ cloud reasoning | 🖥️ local everyday work. Below: card ladder 1 → 3 → 5 → 7 GPUs (16 → 48 → 80 → 112GB), each rung unlocked by 2 signed clients or bots doing meaningful work.",
-  "text": "So here is what needs to happen: a hybrid. Reasoning stays on cloud models like Claude. Everyday work runs on the local model. And Jev, my routing layer, decides where each of my three hundred bots runs. Cards come one step at a time: one, three, five, then seven, each unlocked by two signed clients, or bots doing meaningful work."
+  "visual": "Paper. Router: 300 bots → Jev → ☁️ cloud | 🖥️ local. Card ladder 1 GPU (16GB, now) → 3 (48GB+) → 5 (80GB+) → 7 (112GB+), each rung unlocked by 2 signed clients or bots doing meaningful work.",
+  "text": "So here is what needs to happen. Jev routes each of my three hundred bots, cloud or local. Cards come one step at a time: one, three, five, then seven, each unlocked by two signed clients, or bots doing meaningful work."
  },
  {
   "id": "s14",

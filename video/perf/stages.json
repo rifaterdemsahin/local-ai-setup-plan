@@ -39,6 +39,17 @@
       "Ken Burns s11": 20,
       "Draft render (4:57)": 270
      }
+    },
+    {
+     "id": "draft-v5",
+     "start": "2026-11-30T00:42:00",
+     "end": "2026-11-30T01:15:00",
+     "what": "10 notes + B-roll round (Commons + local Flux \u00d73), /broll.html, Kokoro s08/s12/s13, render draft-v5",
+     "machine": {
+      "Flux restyle \u00d73": 160,
+      "Kokoro (3 scenes)": 40,
+      "Draft render (4:54)": 270
+     }
     }
    ]
   },

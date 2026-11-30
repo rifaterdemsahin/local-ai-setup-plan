@@ -174,7 +174,7 @@ details summary{{cursor:pointer;font:700 16px Outfit,sans-serif}}
 @media (max-width:640px){{.brow{{grid-template-columns:110px 1fr 64px}} td.barcell{{display:none}}}}
 </style></head><body>
 <header><div class="brand">💸 Cost · {E(TITLE)} · {E(VERSION)}</div>
-<div class="links"><a href="review.html">📝 Review</a><a href="player.html">▶️ Player</a><a href="script.html">🎙️ Script</a><a href="ai-studio-feedback.html">🎬 AI Studio</a><a href="comment.html">📌 Comment</a><a href="pipeline.html">🛤️ Pipeline</a><a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a><a href="SPEC.md" target="_blank">📐 Spec</a><a href="cost.json" target="_blank">🧾 cost.json</a></div></header>
+<div class="links"><a href="review.html">📝 Review</a><a href="player.html">▶️ Player</a><a href="script.html">🎙️ Script</a><a href="ai-studio-feedback.html">🎬 AI Studio</a><a href="broll.html">🎞️ B-roll</a><a href="comment.html">📌 Comment</a><a href="pipeline.html">🛤️ Pipeline</a><a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a><a href="SPEC.md" target="_blank">📐 Spec</a><a href="cost.json" target="_blank">🧾 cost.json</a></div></header>
 <main>
 <div><h1>What this video cost: time and money</h1>
 <p class="lead">Every stage, from the research before the repo (time unknown) through the first free draft to the YouTube upload. Money is every fal.ai call priced from its logged characters, seconds or images at fal's live unit prices; time is the agent's working time per stage (from your message to the shipped commit), with the long machine jobs inside it.</p></div>
