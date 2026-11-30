@@ -290,9 +290,13 @@ after upload, the Studio claims page must say no claims. Once the paid
 build passes QA: re-check every claim against its source (§18 step 0),
 render the delivery file, upload it <strong>private</strong> without
 waiting for another go-ahead. <strong>Going public, or scheduling a
-release, needs the creator's explicit say-so</strong>; space releases at
-least <strong>2 days</strong> after the channel's last public video
-(<code>publish_youtube.py recent</code>). 7a. ♻️ <strong>Every new draft
+release, needs the creator's explicit say-so</strong>; <strong>release
+time depends on the existing schedule</strong> (creator's rule,
+2026-11-30): run <code>publish_youtube.py recent</code>, take the
+<strong>latest</strong> date among the channel's public <em>and
+scheduled</em> videos, and propose <strong>that date + 2 days</strong>
+(UK evening, 19:00–23:00). Always append after the last one; never slot
+a video between two already scheduled. 7a. ♻️ <strong>Every new draft
 after the first upload replaces the YouTube upload</strong> (creator's
 rule, 2026-11-30): once a video is uploaded, each later approved draft
 gets a delivery render (<code>-q delivery</code>), fresh metadata
@@ -1250,7 +1254,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="m-cb7-1"><a 
 <span id="m-cb7-4"><a href="#m-cb7-4" aria-hidden="true" tabindex="-1"></a>  anims<span class="op">=</span>[(<span class="st">&quot;.card@0&quot;</span>,<span class="st">&quot;rise&quot;</span>,<span class="fl">0.10</span>,<span class="va">None</span>), (<span class="st">&quot;.c1&quot;</span>,<span class="st">&quot;count&quot;</span>,<span class="fl">0.25</span>,[<span class="op">-</span><span class="dv">40</span>,<span class="st">&quot;&quot;</span>,<span class="st">&quot;%&quot;</span>,<span class="dv">0</span>]), (<span class="st">&quot;.chip&quot;</span>,<span class="st">&quot;rise&quot;</span>,<span class="fl">0.62</span>,<span class="va">None</span>)]))</span></code></pre></div>
 <ul>
 <li>The generator writes <code>index.html</code> (root
-<code>data-composition-id="main"</code>, one
+<code>data&#45;composition&#45;id="main"</code>, one
 <code>&lt;section class="scene clip"&gt;</code> per scene, one
 <code>&lt;audio id="voNN" class="clip"&gt;</code> per line),
 <code>scenes.json</code> and <code>player.html</code>, then
@@ -1621,11 +1625,22 @@ href="https://github.com/rifaterdemsahin/transformers/blob/main/versions.json"><
 <li>⌨️ <strong>Playback shortcuts (both <code>/review.html</code> and
 <code>/player.html</code>):</strong>
 <strong><code>Space</code></strong>/<strong><code>K</code></strong>
-play/pause (even when the video or a button has focus; blur buttons so
-<code>Space</code> never double-triggers) ·
-<strong><code>J</code></strong> −5 s · <strong><code>L</code></strong>
-+5 s · <strong><code>←</code>/<code>→</code></strong> ±2 s (±5 s in
-player) · <strong><code>,</code>/<code>.</code></strong> ±1 frame.</li>
+play/pause · <strong><code>J</code></strong> −5 s ·
+<strong><code>L</code></strong> +5 s ·
+<strong><code>←</code>/<code>→</code></strong> ±2 s (±5 s in player) ·
+<strong><code>,</code>/<code>.</code></strong> ±1 frame. They must work
+<strong>whatever has focus</strong> except a text box: the video, a
+button, a link, or a dropdown (after choosing a note type/priority or a
+version, focus stays in the <code>&lt;select&gt;</code>; J/K/L/Space
+still drive the video and the select is blurred). Only
+<code>&lt;textarea&gt;</code> and text <code>&lt;input&gt;</code>
+swallow keys.</li>
+<li>⏯️ <strong>Clickable J/K/L buttons</strong> under the video on
+<code>/review.html</code>: <strong>⏪ J −5s · ⏯ K · L +5s ⏩ · ◀︎ 1 frame
+· 1 frame ▶︎</strong> (<code>.jklbtn</code>, same actions as the keys),
+for reviewers on a trackpad or touch screen. Test it in the browser
+after every change to <code>review.html</code>: focus a dropdown, press
+J, check <code>currentTime</code> moved.</li>
 <li>🕐 <strong>Timecoded and general notes:</strong>
 <strong><code>N</code></strong> for a timecoded note,
 <strong><code>G</code></strong> (or <strong>🌐 No timecode</strong>) for
@@ -2260,8 +2275,9 @@ already paid for) → headless Chrome
 <tr>
 <td>📅 Release slot (read-only)</td>
 <td><code>publish_youtube.py recent</code></td>
-<td>schedule ≥ 2 days after the last public video, UK evening
-(19:00–23:00)</td>
+<td><strong>latest public or scheduled <code>publishAt</code> + 2
+days</strong>, UK evening (19:00–23:00); always append after the last
+one (§2 rule 7)</td>
 </tr>
 <tr>
 <td>🏷️ Metadata</td>
@@ -2583,6 +2599,37 @@ logo's dark-blue "s" vanishes on the dark card otherwise.</li>
 <li><strong>Replace the upload on every new draft</strong> became a rule
 (§2 rule 7a): draft-v9 replaced the draft-v8 private upload.</li>
 </ul></li>
+<li><strong>draft-v9 → v10 ($0.19, 8 scenes re-voiced):</strong>
+<ul>
+<li><strong>Credentials belong in the intro, not the hook:</strong> the
+name badge moved from s01 into the s03 white intro card (badges top
+right, next to "Hi, I'm Rifat"); the hook stays clean. GitHub chip: "Top
+1% on GitHub · 600+ repos" (634 repos counted with
+<code>gh repo list &lt;owner&gt; --limit 2000</code>; the API's
+<code>public_repos</code> shows only public ones).</li>
+<li><strong>Explain a coined name before using it:</strong> a new s08b
+says what Jev is in plain words (a traffic controller for my bots, and
+the cost of not having one) before any scene relies on it; s13 says what
+it needs.</li>
+<li><strong>Runtime levers under a hard cap</strong>, cheapest first:
+<code>GAP</code> 1.0 → 0.75 s and <code>END_HOLD</code> 3 → 2 s (free,
+−5 s on 17 scenes), then trim words in already-paid scenes only when
+they are re-voiced anyway.</li>
+<li><strong>J/K/L looked dead on the review page:</strong> after a
+dropdown was used, focus stayed in the <code>&lt;select&gt;</code> and
+the key handler ignored every key. Fixed, plus clickable J/K/L buttons
+(§12).</li>
+<li><strong>Class-name collision again:</strong> the new
+<code>.pbtn</code> playback buttons matched the stage modal's
+copy-prompt buttons. Prefix new UI classes (<code>.jklbtn</code>).</li>
+<li><strong><code>spec.html</code> broke
+<code>hyperframes check</code>:</strong> any <code>.html</code>
+containing the composition attribute counts as a second root.
+<code>make_spec.py</code> escapes the hyphen
+(<code>data&amp;#45;composition&amp;#45;id</code>).</li>
+<li><strong>Release slots:</strong> the creator's rule is now <em>latest
+public or scheduled video + 2 days</em>, always appended (§18).</li>
+</ul></li>
 </ul>
 </article><article id="doc-v" hidden><h1 id="v-spec-how-close-is-local-ai-to-claude--my-local-ai-plan">SPEC:
 How Close Is Local AI to Claude? + My Local AI Plan</h1>
@@ -2656,6 +2703,14 @@ refit free</td>
 <td>draft-v8 notes (3): s11 says and shows you need a motherboard first:
 WRX80 board installs on the left, 7 GPU slots on the right (1 lit =
 690</td>
+</tr>
+<tr>
+<td>draft-v10</td>
+<td>2026-11-30</td>
+<td>4:58</td>
+<td>3 notes: badges into the s03 intro, new s08b 'What is Jev?', s13
+what Jev needs; 600+ repos; trims + GAP 0.75 s to stay under 5:00
+($0.19)</td>
 </tr>
 </tbody>
 </table>

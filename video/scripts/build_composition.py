@@ -10,9 +10,9 @@ vo = {s["id"]: s for s in json.load(open(root / "scripts/vo.json"))}
 dur = json.load(open(root / "assets/vo.durations.json"))
 
 VO_LEAD = 0.4      # voice starts this long after the scene's cut
-GAP = 1.0          # breath between voice lines
+GAP = 0.75         # breath between voice lines (0.75 since draft-v10 to stay under the 5-min cap)
 OVERLAP = 0.7      # wipe transition overlap
-END_HOLD = 3.0
+END_HOLD = 2.0
 VO_VOL = 0.68 if (root / "assets/music.mp3").exists() else 0.63  # paid mix measured −19.6 dB at 0.9 → 0.68 (−2.4 dB) lands ≈ −22 dB  # Phase 2 with music bed uses 0.9; Phase 1 Kokoro solo uses 0.63 (≈ −22 dB)
 
 # ---------------------------------------------------------------- scenes

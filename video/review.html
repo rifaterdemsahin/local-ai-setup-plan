@@ -30,6 +30,9 @@
   .tl .head{position:absolute;top:0;bottom:0;width:2px;background:var(--teal);pointer-events:none}
   .tl .mk{position:absolute;bottom:4px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid #070b14;cursor:pointer}
   .keys{font:500 12px 'JetBrains Mono',monospace;color:var(--muted)}
+  .jkl{display:flex;gap:6px;flex-wrap:wrap}
+  .jklbtn{font:600 13px 'JetBrains Mono',monospace;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:6px 12px;cursor:pointer}
+  .jklbtn:hover{border-color:#0bb5a4}
   .keys b{color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin:0 2px}
   /* panel */
   aside{background:var(--panel);border-left:1px solid var(--border);display:flex;flex-direction:column;min-height:0}
@@ -106,6 +109,7 @@
   <section class="left">
     <div class="chg" id="chg"></div>
     <video id="vid" controls preload="metadata" playsinline></video>
+    <div class="jkl" id="jkl"><button class="jklbtn" data-k="j" title="J: back 5 s">⏪ J −5s</button><button class="jklbtn" data-k="k" title="K / Space: play or pause">⏯ K</button><button class="jklbtn" data-k="l" title="L: forward 5 s">L +5s ⏩</button><button class="jklbtn" data-k="," title=",: back 1 frame">◀︎ 1 frame</button><button class="jklbtn" data-k="." title=".: forward 1 frame">1 frame ▶︎</button></div>
     <div class="tl" id="tl" title="Click to seek · dots are your notes"></div>
     <div class="now"><span class="tc" id="nowTc">00:00.0</span><span class="scene-name" id="nowScene"></span></div>
     <div class="vo-line" id="nowLine"></div>
@@ -193,7 +197,7 @@ function loadVersion() {
   KEY = "remixEngineReview:" + VERSION;
   notes = JSON.parse(localStorage.getItem(KEY) || "[]");
   vid.src = v.mp4;
-  document.title = "📝 Review · " + VERSION + " · The Remix Engine";
+  document.title = "📝 Review · " + VERSION + " · Local AI vs Claude";
   $("chg").innerHTML = `<b>${VERSION}${VERSION === V.current ? " (latest)" : " (older version)"}</b> · ${v.date} · ${v.runtime} · ` + v.changes.map(esc).join(" · ");
   Promise.all([fetch(v.scenes).then(r => r.json()), fetch(v.vo).then(r => r.json()).catch(() => [])]).then(([sc, vo]) => {
     scenes = sc.scenes; total = sc.total; lines = {};
@@ -354,11 +358,23 @@ $("clearBtn").onclick = () => {
   else { $("clearBtn").dataset.armed = 1; $("clearBtn").textContent = "Click again to clear"; setTimeout(() => { delete $("clearBtn").dataset.armed; $("clearBtn").textContent = "Clear all"; }, 2500); }
 };
 
+function playKey(k) {
+  if (k === "k") vid.paused ? vid.play() : vid.pause();
+  else if (k === "j") seek(vid.currentTime - 5);
+  else if (k === "l") seek(vid.currentTime + 5);
+  else if (k === ".") { vid.pause(); seek(vid.currentTime + 1 / FPS); }
+  else if (k === ",") { vid.pause(); seek(vid.currentTime - 1 / FPS); }
+}
+document.querySelectorAll(".jklbtn").forEach(b => b.addEventListener("click", e => { e.preventDefault(); playKey(b.dataset.k); b.blur(); }));
+document.querySelectorAll("select").forEach(sel => sel.addEventListener("change", () => sel.blur()));
 document.addEventListener("keydown", e => {
   if (!$("stagesModal").hidden) { if (e.key === "Escape") closeStages(); return; }
   const tag = (document.activeElement && document.activeElement.tagName) || "";
-  const typing = ["TEXTAREA", "INPUT", "SELECT"].includes(tag) && document.activeElement.type !== "checkbox";
+  const ae = document.activeElement;
+  const typing = tag === "TEXTAREA" || (tag === "INPUT" && !["checkbox", "radio", "button", "range"].includes(ae.type));
   if (typing) return;
+  if (tag === "SELECT" && !["j", "J", "k", "K", "l", "L", " "].includes(e.key)) return;  // let arrows change a dropdown; J/K/L/Space still drive the video
+  if (tag === "SELECT" || tag === "BUTTON" || tag === "A") ae.blur();
   if (e.key === "n" || e.key === "N") { e.preventDefault(); startNote(false); }
   else if (e.key === "g" || e.key === "G") { e.preventDefault(); startNote(true); }
   else if (e.code === "Space" || e.key === "k" || e.key === "K") { e.preventDefault(); vid.paused ? vid.play() : vid.pause(); }

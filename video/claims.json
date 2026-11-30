@@ -1,9 +1,9 @@
 {
  "video": {
-  "id": "fwZN3kU2qA8",
-  "url": "https://youtu.be/fwZN3kU2qA8",
-  "studio_claims": "https://studio.youtube.com/video/fwZN3kU2qA8/claims",
-  "replaces": "PJEMduqOxAA"
+  "id": "MTEB_pzcwBI",
+  "url": "https://youtu.be/MTEB_pzcwBI",
+  "studio_claims": "https://studio.youtube.com/video/MTEB_pzcwBI/claims",
+  "replaces": "fwZN3kU2qA8"
  },
  "content_checked_at": "2026-11-30",
  "claims": [
@@ -146,10 +146,15 @@
   {
    "n": 9,
    "scenes": "s03",
-   "claim": "Rifat Erdem Sahin is in the top 1% of GitHub committers.",
+   "claim": "Rifat Erdem Sahin: top 1% on GitHub, 600+ repos.",
    "result": "creator-stated",
-   "detail": "Added on the creator's note (draft-v8 → v9). Not independently checked: add the ranking page link (e.g. a committers ranking for the UK) to make it 'supported'.",
-   "sources": []
+   "detail": "600+ repos: supported, 634 repos under github.com/rifaterdemsahin (489 public; gh repo list, 2026-11-30). Top 1%: creator-stated, ranking source still to add.",
+   "sources": [
+    [
+     "GitHub profile",
+     "https://github.com/rifaterdemsahin"
+    ]
+   ]
   }
  ],
  "left_out": [
@@ -158,14 +163,13 @@
   "Source description says Kimi needs 'over 1.5TB'; its narration says ~1.4TB at 4-bit. The video uses the narration's figure."
  ],
  "youtube_check": {
-  "checked_at": "2026-11-30T07:45:00Z",
+  "checked_at": "2026-11-30T08:45:00Z",
   "result": "pass",
   "studio_says": [
    "No claims were found in this video",
    "No impact on the video's reach",
-   "No impact on the channel: this isn't a copyright strike",
-   "No copyrighted content was found in your video"
+   "No impact on the channel: this isn't a copyright strike"
   ],
-  "how": "Read-only look at YouTube Studio → Claims in the creator's signed-in Chrome (fwZN3kU2qA8)."
+  "how": "Read-only look at YouTube Studio → Claims in the creator's signed-in Chrome (MTEB_pzcwBI)."
  }
 }

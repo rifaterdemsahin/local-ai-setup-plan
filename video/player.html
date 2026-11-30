@@ -281,81 +281,86 @@ const SCENES = [
  },
  {
   "id": "s02",
-  "start": 17.1,
+  "start": 16.85,
   "label": "02 · Reframe: three gaps, one plan"
  },
  {
   "id": "s03",
-  "start": 32.29,
+  "start": 31.79,
   "label": "03 · Quick intro"
  },
  {
   "id": "s04",
-  "start": 48.03,
+  "start": 47.28,
   "label": "04 · The Claude scoreboard"
  },
  {
   "id": "s05",
-  "start": 66.8,
+  "start": 63.42,
   "label": "05 · Gap: the cheap cards"
  },
  {
   "id": "s06",
-  "start": 83.27,
+  "start": 79.64,
   "label": "06 · Gap: the used RTX 3090"
  },
  {
   "id": "s07",
-  "start": 102.64,
+  "start": 98.76,
   "label": "07 · Speed: local already wins"
  },
  {
   "id": "s08",
-  "start": 120.05,
+  "start": 115.92,
   "label": "08 · Pattern interrupt: fast, not smart, so go hybrid"
  },
  {
+  "id": "s08b",
+  "start": 126.4,
+  "label": "09 · What is Jev? A traffic controller"
+ },
+ {
   "id": "s09",
-  "start": 136.81,
-  "label": "09 · Budget: 128GB vs 512GB"
+  "start": 143.67,
+  "label": "10 · Budget: 128GB vs 512GB"
  },
  {
   "id": "s10",
-  "start": 159.6,
-  "label": "10 · Who should buy what"
+  "start": 166.21,
+  "label": "11 · Who should buy what"
  },
  {
   "id": "s11",
-  "start": 179.7,
-  "label": "11 · My plan: the rig is already running"
+  "start": 185.33,
+  "label": "12 · My plan: the rig is already running"
  },
  {
   "id": "s11b",
-  "start": 206.6,
-  "label": "12 · Running 24/7: the operation"
+  "start": 209.78,
+  "label": "13 · Running 24/7: the operation"
  },
  {
   "id": "s12",
-  "start": 219.7,
-  "label": "13 · My unknowns"
+  "start": 220.8,
+  "label": "14 · My unknowns"
  },
  {
   "id": "s13",
-  "start": 243.33,
-  "label": "14 · What needs to happen: go hybrid"
+  "start": 244.18,
+  "label": "15 · What needs to happen: go hybrid"
  },
  {
   "id": "s14",
-  "start": 259.31,
-  "label": "15 · Recap + question"
+  "start": 263.72,
+  "label": "16 · Recap + question"
  },
  {
   "id": "s15",
-  "start": 282.94,
-  "label": "16 · CTA: Delivery Pilot on Skool"
+  "start": 285.85,
+  "label": "17 · CTA: Delivery Pilot on Skool"
  }
 ];
-const TOTAL_DURATION = 296.48;
+const TOTAL_DURATION = 298.14;
 const stageWrap = document.getElementById('stageWrap');
 const stageBox = document.getElementById('stageBox');
 const compFrame = document.getElementById('compFrame');
@@ -579,7 +584,9 @@ fsBtn.addEventListener('click', () => {
 });
 window.addEventListener('keydown', e => {
   const tag = (document.activeElement && document.activeElement.tagName) || '';
-  if (tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if (tag === 'TEXTAREA' || (tag === 'INPUT' && !['checkbox', 'radio', 'button', 'range'].includes(document.activeElement.type))) return;
+  if (tag === 'SELECT' && !['j', 'J', 'k', 'K', 'l', 'L', ' '].includes(e.key)) return;
+  if (tag === 'SELECT' || tag === 'BUTTON' || tag === 'A') document.activeElement.blur();
   if (e.code === 'Space' || e.key === 'k' || e.key === 'K') {
     e.preventDefault();
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();

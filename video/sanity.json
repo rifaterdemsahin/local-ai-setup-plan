@@ -6,7 +6,7 @@
   "fail": 0,
   "info": 2
  },
- "estimated_runtime": 297.9,
+ "estimated_runtime": 297.4,
  "proposal": true,
  "checks": [
   {
@@ -20,14 +20,14 @@
    "group": "Script",
    "name": "Scene count 12–20",
    "status": "pass",
-   "detail": "16 scenes",
+   "detail": "17 scenes",
    "fix": "Merge or split scenes (§4 rule 1)."
   },
   {
    "group": "Script",
    "name": "35–62 words per scene",
    "status": "warn",
-   "detail": "s11 (73w)",
+   "detail": "s11b (29w)",
    "fix": "Trim or expand those lines (§4 rule 2)."
   },
   {
@@ -69,35 +69,35 @@
    "group": "Runtime",
    "name": "Estimated runtime ≤ 5:00",
    "status": "pass",
-   "detail": "≈ 4:57.9 (estimated from words for unvoiced lines)",
+   "detail": "≈ 4:57.4 (estimated from words for unvoiced lines)",
    "fix": "Cut words: about 2.5 words = 1 s."
   },
   {
    "group": "Runtime",
    "name": "Headroom under the cap",
    "status": "warn",
-   "detail": "only 2 s left",
+   "detail": "only 3 s left",
    "fix": "Any new line needs a cut elsewhere."
   },
   {
    "group": "Sync",
    "name": "Every scene has a voice line",
    "status": "pass",
-   "detail": "16 WAV durations",
+   "detail": "17 WAV durations",
    "fix": "python3 scripts/make_vo.py --only sNN"
   },
   {
    "group": "Sync",
    "name": "Script changed since the last voiced version (draft-v8)",
    "status": "info",
-   "detail": "needs re-voice: s11 · expected while the script proposal awaits approval",
+   "detail": "needs re-voice: s04, s08, s08b, s10, s11, s11b, s13, s14 · expected while the script proposal awaits approval",
    "fix": "After approval: make_vo.py --only each scene → build → render."
   },
   {
    "group": "Sync",
    "name": "Every word cue (w:…) is spoken in its scene",
    "status": "pass",
-   "detail": "109 word cues resolve",
+   "detail": "112 word cues resolve",
    "fix": "Cue on a word that is in the line (§6.3)."
   },
   {
@@ -125,28 +125,28 @@
    "group": "Build",
    "name": "Latest render final.mp4 matches the composition length",
    "status": "pass",
-   "detail": "MP4 296.5 s · composition 296.5 s",
+   "detail": "MP4 298.2 s · composition 298.1 s",
    "fix": ""
   },
   {
    "group": "Build",
    "name": "Latest render ≤ 5:00",
    "status": "pass",
-   "detail": "4:56.5",
+   "detail": "4:58.2",
    "fix": ""
   },
   {
    "group": "Build",
    "name": "Loudness ≈ −22 dB mean",
    "status": "pass",
-   "detail": "-22.1 dB",
+   "detail": "-22.0 dB",
    "fix": "VO_VOL in build_composition.py (§5)."
   },
   {
    "group": "Build",
    "name": "Last hyperframes check",
    "status": "pass",
-   "detail": "0 errors · 0.3 h ago",
+   "detail": "0 errors · 8.9 h ago",
    "fix": "node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs check"
   },
   {
@@ -174,14 +174,14 @@
    "group": "Money",
    "name": "No paid calls in Phase 1",
    "status": "pass",
-   "detail": "22 fal calls logged",
+   "detail": "30 fal calls logged",
    "fix": ""
   },
   {
    "group": "Process",
    "name": "Telemetry logged (perf/stages.json)",
    "status": "pass",
-   "detail": "10 rounds logged",
+   "detail": "11 rounds logged",
    "fix": "Append each round (§0b)."
   },
   {
@@ -223,17 +223,31 @@
    "group": "Delivery",
    "name": "Working tree committed",
    "status": "info",
-   "detail": "15 uncommitted paths",
+   "detail": "59 uncommitted paths",
    "fix": ""
   }
  ],
  "recommendations": [
   {
    "priority": "should",
-   "scenes": "s11",
-   "title": "GPU slots appear late in s11",
-   "why": "Render review draft-v9: the motherboard rises mid-line, but the 7 GPU slots only light on 'graphics', in the last ~20% of the line, so they are on screen for ~4 s.",
-   "do": "If you want them longer, I can bring the ghost slots in with the motherboard and light only the first card on 'graphics' (free, no re-voice)."
+   "scenes": "s08b, s13",
+   "title": "Confirm what Jev needs",
+   "why": "Render review draft-v10: 'judge the task, Claude + rig connected, logs' is my plain-words reading of a routing layer, not your words.",
+   "do": "Confirm or send the real list; a change re-voices s13 only (≈ $0.03)."
+  },
+  {
+   "priority": "should",
+   "scenes": "all",
+   "title": "Only 2 s under the 5:00 cap",
+   "why": "4:58 after trims and a shorter breath (0.75 s). Any new line needs a cut elsewhere.",
+   "do": "Next cut candidates: s12 (61 words), s09 (56 words)."
+  },
+  {
+   "priority": "nice",
+   "scenes": "s03",
+   "title": "Badges sit close to the 👋",
+   "why": "The certification badges fit top right of the white card, 15 px from its edge.",
+   "do": "Optional: drop the wave emoji to give them room."
   },
   {
    "priority": "nice",

@@ -1,10 +1,24 @@
 [
  {
   "priority": "should",
-  "scenes": "s11",
-  "title": "GPU slots appear late in s11",
-  "why": "Render review draft-v9: the motherboard rises mid-line, but the 7 GPU slots only light on 'graphics', in the last ~20% of the line, so they are on screen for ~4 s.",
-  "do": "If you want them longer, I can bring the ghost slots in with the motherboard and light only the first card on 'graphics' (free, no re-voice)."
+  "scenes": "s08b, s13",
+  "title": "Confirm what Jev needs",
+  "why": "Render review draft-v10: 'judge the task, Claude + rig connected, logs' is my plain-words reading of a routing layer, not your words.",
+  "do": "Confirm or send the real list; a change re-voices s13 only (≈ $0.03)."
+ },
+ {
+  "priority": "should",
+  "scenes": "all",
+  "title": "Only 2 s under the 5:00 cap",
+  "why": "4:58 after trims and a shorter breath (0.75 s). Any new line needs a cut elsewhere.",
+  "do": "Next cut candidates: s12 (61 words), s09 (56 words)."
+ },
+ {
+  "priority": "nice",
+  "scenes": "s03",
+  "title": "Badges sit close to the 👋",
+  "why": "The certification badges fit top right of the white card, 15 px from its edge.",
+  "do": "Optional: drop the wave emoji to give them room."
  },
  {
   "priority": "nice",

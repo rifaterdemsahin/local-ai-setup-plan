@@ -21,7 +21,7 @@
   "id": "s04",
   "label": "The Claude scoreboard",
   "visual": "Paper. Horizontal bars on the Artificial Analysis Intelligence Index v5: Opus 5.5 59, Haiku 5.5 36. Chip: coding = SWE-bench month match.",
-  "text": "First, the scoreboard. On the independent Artificial Analysis Intelligence Index, Claude Opus five point five scores fifty nine, and Haiku, the cheapest, scores thirty six. Coding is measured by the month Claude first reached each local model's SWE-bench score."
+  "text": "First, the scoreboard. On the independent Artificial Analysis Intelligence Index, Claude Opus five point five scores fifty nine, and Haiku, the cheapest, scores thirty six. Coding is dated by when Claude first reached each score."
  },
  {
   "id": "s05",
@@ -44,8 +44,14 @@
  {
   "id": "s08",
   "label": "Pattern interrupt: fast, not smart, so go hybrid",
-  "visual": "Dark. 'Local is fast. Not yet smart.' then '= hybrid?': 🧭 Jev sends hard thinking → ☁️ Claude, everyday work → 🖥️ local.",
-  "text": "Too many numbers? Remember one thing. Local AI is already fast, but not yet as smart. So can a hybrid make it smarter? That is my bet: Jev, my routing layer, sends the hard thinking to Claude and keeps the everyday work local."
+  "visual": "Dark. 'Remember one thing': ⚡ Local is fast, 🧠 not yet smart. 'Can a hybrid make it smarter?' + chip: my bet → a hybrid, routed by Jev.",
+  "text": "Too many numbers? Remember one thing. Local AI is already fast, but not yet as smart. So can a hybrid make it smarter? That is my bet."
+ },
+ {
+  "id": "s08b",
+  "label": "What is Jev? A traffic controller",
+  "visual": "Paper. Router diagram in plain words: 🤖 bot task → 🧭 Jev ('how hard is it?') → 🖥️ my rig (everyday work) or ☁️ Claude (hard thinking). Orange card: without Jev, every task → Claude → the bill 💸.",
+  "text": "So what is Jev? Think of a traffic controller for my bots. Each task arrives, Jev checks how hard it is, and picks the road: my own rig for everyday work, Claude for the hard thinking. Without it, every task goes to Claude, and so does the bill."
  },
  {
   "id": "s09",
@@ -57,19 +63,19 @@
   "id": "s10",
   "label": "Who should buy what",
   "visual": "Paper. Four rows: 3060 → free chat · used 3090 → daily coding · dedicated 128GB AI box (EVO-X2 / NVIDIA Spark) → half of Claude · Claude plan → long agent jobs.",
-  "text": "So who buys what? A twelve gigabyte card for free chat. A used thirty ninety for daily coding. A dedicated one hundred and twenty eight gigabyte AI box, like an EVO-X2 or an NVIDIA Spark, for half of Claude's smarts. And a Claude plan for long agent jobs across a codebase."
+  "text": "So who buys what? A twelve gigabyte card for free chat. A used thirty ninety for daily coding. A dedicated one hundred and twenty eight gigabyte box, like an EVO-X2 or an NVIDIA Spark, for half of Claude's smarts. And a Claude plan for long agent jobs."
  },
  {
   "id": "s11",
   "label": "My plan: the rig is already running",
   "visual": "Dark over the real rig photo. Left: WRX80 motherboard graphic installs (slides into place). Right: 7 GPU slots, the first lit (6900 XT), over the stats: £450/mo · £0 power (for now ⚠️) · 3995WX on WRX80 · 1× 6900 XT → goal 7 cards / 112GB.",
-  "text": "Part four: my plan. I already pay four hundred and fifty pounds a month for a storage unit, with free electricity for now. They could ask me to leave if the bill climbs, but I could do worse at that price. For starters, you need a motherboard: mine is a WRX80 board with a Threadripper Pro thirty nine ninety five WX. Then the graphics cards, starting with one Radeon sixty nine hundred XT."
+  "text": "Part four: my plan. I pay four hundred and fifty pounds a month for a storage unit, with free electricity for now; if the bill climbs, they could ask me to leave. For starters, you need a motherboard: mine is a WRX80 with a Threadripper Pro thirty nine ninety five WX. Then graphics cards, starting with one Radeon sixty nine hundred XT."
  },
  {
   "id": "s11b",
   "label": "Running 24/7: the operation",
   "visual": "Paper. Big 24/7. Three monitor cards: 🔥 Heat · 🌐 Internet · ⚙️ Workload. Chip: built for the long run, agents are here to stay.",
-  "text": "This machine runs around the clock, and I am building it for the long run, because agents are here to stay. So the real job is operations: heat, internet and workload are what I monitor, every day."
+  "text": "This machine runs around the clock, built for the long run, because agents are here to stay. So the real job is operations: heat, internet and workload, every day."
  },
  {
   "id": "s12",
@@ -80,14 +86,14 @@
  {
   "id": "s13",
   "label": "What needs to happen: go hybrid",
-  "visual": "Paper. Router: 300 bots → Jev → ☁️ cloud | 🖥️ local. Card ladder 1 GPU (16GB, now) → 3 (48GB+) → 5 (80GB+) → 7 (112GB+), each rung unlocked by 2 signed clients or bots doing meaningful work.",
-  "text": "So here is what needs to happen. Jev routes each of my three hundred bots, cloud or local. Cards come one step at a time: one, three, five, then seven, each unlocked by two signed clients, or bots doing meaningful work."
+  "visual": "Paper. 'What Jev needs' trio: 📏 judge how hard a task is · 🔌 Claude + rig connected · 🧾 logs to check its choices. Then the card ladder 1 → 3 → 5 → 7 GPUs and the unlock chip.",
+  "text": "Jev needs three things: a way to judge how hard a task is, Claude and the rig both connected, and logs to check its choices. Then cards come one step at a time: one, three, five, seven, each unlocked by two signed clients, or bots doing meaningful work."
  },
  {
   "id": "s14",
   "label": "Recap + question",
   "visual": "Centred recap in plain words: 1 codes like Claude did ~18 months ago · 2 already faster · 3 smarter = more memory = more money · 4 accept the unknowns, build in small steps. Question: on premise or at home?",
-  "text": "One: local AI codes like Claude did about eighteen months ago. Two: it is faster. Three: smarter models need more memory, and memory costs money. Four: I accept the unknowns, and build in small steps as models and cards change. Build with it, and learn to fix it. Would you run AI on premise, or at home? Tell me in the comments."
+  "text": "One: local AI codes like Claude did about eighteen months ago. Two: it is faster. Three: smarter models need more memory, and memory costs money. Four: I accept the unknowns and build in small steps. Build with it, and learn to fix it. Would you run AI on premise, or at home? Tell me in the comments."
  },
  {
   "id": "s15",

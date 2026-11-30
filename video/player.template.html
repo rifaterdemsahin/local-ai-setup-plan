@@ -497,7 +497,9 @@ fsBtn.addEventListener('click', () => {
 });
 window.addEventListener('keydown', e => {
   const tag = (document.activeElement && document.activeElement.tagName) || '';
-  if (tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if (tag === 'TEXTAREA' || (tag === 'INPUT' && !['checkbox', 'radio', 'button', 'range'].includes(document.activeElement.type))) return;
+  if (tag === 'SELECT' && !['j', 'J', 'k', 'K', 'l', 'L', ' '].includes(e.key)) return;
+  if (tag === 'SELECT' || tag === 'BUTTON' || tag === 'A') document.activeElement.blur();
   if (e.code === 'Space' || e.key === 'k' || e.key === 'K') {
     e.preventDefault();
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();

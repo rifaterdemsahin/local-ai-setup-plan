@@ -1,10 +1,10 @@
 {
  "title": "How Close Is Local AI to Claude? + My Local AI Plan",
- "version": "draft-v9",
+ "version": "draft-v10",
  "cap": 3.0,
- "total": 1.32,
- "calls": 22,
- "per_minute": 0.267,
+ "total": 1.51,
+ "calls": 30,
+ "per_minute": 0.304,
  "origin": {
   "repo": "rifaterdemsahin/local-ai-vs-claude",
   "repo_created": "2026-11-29T23:04:00",
@@ -15,8 +15,8 @@
   "research_url": "https://www.youtube.com/watch?v=MXze8s-7C7M",
   "note": "No GitHub repo yet; clock zero = the creator's brief in chat (local folder created 23:12 UTC)."
  },
- "elapsed_from_repo_min": 526.0,
- "runtime_s": 296.48,
+ "elapsed_from_repo_min": 576.0,
+ "runtime_s": 298.14,
  "by_category": [
   {
    "step": "Video",
@@ -30,11 +30,11 @@
   {
    "step": "Voice",
    "name": "ElevenLabs voice",
-   "calls": 18,
-   "units": 4.755999999999999,
+   "calls": 26,
+   "units": 6.67,
    "unit": "1k characters",
    "unit_price": 0.1,
-   "cost": 0.47559999999999986
+   "cost": 0.6669999999999998
   },
   {
    "step": "Stills",
@@ -118,15 +118,16 @@
    "stage": "Polish review",
    "rounds": [
     "draft-v8",
-    "draft-v9"
+    "draft-v9",
+    "draft-v10"
    ],
-   "agent_min": 57.0,
-   "machine_min": 14.0,
-   "usd": 0.04,
+   "agent_min": 102.0,
+   "machine_min": 24.4,
+   "usd": 0.23,
    "done": true,
    "unknown": false,
-   "elapsed_min": 526.0,
-   "what": "9 notes, s14 re-voice ($0.03), music refit, loudness fix, render draft-v8 \u00b7 3 notes (s11 motherboard + GPU slots, s12 label, s03 GitHub chip), s01 name badge, s15 Skool logo, 13-item menu + stages.html + spec.html, MASTER_SPEC rewrite, s11 re-voice ($0.04), render draft-v9 \u00d72"
+   "elapsed_min": 576.0,
+   "what": "9 notes, s14 re-voice ($0.03), music refit, loudness fix, render draft-v8 \u00b7 3 notes (s11 motherboard + GPU slots, s12 label, s03 GitHub chip), s01 name badge, s15 Skool logo, 13-item menu + stages.html + spec.html, MASTER_SPEC rewrite, s11 re-voice ($0.04), render draft-v9 \u00d72 \u00b7 3 notes (badges \u2192 s03, new s08b Jev explainer, s13 Jev needs), 600+ repos chip, review J/K/L fix + buttons, trims + GAP 0.75 s, 8 scenes re-voiced ($0.19), render draft-v10 + delivery, replace YouTube upload"
   },
   {
    "n": 5,
@@ -157,7 +158,7 @@
    "what": "claims 8/8 re-checked, metadata + chapters + credits, free thumbnail, PRIVATE upload PJEMduqOxAA, Studio claims PASS"
   }
  ],
- "agent_minutes": 245.0,
+ "agent_minutes": 290.0,
  "review_wait_minutes": 0,
  "previous": {
   "Video": 0.7,
@@ -409,6 +410,94 @@
    "unit_price": 0.1,
    "cost": 0.039,
    "seconds": 4.2
+  },
+  {
+   "at": "2026-11-30T07:55:55",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.134,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0134,
+   "seconds": 4.2
+  },
+  {
+   "at": "2026-11-30T07:56:00",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.245,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0245,
+   "seconds": 4.3
+  },
+  {
+   "at": "2026-11-30T07:56:07",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.252,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0252,
+   "seconds": 4.3
+  },
+  {
+   "at": "2026-11-30T07:56:13",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.337,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0337,
+   "seconds": 4.2
+  },
+  {
+   "at": "2026-11-30T07:56:19",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.163,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0163,
+   "seconds": 4.3
+  },
+  {
+   "at": "2026-11-30T07:56:25",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.253,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0253,
+   "seconds": 4.2
+  },
+  {
+   "at": "2026-11-30T07:56:31",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.301,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0301,
+   "seconds": 4.2
+  },
+  {
+   "at": "2026-11-30T07:57:12",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.229,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0229,
+   "seconds": 4.3
   }
  ],
  "generated": "2026-11-30"
