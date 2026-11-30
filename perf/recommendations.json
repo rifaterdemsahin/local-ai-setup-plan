@@ -1,9 +1,9 @@
 [
  {
-  "priority": "must",
+  "priority": "done",
   "scenes": "s12",
   "title": "Check the DeepInfra figure: $34.79 for 3.34B tokens ≈ $0.01 per million",
-  "why": "That's far below any DeepSeek price on DeepInfra (DeepSeek V3-class is roughly $0.3 per million or more). Either most tokens were a cheaper model or cache, or the bill covers a different period. You also mentioned 'DeepSeek 1017', which I couldn't match to a model name.",
+  "why": "Resolved: the source lists the model as 'DeepSeek V4.1 Flash 1017', a Flash-class model, so ≈ $0.01 per million tokens is plausible. 'DeepSeek 1017' = this model.",
   "do": "Open https://deepinfra.com/dash/usage, read tokens and cost per model for one month, and send me the DeepSeek line. I'll update s12 and the break-even (now ≈ 56B/mo at the blended price)."
  },
  {

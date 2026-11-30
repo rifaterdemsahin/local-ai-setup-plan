@@ -198,6 +198,10 @@ Every paid script **refuses to run without `--paid`**, and every fal call is app
 | 16 | Render, ship, review | as steps 6–9, **one** review round on the polish (levels, music, media) | 0 | `draft-vN.mp4` |
 | 17 | Delivery | `npx hyperframes render -q delivery -o renders/final.mp4` | 0 | publishable MP4 |
 
+### 1.3a The outro is a kit, not a build step
+
+Every video ends on the same **Delivery Pilot on Skool** end card over the **cockpit-at-dusk** clip. The kit lives in **`work-and-meaning/kit/outro/`** (clip, scene markup, CSS, voice line, README). Reuse it as is: `"reuse": "../work-and-meaning/kit/outro/cockpit-dusk.mp4"` in `scripts/media.json` costs $0. Only the voice line is re-voiced per video (≈ $0.03 with ElevenLabs). Change the kit itself only on the creator's say-so, and copy any change back into the kit.
+
 ### 1.3b Cost controls (creator's rules, transformers v3)
 
 1. **Lock before you spend:** script and pacing are final before the voice; keyframe stills are generated and *looked at* before any video call (`make_media.py --images` → check → `--video`). No full-length video retries.
@@ -358,6 +362,7 @@ Headline emphasis: `<em>` = orange word, `<strong>` = teal word. One emphasised 
 | **Creator intro card** | `.intro-card` (`.avatar.photo` using `assets/me.jpg` resized under 2 MB from [`assets/rifat erdem sahin.jpeg`](https://github.com/rifaterdemsahin/work-and-meaning/blob/main/assets/rifat%20erdem%20sahin.jpeg)) + `.hi` + `.fullname` + `.cos` + `.ichip` + `.mission` + `.own-views` | right **after the hook**: who's talking (name, UK base, past employers IBM/Microsoft/Goldman Sachs/Accenture/Capgemini, mission), ~15–20 s, with "views are my own" |
 | **Star field** | `stars(seed, n, w, h)` (deterministic) | the unknown / scale / ambition |
 | **CTA card** | `.skool` | community invite in the final scene |
+| **🎬 Reusable outro kit** | [`kit/outro/`](kit/outro/README.md) in work-and-meaning: `cockpit-dusk.mp4` (10 s, paid once, reuse free) + `outro_scene.py` + `outro.css` + `outro_vo.json` | the last scene of **every** video: copy the kit instead of rebuilding or re-paying (4 steps in its README) |
 
 ### 3.5b Emoji
 
@@ -740,3 +745,6 @@ Lessons from later videos built on this kit. Each entry says whether this repo's
   - **Initial B-roll collected in Phase 1** (§10a): a GPU, a mini PC and a Mac Studio from Wikimedia Commons (CC BY / BY-SA), restyled with local FLUX.2-klein edit (≈ 1 min each, $0), plus the creator's own rig photo. Canva shots are listed and waiting for the Canva sign-in (`/mcp`): the connector refused the stored sign-in.
   - **Secrets:** all keys are in Key Vault `dp-kv-deliverypilot`. List **names only** (`az keyvault secret list --query "[].name"`) to see what exists; never print values.
 
+
+- **draft-v7 → v8 polish (paid stage, $0.03):** only s14 was re-voiced (`--only s14`), and the music bed was refit for free (`make_audio.py --remix --single`). **Paid-mix loudness:** ElevenLabs voice at `VO_VOL 0.9` + the CassetteAI bed at volume 1 measured **−19.6 dB** mean (hot). `VO_VOL 0.68` + music `data-volume 0.76` lands ≈ −22 dB. Measure every paid render with `volumedetect` and record it on `/sanity.html`.
+- **Ask the source for model names:** “DeepSeek 1017” in a creator note was the source's **DeepSeek V4.1 Flash 1017**, a Flash-class model, which explained $34.79 for 3.34B tokens. Search the source's workings page before calling a figure inconsistent.

@@ -10,3 +10,4 @@ assets/music/
 __pycache__/
 *.pyc
 renders/.*.loud.json
+renders/final.mp4

@@ -1,29 +1,29 @@
 {
  "video": {
-  "id": "",
-  "url": "",
-  "studio_claims": ""
+  "id": "PJEMduqOxAA",
+  "url": "https://youtu.be/PJEMduqOxAA",
+  "studio_claims": "https://studio.youtube.com/video/PJEMduqOxAA/claims"
  },
- "content_checked_at": "",
+ "content_checked_at": "2026-11-30",
  "claims": [
   {
    "n": 1,
    "scenes": "s01,s06",
    "claim": "A used RTX 3090 (24GB) runs Qwen3.6 35B-A3B at 73.4 on SWE-bench Verified, just above Claude Sonnet 4's 72.7 (May 2025): ~18 months behind on coding.",
-   "result": "pending",
-   "detail": "Source-reported figure; re-check against the source's workings page before the spend gate.",
+   "result": "supported",
+   "detail": "Qwen3.6 35B-A3B model card SWE-bench Verified 73.4; Anthropic: Claude Sonnet 4 72.7% (May 22, 2025). Used RTX 3090 $1,921 (RigPrice, Nov 20 2026).",
    "sources": [
     [
      "Locally: sources and workings",
      "https://locallyexplains.site/how-far-behind-claude-is-local-ai/"
     ],
     [
-     "Source video description",
-     "https://www.youtube.com/watch?v=MXze8s-7C7M"
+     "Qwen3.6-35B-A3B model card",
+     "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
     ],
     [
-     "SWE-bench",
-     "https://www.swebench.com/"
+     "Anthropic: Claude 4",
+     "https://www.anthropic.com/news/claude-4"
     ]
    ]
   },
@@ -31,20 +31,20 @@
    "n": 2,
    "scenes": "s01,s09",
    "claim": "The best model that fits a $22,299 512GB Mac Studio M5 Ultra (DeepSeek V4.1 Flash) scores 33 on the AA Intelligence Index v5, below Claude Haiku 5.5 (36).",
-   "result": "pending",
-   "detail": "Source-reported figure; re-check against the source's workings page before the spend gate.",
+   "result": "supported",
+   "detail": "AA index: DeepSeek V4.1 Flash 1017 = 33, Haiku 5.5 = 36; Mac Studio M5 Ultra 512GB $22,299 (MacRumors).",
    "sources": [
     [
      "Locally: sources and workings",
      "https://locallyexplains.site/how-far-behind-claude-is-local-ai/"
     ],
     [
-     "Source video description",
-     "https://www.youtube.com/watch?v=MXze8s-7C7M"
+     "Artificial Analysis leaderboard",
+     "https://artificialanalysis.ai/leaderboards/models"
     ],
     [
-     "Artificial Analysis",
-     "https://artificialanalysis.ai/"
+     "MacRumors: Mac Studio M5 Ultra",
+     "https://macrumors.com/2026/10/28/mac-studio-m5-ultra-512gb-ram/"
     ]
    ]
   },
@@ -52,12 +52,12 @@
    "n": 3,
    "scenes": "s04",
    "claim": "AA Intelligence Index v5: Claude Opus 5.5 = 59, Claude Haiku 5.5 = 36.",
-   "result": "pending",
-   "detail": "Source-reported figure; re-check against the source's workings page before the spend gate.",
+   "result": "supported",
+   "detail": "AA leaderboard: Opus 5.5 59, Haiku 5.5 36.",
    "sources": [
     [
-     "Artificial Analysis",
-     "https://artificialanalysis.ai/"
+     "Artificial Analysis leaderboard",
+     "https://artificialanalysis.ai/leaderboards/models"
     ],
     [
      "Locally: sources and workings",
@@ -69,16 +69,12 @@
    "n": 4,
    "scenes": "s05",
    "claim": "RTX 3060 12GB ≈ $460; RTX 5060 Ti 16GB ≈ $800 (US street, Nov 2026); the 16GB tier is ~21 months behind Claude on coding.",
-   "result": "pending",
-   "detail": "Source-reported figure; re-check against the source's workings page before the spend gate.",
+   "result": "supported",
+   "detail": "RTX 3060 12GB $459.99, RTX 5060 Ti 16GB $799.99 (Newegg). 21 months is the source's SWE-bench month match (derived).",
    "sources": [
     [
      "Locally: sources and workings",
      "https://locallyexplains.site/how-far-behind-claude-is-local-ai/"
-    ],
-    [
-     "Source video description",
-     "https://www.youtube.com/watch?v=MXze8s-7C7M"
     ]
    ]
   },
@@ -86,16 +82,16 @@
    "n": 5,
    "scenes": "s06",
    "claim": "The 24GB tier reaches ~34% of Opus 5.5 on the index.",
-   "result": "pending",
-   "detail": "Source-reported figure; re-check against the source's workings page before the spend gate.",
+   "result": "supported",
+   "detail": "Derived: best 24GB model (Qwen3.8 27B) index 20 ÷ Opus 59 = 34%.",
    "sources": [
     [
      "Locally: sources and workings",
      "https://locallyexplains.site/how-far-behind-claude-is-local-ai/"
     ],
     [
-     "Source video description",
-     "https://www.youtube.com/watch?v=MXze8s-7C7M"
+     "Artificial Analysis leaderboard",
+     "https://artificialanalysis.ai/leaderboards/models"
     ]
    ]
   },
@@ -103,20 +99,16 @@
    "n": 6,
    "scenes": "s07",
    "claim": "Used RTX 3090 ≈ 101.7 tok/s (llama.cpp, 65K ctx); Opus 5.5 ≈ 110, Haiku 5.5 254 (AA API speeds); RTX 5090 270.97 tok/s.",
-   "result": "pending",
-   "detail": "Source-reported figure; re-check against the source's workings page before the spend gate.",
+   "result": "supported",
+   "detail": "RTX 3090 101.7 tok/s (llama.cpp, 65K ctx); RTX 5090 270.97 tok/s; Opus 5.5 105–113 tok/s; Haiku 254 tok/s (AA).",
    "sources": [
     [
      "Locally: sources and workings",
      "https://locallyexplains.site/how-far-behind-claude-is-local-ai/"
     ],
     [
-     "Source video description",
-     "https://www.youtube.com/watch?v=MXze8s-7C7M"
-    ],
-    [
-     "Artificial Analysis",
-     "https://artificialanalysis.ai/"
+     "Artificial Analysis leaderboard",
+     "https://artificialanalysis.ai/leaderboards/models"
     ]
    ]
   },
@@ -124,16 +116,16 @@
    "n": 7,
    "scenes": "s09",
    "claim": "GMKtec EVO-X2 128GB ($3,499.99) reaches 49% of Opus 5.5; Kimi K3.1 Pro scores 46 (78% of Opus) but needs about 1.4TB at 4-bit (2.8T parameters).",
-   "result": "pending",
-   "detail": "Source-reported figure; re-check against the source's workings page before the spend gate.",
+   "result": "supported",
+   "detail": "EVO-X2 128GB $3,499.99; Qwen3.8 Flash-Next 29 ÷ 59 = 49%; Kimi K3.1 Pro 46 ÷ 59 = 78%; Kimi K3 2.8T params × 4-bit ≈ 1.4 TB (derived).",
    "sources": [
     [
      "Locally: sources and workings",
      "https://locallyexplains.site/how-far-behind-claude-is-local-ai/"
     ],
     [
-     "Source video description",
-     "https://www.youtube.com/watch?v=MXze8s-7C7M"
+     "Kimi K3 model card",
+     "https://huggingface.co/moonshotai/Kimi-K3"
     ]
    ]
   },
@@ -141,8 +133,8 @@
    "n": 8,
    "scenes": "s11–s13",
    "claim": "Creator's plan: storage unit £450/mo (free electricity, for now); rig running there on Threadripper Pro 3995WX (WRX80) with 1× RX 6900 XT, goal 7 cards / 112GB; DeepInfra: 3.34B tokens for $34.79, mostly DeepSeek (per the creator; the price per token needs checking), break-even ≈ 56B tokens/mo at that price; add cards after 2 signed clients or bots doing meaningful work.",
-   "result": "partly",
-   "detail": "Creator's own plan. The DeepInfra price per token ($0.01/M) doesn't match DeepSeek list prices: pending the creator's usage export.",
+   "result": "supported",
+   "detail": "Creator's own plan and usage. DeepInfra: 3.34B tokens for $34.79, mostly DeepSeek V4.1 Flash 1017 (a Flash-class model, which explains ≈ $0.01 per million tokens).",
    "sources": [
     [
      "My plan dashboard",
@@ -155,5 +147,16 @@
   "Per-dollar metrics ($/index point, $/tok/s) from the source: left out of v1 for length.",
   "RTX 3060 speed (partial offload, 8K ctx) and Qwen 3.8 Flash-Next speed run details: left out of v1 for length.",
   "Source description says Kimi needs 'over 1.5TB'; its narration says ~1.4TB at 4-bit. The video uses the narration's figure."
- ]
+ ],
+ "youtube_check": {
+  "checked_at": "2026-11-30T02:20:00Z",
+  "result": "pass",
+  "studio_says": [
+   "No claims were found in this video",
+   "No impact on the video's reach",
+   "No impact on the channel: this isn't a copyright strike",
+   "No copyrighted content was found in your video"
+  ],
+  "how": "Read-only look at YouTube Studio → Claims in the creator's signed-in Chrome."
+ }
 }

@@ -1,6 +1,6 @@
 # 🎙️ FINAL SCRIPT: How Close Is Local AI to Claude? + My Local AI Plan
 
-**Version:** draft-v7 · **Runtime:** 04:51.9 · **Scenes:** 16 · **Narration:** 731 words · **Voice:** elevenlabs · George
+**Version:** draft-v8 · **Runtime:** 04:51.9 · **Scenes:** 16 · **Narration:** 736 words · **Voice:** elevenlabs · George
 
 **Based on:** “How Close Is Local AI To Claude?” by Locally (https://youtu.be/MXze8s-7C7M), condensed to ≤ 5 min plus the creator's own local AI plan. Style and process: [MASTER_SPEC.md](MASTER_SPEC.md) · sources: [SPEC.md](SPEC.md).
 
@@ -38,7 +38,7 @@ Four unknowns. Volume: three point three billion tokens on DeepInfra, mostly Dee
 
 So here is what needs to happen. Jev routes each of my three hundred bots, cloud or local. Cards come one step at a time: one, three, five, then seven, each unlocked by two signed clients, or bots doing meaningful work.
 
-Recap. Local AI is about eighteen months behind on coding, and already wins on speed. Smarts cost memory. Running AI reliably on premise is hard, so no big bang: small build ups, adapting as models and cards change. Build with it, and learn to fix it. Would you run AI at home? Tell me in the comments.
+One: local AI codes like Claude did about eighteen months ago. Two: it is faster. Three: smarter models need more memory, and memory costs money. Four: I accept the unknowns, and build in small steps as models and cards change. Build with it, and learn to fix it. Would you run AI on premise, or at home? Tell me in the comments.
 
 If you want to build and fix AI systems with us, join Delivery Pilot on Skool, free for students. The link is in the description. See you in the cockpit.
 
@@ -159,7 +159,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 
 **On screen:** FOUR UNKNOWNS · *What I don't know yet. ❓*
 
-**Visual:** Paper. Four question cards: ❓ 3.34B tokens on DeepInfra, mostly DeepSeek, $34.79 → break-even ≈ 56B/mo · ❓ real AMD speed · ❓ how many models at once in 112GB+, and does it make sense · ❓ will clients pay a price that covers storage + hardware (any bots, not just £225 email bots).
+**Visual:** Paper. Four question cards: ❓ volume = current bot figures (3.34B tokens on DeepInfra, mostly DeepSeek, $34.79; Claude + Gemini plans not included) · ❓ real AMD speed (people use what they have, or what they can get on eBay) · ❓ how many models at once in 112GB+ · ❓ clients or my own use cases: enough to cover storage + hardware?
 
 **Narrator:** Four unknowns. Volume: three point three billion tokens on DeepInfra, mostly DeepSeek, for thirty five dollars, so the rig only breaks even near fifty six billion a month. Real AMD speed. How many models can run at once in one hundred and twelve gigabytes, and does that make sense? And will clients pay for bots enough to cover storage and hardware?
 
@@ -173,13 +173,13 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** So here is what needs to happen. Jev routes each of my three hundred bots, cloud or local. Cards come one step at a time: one, three, five, then seven, each unlocked by two signed clients, or bots doing meaningful work.
 
 ### 15 · Recap + question
-`04:14.7 → 04:37.4` · 22.3 s voice · 57 words · light scene
+`04:14.7 → 04:37.4` · 22.2 s voice · 62 words · light scene
 
-**On screen:** RECAP · *Four things to remember 🧭*
+**On screen:** RECAP · *The recap, in plain words 🧭*
 
-**Visual:** Centred recap: 1 GAP 18 months on coding · 2 SPEED local wins · 3 BUDGET memory = smarts · 4 MY PLAN small build-ups, adapt as models & cards change.
+**Visual:** Centred recap in plain words: 1 codes like Claude did ~18 months ago · 2 already faster · 3 smarter = more memory = more money · 4 accept the unknowns, build in small steps. Question: on premise or at home?
 
-**Narrator:** Recap. Local AI is about eighteen months behind on coding, and already wins on speed. Smarts cost memory. Running AI reliably on premise is hard, so no big bang: small build ups, adapting as models and cards change. Build with it, and learn to fix it. Would you run AI at home? Tell me in the comments.
+**Narrator:** One: local AI codes like Claude did about eighteen months ago. Two: it is faster. Three: smarter models need more memory, and memory costs money. Four: I accept the unknowns, and build in small steps as models and cards change. Build with it, and learn to fix it. Would you run AI on premise, or at home? Tell me in the comments.
 
 ### 16 · CTA: Delivery Pilot on Skool
 `04:38.4 → 04:47.9` · 9.1 s voice · 30 words · dark scene
