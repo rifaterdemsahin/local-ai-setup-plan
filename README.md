@@ -21,6 +21,11 @@ A decision dashboard for one question: should AI workloads move from cloud subsc
 | AMD ROCm docs (RX 6800/6900 support) | https://rocm.docs.amd.com/ |
 | llama.cpp (local inference) | https://github.com/ggml-org/llama.cpp |
 | Ollama (local model runner) | https://ollama.com/ |
+| 🎬 **Video: How Close Is Local AI to Claude? + My Local AI Plan** (review tool) | https://rifaterdemsahin.github.io/local-ai-setup-plan/video/review.html |
+| 🎙️ Video script (scene diffs, 🎞️ screenplay view) | https://rifaterdemsahin.github.io/local-ai-setup-plan/video/script.html?view=play |
+| 🎬 AI Studio feedback on the script | https://rifaterdemsahin.github.io/local-ai-setup-plan/video/ai-studio-feedback.html |
+| 🩺 Video sanity check + recommendations | https://rifaterdemsahin.github.io/local-ai-setup-plan/video/sanity.html |
+| 🎞️ Draft MP4 (draft-v1, 4:34) | https://rifaterdemsahin.github.io/local-ai-setup-plan/video/renders/draft-v1.mp4 |
 
 ## 🎯 Objective & Key Results
 
@@ -49,6 +54,7 @@ Use the calculator each month with your real token volume:
 - `calendar.html`: month grid, milestones, Gantt roadmap, monthly-review activity diagram, client sequence diagram
 - `voyage.html`: 🚢 Two Boats game. A diversified fleet (you) vs a single-vendor Titanic (Claude-only)
 - `nav.js`: shared menu + site-wide search (press `/`) injected on every page
+- `video/`: the explainer video project (HyperFrames, MASTER_SPEC style), merged with `git subtree` from `~/projects/local-ai-vs-claude`. Update with `git subtree pull --prefix=video ~/projects/local-ai-vs-claude main`.
 - `images/`: infographics (full PNG + light WebP previews), rig frame photo, icons
 - `robots.txt`, `sitemap.xml`, `favicon.svg`, `favicon.ico`
 
