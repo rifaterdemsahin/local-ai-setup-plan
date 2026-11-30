@@ -1,5 +1,5 @@
 {
- "current": "draft-v9",
+ "current": "draft-v10",
  "stage": 6,
  "stages": [
   {
@@ -193,6 +193,23 @@
     "Outro s15: Skool logo on the CTA card (outro kit updated)",
     "Pages: one 13-item menu on every page (new stages.html and spec.html); MASTER_SPEC rewritten with emojis in logical order",
     "Replaced the YouTube upload: delivery render (1080p, −22.1 dB) uploaded PRIVATE as https://youtu.be/fwZN3kU2qA8; old private upload PJEMduqOxAA deleted after the new one processed"
+   ]
+  },
+  {
+   "id": "draft-v10",
+   "date": "2026-11-30",
+   "runtime": "4:58",
+   "mp4": "renders/draft-v10.mp4",
+   "scenes": "renders/draft-v10.scenes.json",
+   "vo": "renders/draft-v10.vo.json",
+   "changes": [
+    "draft-v9 notes (3): name badge moved from s01 into the s03 intro card (certifications on the white background, top right)",
+    "New s08b 'What is Jev?': a traffic controller for my bots, in plain words (task → Jev asks how hard → my rig or Claude; without it every task and the bill go to Claude); s08 now ends on 'That is my bet'",
+    "s13 says what Jev needs (judge the task, Claude + rig connected, logs) before the card ladder",
+    "s03 GitHub chip: 'Top 1% on GitHub · 600+ repos' (634 repos on github.com/rifaterdemsahin)",
+    "Trims to stay under 5:00: s04, s10, s11, s11b, s14 shorter; breath between lines 1.0 → 0.75 s, end hold 3 → 2 s. Re-voiced s04, s08, s08b, s10, s11, s11b, s13, s14 ($0.19); music refit free",
+    "Review page: J/K/L/Space now work after using a dropdown; clickable ⏪ J / ⏯ K / L ⏩ and frame-step buttons under the video; player gets the same key fix",
+    "Replaced the YouTube upload: delivery render (1080p, −22.0 dB, 4:58) uploaded PRIVATE as https://youtu.be/MTEB_pzcwBI with 17 chapters; old private upload fwZN3kU2qA8 deleted after the new one processed"
    ]
   }
  ],

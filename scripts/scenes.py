@@ -28,12 +28,7 @@ S.append(dict(id="s01", dark=True, rule=0, kick="LOCAL AI vs CLAUDE · NOV 2026"
   <p style="font-size:32px;margin-top:20px;color:#EAF2F5">still scores below Claude's cheapest model.</p>
 </div>
 <div class="chip bots" style="left:96px;top:880px;background:rgba(10,16,32,.9);color:#EAF2F5;border-color:rgba(234,242,245,.5)">🤖 Live R&amp;D: which of my 300 bots can move off Claude onto my own rig?</div>
-<div class="presenter" style="position:absolute;left:1254px;top:858px;width:570px;height:150px;display:flex;align-items:center;gap:14px;padding:0 20px;border-radius:20px;background:rgba(10,16,32,.9);border:2px solid rgba(234,242,245,.35)">
-  <img src="assets/media/src/architect.png" style="width:92px;height:92px;object-fit:contain">
-  <img src="assets/media/src/developer.png" style="width:94px;height:94px;object-fit:contain">
-  <div><div style="font:800 32px/1.05 Outfit,sans-serif;color:#EAF2F5;white-space:nowrap">Rifat Erdem Sahin</div><div class="mono" style="font-size:18px;line-height:1.3;color:#0BB5A4;margin-top:6px">CLAUDE CERTIFIED<br>ARCHITECT · DEVELOPER</div></div>
-</div>
-""", anims=[(".presenter", "rise", 0.02, None), (".q1", "rise", "w:used", None), (".c1", "count", "w:eighteen", [18, "", "", 0]),
+""", anims=[(".q1", "rise", "w:used", None), (".c1", "count", "w:eighteen", [18, "", "", 0]),
             (".q2", "rise", "w:twenty", None), (".c2", "count", "w:mac", [22299, "$", "", 0]), (".bots", "rise", "w:decide", None)]))
 
 # 02 ── REFRAME + CORE MESSAGE (dark) ─────────────────────────────────────────
@@ -64,18 +59,19 @@ S.append(dict(id="s03", dark=False, rule=0, kick="QUICK INTRO", html=f"""
     <div class="worked mono">I'VE WORKED FOR</div>
     <div class="cos">
       <div class="co k1">IBM</div><div class="co k2">Microsoft</div><div class="co k3">Goldman Sachs</div>
-      <div class="co k4">Accenture</div><div class="co k5">Capgemini</div><div class="co more">+ more</div><div class="co gh" style="display:flex;align-items:center;gap:10px;font-size:28px;padding:10px 18px;background:#0E1626;color:#F3F0E8;border-color:#0E1626"><svg width="34" height="34" viewBox="0 0 16 16" fill="#F3F0E8"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Top 1% of GitHub committers</div>
+      <div class="co k4">Accenture</div><div class="co k5">Capgemini</div><div class="co more">+ more</div><div class="co gh" style="display:flex;align-items:center;gap:10px;font-size:28px;padding:10px 18px;background:#0E1626;color:#F3F0E8;border-color:#0E1626"><svg width="34" height="34" viewBox="0 0 16 16" fill="#F3F0E8"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Top 1% on GitHub · 600+ repos</div>
     </div>
     <div class="ichip c3">🛠️ I help people build &amp; fix AI systems</div>
   </div>
 </div>
+<div class="certs" style="position:absolute;left:1430px;top:190px;display:flex;gap:14px;z-index:2"><img src="assets/media/src/architect.png" style="width:130px;height:130px;object-fit:contain"><img src="assets/media/src/developer.png" style="width:136px;height:136px;object-fit:contain"></div>
 <div class="mission">So you can <strong>adapt to the new ways of working</strong>.</div>
 <div class="own-views mono" data-layout-ignore>VIEWS ARE MY OWN</div>
 """, anims=[(".intro-card", "rise", 0.02, None), (".avatar", "pop", "w:rifat", None),
             (".fullname", "fade", "w:based", .6), (".worked", "fade", "w:worked", .5),
             (".k1", "pop", "w:ibm", None), (".k2", "pop", "w:microsoft", None), (".k3", "pop", "w:goldman", None),
             (".k4", "pop", "w:accenture", None), (".k5", "pop", "w:capgemini", None), (".more", "pop", "w:capgemini", None), (".gh", "pop", "w:capgemini", None),
-            (".c3", "riseX", "w:help", None), (".mission", "rise", "w:agentic", None), (".own-views", "fade", "w:views", .6)]))
+            (".c3", "riseX", "w:help", None), (".certs", "pop", "w:help", None), (".mission", "rise", "w:agentic", None), (".own-views", "fade", "w:views", .6)]))
 
 # 04 ── THE SCOREBOARD (paper) ───────────────────────────────────────────────
 S.append(dict(id="s04", dark=False, rule=0, kick="ARTIFICIAL ANALYSIS INTELLIGENCE INDEX v5", html="""
@@ -132,14 +128,30 @@ S.append(dict(id="s08", dark=True, rule=2, kick="TOO MANY NUMBERS?", html="""
 <div class="h center">Remember <strong>one</strong> thing.</div>
 <div class="quote q1" style="left:96px;width:1728px;max-width:none;text-align:center;top:300px;font-size:96px">⚡ Local is <strong>fast</strong>. 🧠 Not yet <span style="color:#E5470E">smart</span>.</div>
 <div class="quote q2" style="left:96px;width:1728px;max-width:none;text-align:center;top:450px;font-size:80px">Can a <strong>hybrid</strong> make it smarter? 🤔</div>
-<div class="card hj" style="left:96px;top:640px;width:500px;height:230px;text-align:center;border-color:#0BB5A4;background:rgba(10,16,32,.9);box-shadow:0 24px 60px rgba(0,0,0,.5)">
-  <div style="font-size:56px">🧭</div><h3 style="color:#EAF2F5;margin:6px 0 0">Jev</h3><p style="color:#9FB3BD;font-size:28px">routing layer</p></div>
-<div class="card hc" style="left:700px;top:620px;width:1124px;height:120px;background:rgba(10,16,32,.9);box-shadow:0 24px 60px rgba(0,0,0,.5);padding:26px 34px">
-  <div style="font:800 40px Outfit,sans-serif;color:#EAF2F5">☁️ Hard thinking → <span style="color:#0BB5A4">Claude</span></div></div>
-<div class="card hl" style="left:700px;top:770px;width:1124px;height:120px;background:rgba(10,16,32,.9);box-shadow:0 24px 60px rgba(0,0,0,.5);padding:26px 34px;border-color:#0BB5A4">
-  <div style="font:800 40px Outfit,sans-serif;color:#EAF2F5">🖥️ Everyday work → <span style="color:#0BB5A4">local rig</span></div></div>
-""", anims=[(".q1", "rise", "w:fast", None), (".cbg", "to", "w:hybrid", {"opacity": 0.24, "duration": 1.2, "ease": "power2.out"}), (".q2", "rise", "w:hybrid", None), (".hj", "pop", "w:jev", None),
-            (".hc", "riseX", "w:sends", None), (".hl", "riseX", "w:hard", None)]))
+<div class="chip bet" style="left:50%;transform:translateX(-50%);top:660px;font-size:44px;padding:22px 44px;background:rgba(10,16,32,.9);color:#EAF2F5;border-color:#0BB5A4">🧭 My bet: a <strong style="color:#0BB5A4">hybrid</strong>, routed by Jev</div>
+""", anims=[(".q1", "rise", "w:fast", None), (".cbg", "to", "w:hybrid", {"opacity": 0.24, "duration": 1.2, "ease": "power2.out"}), (".q2", "rise", "w:hybrid", None), (".bet", "fade", "w:smarter", .8)]))
+
+# 08b ── WHAT IS JEV? (paper) ─────────────────────────────────────────────────
+S.append(dict(id="s08b", dark=False, rule=2, kick="WHAT IS JEV?", html="""
+<div class="h">Jev is a <strong>traffic controller</strong> for my bots. 🚦</div>
+<div class="card jt" style="left:96px;top:330px;width:380px;height:250px;text-align:center;padding:30px">
+  <div style="font-size:60px">🤖</div><h3 style="margin:8px 0 0">A bot task</h3><p style="font-size:28px">arrives</p></div>
+<div class="card jj" style="left:600px;top:330px;width:420px;height:250px;text-align:center;border-color:#08897C;padding:30px">
+  <div style="font-size:60px">🧭</div><h3 style="margin:8px 0 0">Jev</h3><p style="font-size:28px">"How hard is it?"</p></div>
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0" data-layout-ignore>
+  <path class="j1" pathLength="1" d="M476 455 L600 455" stroke="#0E1626" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path class="j2" pathLength="1" d="M1020 420 C1080 420 1080 380 1130 380" stroke="#08897C" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path class="j3" pathLength="1" d="M1020 490 C1080 490 1080 530 1130 530" stroke="#0E1626" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>
+<div class="card jr" style="left:1130px;top:300px;width:694px;height:150px;padding:24px 32px;border-color:#08897C">
+  <div class="mono tl" style="font-size:28px">🖥️ MY RIG</div><div style="font:800 40px Outfit,sans-serif;margin-top:8px">Everyday work</div></div>
+<div class="card jc" style="left:1130px;top:470px;width:694px;height:150px;padding:24px 32px">
+  <div class="mono gr" style="font-size:28px">☁️ CLAUDE</div><div style="font:800 40px Outfit,sans-serif;margin-top:8px">The hard thinking</div></div>
+<div class="card jw" style="left:96px;top:680px;width:1728px;height:170px;padding:30px 40px;border-color:#E5470E;display:flex;align-items:center;gap:30px">
+  <div style="font-size:64px">💸</div><div><div class="mono or" style="font-size:28px">WITHOUT JEV</div><div style="font:800 44px Outfit,sans-serif;margin-top:6px">Every task goes to Claude, and so does the bill.</div></div></div>
+""", anims=[(".jt", "rise", "w:task", None), (".j1", "draw", "w:task", .8), (".jj", "pop", "w:checks", None),
+            (".j2", "draw", "w:road", .8), (".jr", "riseX", "w:rig", None), (".j3", "draw", "w:claude", .8), (".jc", "riseX", "w:claude", None),
+            (".jw", "rise", "w:without", None)]))
 
 # 09 ── PART 3 BUDGET (paper) ────────────────────────────────────────────────
 S.append(dict(id="s09", dark=False, rule=3, kick="% OF OPUS 5.5 ON THE INDEX", html=rule_banner(3, "The budget 💷") + """
@@ -244,25 +256,13 @@ _lad = "".join(f"""
   (f'<div class="gar{i}" style="position:absolute;left:{96 + i * 440 + 396}px;top:690px;font:800 48px Outfit,sans-serif;color:#5F6A7D">→</div>' if i < 3 else "")
   for i, (t, s) in enumerate(_rungs))
 S.append(dict(id="s13", dark=False, rule=4, kick="WHAT NEEDS TO HAPPEN", html="""
-<div class="h">Jev routes, then I <strong>climb one card at a time</strong>.</div>
-<div class="card bots" style="left:96px;top:290px;width:330px;height:250px;text-align:center;padding:28px">
-  <div style="font-size:56px">🤖</div><div class="num" style="font-size:80px;line-height:1">300</div><p>bots</p></div>
-<div class="card jev" style="left:540px;top:310px;width:340px;height:210px;text-align:center;border-color:#08897C;padding:28px">
-  <div style="font-size:52px">🧭</div><h3 style="margin:6px 0 0">Jev</h3><p style="font-size:28px">routing layer</p></div>
-<svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0" data-layout-ignore>
-  <path class="a1" pathLength="1" d="M426 415 L540 415" stroke="#0E1626" stroke-width="6" fill="none" stroke-linecap="round"/>
-  <path class="a2" pathLength="1" d="M880 380 C940 380 940 340 1000 340" stroke="#0E1626" stroke-width="6" fill="none" stroke-linecap="round"/>
-  <path class="a3" pathLength="1" d="M880 450 C940 450 940 490 1000 490" stroke="#08897C" stroke-width="6" fill="none" stroke-linecap="round"/>
-</svg>
-<div class="card cloud" style="left:1000px;top:270px;width:824px;height:140px;padding:26px 32px">
-  <div class="mono gr" style="font-size:28px">☁️ CLOUD · REASONING</div><div style="font:800 40px Outfit,sans-serif;margin-top:8px">Claude for hard thinking</div></div>
-<div class="card local" style="left:1000px;top:430px;width:824px;height:140px;padding:26px 32px;border-color:#08897C">
-  <div class="mono tl" style="font-size:28px">🖥️ LOCAL · EVERYDAY WORK</div><div style="font:800 40px Outfit,sans-serif;margin-top:8px">The 6900 XT rig</div></div>
+<div class="h">What <strong>Jev</strong> needs, then <strong>one card at a time</strong>.</div>
+<div class="card n1" style="left:96px;top:300px;width:540px;height:270px;border-color:#08897C"><div style="font-size:56px">📏</div><h3 style="margin-top:10px">Judge the task</h3><p style="font-size:28px">How hard is it?</p></div>
+<div class="card n2" style="left:690px;top:300px;width:540px;height:270px;border-color:#08897C"><div style="font-size:56px">🔌</div><h3 style="margin-top:10px">Both connected</h3><p style="font-size:28px">Claude and the rig</p></div>
+<div class="card n3" style="left:1284px;top:300px;width:540px;height:270px;border-color:#08897C"><div style="font-size:56px">🧾</div><h3 style="margin-top:10px">Logs</h3><p style="font-size:28px">To check its choices</p></div>
 """ + _lad + """
 <div class="chip gate" style="left:96px;top:880px">🔒 Each step unlocked by 2 signed clients, or bots doing meaningful work</div>
-""", anims=[(".jev", "pop", "w:jev", None), (".bots", "pop", "w:hundred", None), (".a1", "draw", "w:hundred", .8),
-            (".cloud", "rise", "w:cloud", None), (".a2", "draw", "w:cloud", 1.0),
-            (".local", "rise", "w:local", None), (".a3", "draw", "w:local", 1.0),
+""", anims=[(".n1", "rise", "w:judge", None), (".n2", "rise", "w:connected", None), (".n3", "rise", "w:logs", None),
             (".g0", "pop", "w:one#2", None), (".gar0", "fade", "w:three#2", .4), (".g1", "pop", "w:three#2", None),
             (".gar1", "fade", "w:five", .4), (".g2", "pop", "w:five", None), (".gar2", "fade", "w:seven", .4), (".g3", "pop", "w:seven", None),
             (".gate", "rise", "w:unlocked", None)]))

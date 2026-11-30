@@ -1,6 +1,6 @@
 # 🎙️ FINAL SCRIPT: How Close Is Local AI to Claude? + My Local AI Plan
 
-**Version:** draft-v9 · **Runtime:** 04:56.5 · **Scenes:** 16 · **Narration:** 748 words · **Voice:** elevenlabs · George
+**Version:** draft-v10 · **Runtime:** 04:58.1 · **Scenes:** 17 · **Narration:** 755 words · **Voice:** elevenlabs · George
 
 **Based on:** “How Close Is Local AI To Claude?” by Locally (https://youtu.be/MXze8s-7C7M), condensed to ≤ 5 min plus the creator's own local AI plan. Style and process: [MASTER_SPEC.md](MASTER_SPEC.md) · sources: [SPEC.md](SPEC.md).
 
@@ -16,7 +16,7 @@ The honest answer is three gaps: coding, reasoning and speed. AI is raising the 
 
 Quick intro. I am Rifat Erdem Şahin, based in the UK. I have worked with IBM, Microsoft, Goldman Sachs, Accenture and Capgemini, and I help people build and fix agentic systems. Views are my own.
 
-First, the scoreboard. On the independent Artificial Analysis Intelligence Index, Claude Opus five point five scores fifty nine, and Haiku, the cheapest, scores thirty six. Coding is measured by the month Claude first reached each local model's SWE-bench score.
+First, the scoreboard. On the independent Artificial Analysis Intelligence Index, Claude Opus five point five scores fifty nine, and Haiku, the cheapest, scores thirty six. Coding is dated by when Claude first reached each score.
 
 Part one: the gap. A twelve gigabyte RTX thirty sixty, about four hundred and sixty dollars, handles free chat and small scripts. A sixteen gigabyte card at eight hundred dollars codes about twenty one months behind Claude.
 
@@ -24,21 +24,23 @@ The sweet spot is a used RTX thirty ninety with twenty four gigabytes. Running Q
 
 Part two: speed, where local already wins. The used thirty ninety writes about one hundred and two tokens a second, close to Opus at one hundred and ten. An RTX fifty ninety hits two hundred and seventy one, faster than any Claude model.
 
-Too many numbers? Remember one thing. Local AI is already fast, but not yet as smart. So can a hybrid make it smarter? That is my bet: Jev, my routing layer, sends the hard thinking to Claude and keeps the everyday work local.
+Too many numbers? Remember one thing. Local AI is already fast, but not yet as smart. So can a hybrid make it smarter? That is my bet.
+
+So what is Jev? Think of a traffic controller for my bots. Each task arrives, Jev checks how hard it is, and picks the road: my own rig for everyday work, Claude for the hard thinking. Without it, every task goes to Claude, and so does the bill.
 
 Part three: the budget. A one hundred and twenty eight gigabyte mini PC, about three and a half thousand dollars, reaches forty nine percent of Opus. A twenty two thousand dollar Mac Studio with five hundred and twelve gigabytes scores thirty three, below Haiku. The open model closest to Claude needs about one point four terabytes.
 
-So who buys what? A twelve gigabyte card for free chat. A used thirty ninety for daily coding. A dedicated one hundred and twenty eight gigabyte AI box, like an EVO-X2 or an NVIDIA Spark, for half of Claude's smarts. And a Claude plan for long agent jobs across a codebase.
+So who buys what? A twelve gigabyte card for free chat. A used thirty ninety for daily coding. A dedicated one hundred and twenty eight gigabyte box, like an EVO-X2 or an NVIDIA Spark, for half of Claude's smarts. And a Claude plan for long agent jobs.
 
-Part four: my plan. I already pay four hundred and fifty pounds a month for a storage unit, with free electricity for now. They could ask me to leave if the bill climbs, but I could do worse at that price. For starters, you need a motherboard: mine is a WRX80 board with a Threadripper Pro thirty nine ninety five WX. Then the graphics cards, starting with one Radeon sixty nine hundred XT.
+Part four: my plan. I pay four hundred and fifty pounds a month for a storage unit, with free electricity for now; if the bill climbs, they could ask me to leave. For starters, you need a motherboard: mine is a WRX80 with a Threadripper Pro thirty nine ninety five WX. Then graphics cards, starting with one Radeon sixty nine hundred XT.
 
-This machine runs around the clock, and I am building it for the long run, because agents are here to stay. So the real job is operations: heat, internet and workload are what I monitor, every day.
+This machine runs around the clock, built for the long run, because agents are here to stay. So the real job is operations: heat, internet and workload, every day.
 
 Four unknowns. Volume: three point three billion tokens on DeepInfra, mostly DeepSeek, for thirty five dollars, so the rig only breaks even near fifty six billion a month. Real AMD speed. How many models can run at once in one hundred and twelve gigabytes, and does that make sense? And will clients pay for bots enough to cover storage and hardware?
 
-So here is what needs to happen. Jev routes each of my three hundred bots, cloud or local. Cards come one step at a time: one, three, five, then seven, each unlocked by two signed clients, or bots doing meaningful work.
+Jev needs three things: a way to judge how hard a task is, Claude and the rig both connected, and logs to check its choices. Then cards come one step at a time: one, three, five, seven, each unlocked by two signed clients, or bots doing meaningful work.
 
-One: local AI codes like Claude did about eighteen months ago. Two: it is faster. Three: smarter models need more memory, and memory costs money. Four: I accept the unknowns, and build in small steps as models and cards change. Build with it, and learn to fix it. Would you run AI on premise, or at home? Tell me in the comments.
+One: local AI codes like Claude did about eighteen months ago. Two: it is faster. Three: smarter models need more memory, and memory costs money. Four: I accept the unknowns and build in small steps. Build with it, and learn to fix it. Would you run AI on premise, or at home? Tell me in the comments.
 
 If you want to build and fix AI systems with us, join Delivery Pilot on Skool, free for students. The link is in the description. See you in the cockpit.
 
@@ -56,7 +58,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** A used graphics card now runs a coding model that matches Claude from eighteen months ago. But a twenty two thousand dollar Mac still scores below Claude's cheapest model. I am running these numbers to decide which of my three hundred bots can move off Claude onto my own rig.
 
 ### 02 · Reframe: three gaps, one plan
-`00:17.1 → 00:31.3` · 13.8 s voice · 43 words · dark scene
+`00:16.9 → 00:31.0` · 13.8 s voice · 43 words · dark scene
 
 **On screen:** THE HONEST ANSWER · *Not one number. Three gaps.*
 
@@ -65,7 +67,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** The honest answer is three gaps: coding, reasoning and speed. AI is raising the bar for all of us, so we need to build with it and learn to fix it. Four parts: the gap, the speed, the budget, and my own plan.
 
 ### 03 · Quick intro
-`00:32.3 → 00:47.0` · 14.3 s voice · 35 words · light scene
+`00:31.8 → 00:46.5` · 14.3 s voice · 35 words · light scene
 
 **On screen:** QUICK INTRO · *Hi, I'm Rifat 👋*
 
@@ -74,16 +76,16 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** Quick intro. I am Rifat Erdem Şahin, based in the UK. I have worked with IBM, Microsoft, Goldman Sachs, Accenture and Capgemini, and I help people build and fix agentic systems. Views are my own.
 
 ### 04 · The Claude scoreboard
-`00:48.0 → 01:05.8` · 17.4 s voice · 39 words · light scene
+`00:47.3 → 01:02.7` · 15.0 s voice · 35 words · light scene
 
 **On screen:** ARTIFICIAL ANALYSIS INTELLIGENCE INDEX v5 · *The scoreboard: Opus 59, Haiku 36. 📊*
 
 **Visual:** Paper. Horizontal bars on the Artificial Analysis Intelligence Index v5: Opus 5.5 59, Haiku 5.5 36. Chip: coding = SWE-bench month match.
 
-**Narrator:** First, the scoreboard. On the independent Artificial Analysis Intelligence Index, Claude Opus five point five scores fifty nine, and Haiku, the cheapest, scores thirty six. Coding is measured by the month Claude first reached each local model's SWE-bench score.
+**Narrator:** First, the scoreboard. On the independent Artificial Analysis Intelligence Index, Claude Opus five point five scores fifty nine, and Haiku, the cheapest, scores thirty six. Coding is dated by when Claude first reached each score.
 
 ### 05 · Gap: the cheap cards
-`01:06.8 → 01:22.3` · 15.1 s voice · 37 words · light scene
+`01:03.4 → 01:18.9` · 15.1 s voice · 37 words · light scene
 
 **On screen:** ENTRY CARDS · US STREET PRICES, NOV 2026 · *PART 1The gap 📏*
 
@@ -92,7 +94,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** Part one: the gap. A twelve gigabyte RTX thirty sixty, about four hundred and sixty dollars, handles free chat and small scripts. A sixteen gigabyte card at eight hundred dollars codes about twenty one months behind Claude.
 
 ### 06 · Gap: the used RTX 3090
-`01:23.3 → 01:41.6` · 18.0 s voice · 47 words · light scene
+`01:19.6 → 01:38.0` · 18.0 s voice · 47 words · light scene
 
 **On screen:** SWE-BENCH VERIFIED · *A used 3090 just passes Claude Sonnet 4.*
 
@@ -101,7 +103,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** The sweet spot is a used RTX thirty ninety with twenty four gigabytes. Running Qwen three point six, it scores seventy three point four on SWE-bench, just past Claude Sonnet four from May twenty twenty five. But on reasoning, it reaches only about a third of Opus.
 
 ### 07 · Speed: local already wins
-`01:42.6 → 01:59.1` · 16.0 s voice · 43 words · dark scene
+`01:38.8 → 01:55.2` · 16.0 s voice · 43 words · dark scene
 
 **On screen:** TOKENS PER SECOND · *RTX 5090 · local*
 
@@ -110,16 +112,25 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** Part two: speed, where local already wins. The used thirty ninety writes about one hundred and two tokens a second, close to Opus at one hundred and ten. An RTX fifty ninety hits two hundred and seventy one, faster than any Claude model.
 
 ### 08 · Pattern interrupt: fast, not smart, so go hybrid
-`02:00.0 → 02:15.8` · 15.4 s voice · 43 words · dark scene
+`01:55.9 → 02:05.7` · 9.3 s voice · 27 words · dark scene
 
 **On screen:** TOO MANY NUMBERS? · *Remember one thing.*
 
-**Visual:** Dark. 'Local is fast. Not yet smart.' then '= hybrid?': 🧭 Jev sends hard thinking → ☁️ Claude, everyday work → 🖥️ local.
+**Visual:** Dark. 'Remember one thing': ⚡ Local is fast, 🧠 not yet smart. 'Can a hybrid make it smarter?' + chip: my bet → a hybrid, routed by Jev.
 
-**Narrator:** Too many numbers? Remember one thing. Local AI is already fast, but not yet as smart. So can a hybrid make it smarter? That is my bet: Jev, my routing layer, sends the hard thinking to Claude and keeps the everyday work local.
+**Narrator:** Too many numbers? Remember one thing. Local AI is already fast, but not yet as smart. So can a hybrid make it smarter? That is my bet.
 
-### 09 · Budget: 128GB vs 512GB
-`02:16.8 → 02:38.6` · 21.4 s voice · 56 words · light scene
+### 09 · What is Jev? A traffic controller
+`02:06.4 → 02:22.9` · 16.1 s voice · 48 words · light scene
+
+**On screen:** WHAT IS JEV? · *Jev is a traffic controller for my bots. 🚦*
+
+**Visual:** Paper. Router diagram in plain words: 🤖 bot task → 🧭 Jev ('how hard is it?') → 🖥️ my rig (everyday work) or ☁️ Claude (hard thinking). Orange card: without Jev, every task → Claude → the bill 💸.
+
+**Narrator:** So what is Jev? Think of a traffic controller for my bots. Each task arrives, Jev checks how hard it is, and picks the road: my own rig for everyday work, Claude for the hard thinking. Without it, every task goes to Claude, and so does the bill.
+
+### 10 · Budget: 128GB vs 512GB
+`02:23.7 → 02:45.5` · 21.4 s voice · 56 words · light scene
 
 **On screen:** % OF OPUS 5.5 ON THE INDEX · *PART 3The budget 💷*
 
@@ -127,35 +138,35 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 
 **Narrator:** Part three: the budget. A one hundred and twenty eight gigabyte mini PC, about three and a half thousand dollars, reaches forty nine percent of Opus. A twenty two thousand dollar Mac Studio with five hundred and twelve gigabytes scores thirty three, below Haiku. The open model closest to Claude needs about one point four terabytes.
 
-### 10 · Who should buy what
-`02:39.6 → 02:58.7` · 18.7 s voice · 51 words · light scene
+### 11 · Who should buy what
+`02:46.2 → 03:04.6` · 18.0 s voice · 47 words · light scene
 
 **On screen:** THE BUYER'S GUIDE · *Who should buy what? 🛒*
 
 **Visual:** Paper. Four rows: 3060 → free chat · used 3090 → daily coding · dedicated 128GB AI box (EVO-X2 / NVIDIA Spark) → half of Claude · Claude plan → long agent jobs.
 
-**Narrator:** So who buys what? A twelve gigabyte card for free chat. A used thirty ninety for daily coding. A dedicated one hundred and twenty eight gigabyte AI box, like an EVO-X2 or an NVIDIA Spark, for half of Claude's smarts. And a Claude plan for long agent jobs across a codebase.
+**Narrator:** So who buys what? A twelve gigabyte card for free chat. A used thirty ninety for daily coding. A dedicated one hundred and twenty eight gigabyte box, like an EVO-X2 or an NVIDIA Spark, for half of Claude's smarts. And a Claude plan for long agent jobs.
 
-### 11 · My plan: the rig is already running
-`02:59.7 → 03:25.6` · 25.5 s voice · 73 words · dark scene
+### 12 · My plan: the rig is already running
+`03:05.3 → 03:29.0` · 23.3 s voice · 62 words · dark scene
 
 **On screen:** ALREADY RUNNING · *PART 4My local AI plan 🖥️*
 
 **Visual:** Dark over the real rig photo. Left: WRX80 motherboard graphic installs (slides into place). Right: 7 GPU slots, the first lit (6900 XT), over the stats: £450/mo · £0 power (for now ⚠️) · 3995WX on WRX80 · 1× 6900 XT → goal 7 cards / 112GB.
 
-**Narrator:** Part four: my plan. I already pay four hundred and fifty pounds a month for a storage unit, with free electricity for now. They could ask me to leave if the bill climbs, but I could do worse at that price. For starters, you need a motherboard: mine is a WRX80 board with a Threadripper Pro thirty nine ninety five WX. Then the graphics cards, starting with one Radeon sixty nine hundred XT.
+**Narrator:** Part four: my plan. I pay four hundred and fifty pounds a month for a storage unit, with free electricity for now; if the bill climbs, they could ask me to leave. For starters, you need a motherboard: mine is a WRX80 with a Threadripper Pro thirty nine ninety five WX. Then graphics cards, starting with one Radeon sixty nine hundred XT.
 
-### 12 · Running 24/7: the operation
-`03:26.6 → 03:38.7` · 11.7 s voice · 37 words · light scene
+### 13 · Running 24/7: the operation
+`03:29.8 → 03:40.1` · 9.9 s voice · 29 words · light scene
 
 **On screen:** 24/7 OPERATIONS · *Agents are here to stay: run it like ops.*
 
 **Visual:** Paper. Big 24/7. Three monitor cards: 🔥 Heat · 🌐 Internet · ⚙️ Workload. Chip: built for the long run, agents are here to stay.
 
-**Narrator:** This machine runs around the clock, and I am building it for the long run, because agents are here to stay. So the real job is operations: heat, internet and workload are what I monitor, every day.
+**Narrator:** This machine runs around the clock, built for the long run, because agents are here to stay. So the real job is operations: heat, internet and workload, every day.
 
-### 13 · My unknowns
-`03:39.7 → 04:02.3` · 22.2 s voice · 61 words · light scene
+### 14 · My unknowns
+`03:40.8 → 04:03.4` · 22.2 s voice · 61 words · light scene
 
 **On screen:** FOUR UNKNOWNS · *What I don't know yet. ❓*
 
@@ -163,26 +174,26 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 
 **Narrator:** Four unknowns. Volume: three point three billion tokens on DeepInfra, mostly DeepSeek, for thirty five dollars, so the rig only breaks even near fifty six billion a month. Real AMD speed. How many models can run at once in one hundred and twelve gigabytes, and does that make sense? And will clients pay for bots enough to cover storage and hardware?
 
-### 14 · What needs to happen: go hybrid
-`04:03.3 → 04:18.3` · 14.6 s voice · 41 words · light scene
+### 15 · What needs to happen: go hybrid
+`04:04.2 → 04:23.0` · 18.4 s voice · 48 words · light scene
 
-**On screen:** WHAT NEEDS TO HAPPEN · *Jev routes, then I climb one card at a time.*
+**On screen:** WHAT NEEDS TO HAPPEN · *What Jev needs, then one card at a time.*
 
-**Visual:** Paper. Router: 300 bots → Jev → ☁️ cloud | 🖥️ local. Card ladder 1 GPU (16GB, now) → 3 (48GB+) → 5 (80GB+) → 7 (112GB+), each rung unlocked by 2 signed clients or bots doing meaningful work.
+**Visual:** Paper. 'What Jev needs' trio: 📏 judge how hard a task is · 🔌 Claude + rig connected · 🧾 logs to check its choices. Then the card ladder 1 → 3 → 5 → 7 GPUs and the unlock chip.
 
-**Narrator:** So here is what needs to happen. Jev routes each of my three hundred bots, cloud or local. Cards come one step at a time: one, three, five, then seven, each unlocked by two signed clients, or bots doing meaningful work.
+**Narrator:** Jev needs three things: a way to judge how hard a task is, Claude and the rig both connected, and logs to check its choices. Then cards come one step at a time: one, three, five, seven, each unlocked by two signed clients, or bots doing meaningful work.
 
-### 15 · Recap + question
-`04:19.3 → 04:41.9` · 22.2 s voice · 62 words · light scene
+### 16 · Recap + question
+`04:23.7 → 04:45.1` · 21.0 s voice · 57 words · light scene
 
 **On screen:** RECAP · *The recap, in plain words 🧭*
 
 **Visual:** Centred recap in plain words: 1 codes like Claude did ~18 months ago · 2 already faster · 3 smarter = more memory = more money · 4 accept the unknowns, build in small steps. Question: on premise or at home?
 
-**Narrator:** One: local AI codes like Claude did about eighteen months ago. Two: it is faster. Three: smarter models need more memory, and memory costs money. Four: I accept the unknowns, and build in small steps as models and cards change. Build with it, and learn to fix it. Would you run AI on premise, or at home? Tell me in the comments.
+**Narrator:** One: local AI codes like Claude did about eighteen months ago. Two: it is faster. Three: smarter models need more memory, and memory costs money. Four: I accept the unknowns and build in small steps. Build with it, and learn to fix it. Would you run AI on premise, or at home? Tell me in the comments.
 
-### 16 · CTA: Delivery Pilot on Skool
-`04:42.9 → 04:52.5` · 9.1 s voice · 30 words · dark scene
+### 17 · CTA: Delivery Pilot on Skool
+`04:45.9 → 04:55.4` · 9.1 s voice · 30 words · dark scene
 
 **On screen:**  · **
 

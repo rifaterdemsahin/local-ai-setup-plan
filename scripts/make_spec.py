@@ -26,6 +26,8 @@ tpl.write_text("$toc$")
 master, mtoc = render(root / "MASTER_SPEC.md", "m-")
 video, vtoc = render(root / "SPEC.md", "v-")
 
+# HyperFrames treats any .html containing the composition attribute as a second root: escape the hyphen (renders the same).
+master, video = (x.replace("data-composition-id", "data&#45;composition&#45;id") for x in (master, video))
 page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>📐 Spec · {E(TITLE)}</title>

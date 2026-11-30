@@ -14,6 +14,7 @@ Style and process: [MASTER_SPEC.md](MASTER_SPEC.md) (copied from [work-and-meani
 | draft-v7 | 2026-11-30 | 4:52 | Stage 3 paid build ($1.24 of the $3 cap): ElevenLabs George voice on all 16 scenes with exact word timings (cues now land on the spoken word |
 | draft-v8 | 2026-11-30 | 4:52 | Polish round on draft-v7 (9 notes), $0.03: only s14 re-voiced; music refit free |
 | draft-v9 | 2026-11-30 | 4:56 | draft-v8 notes (3): s11 says and shows you need a motherboard first: WRX80 board installs on the left, 7 GPU slots on the right (1 lit = 690 |
+| draft-v10 | 2026-11-30 | 4:58 | 3 notes: badges into the s03 intro, new s08b 'What is Jev?', s13 what Jev needs; 600+ repos; trims + GAP 0.75 s to stay under 5:00 ($0.19) |
 
 ## 1. Source
 
