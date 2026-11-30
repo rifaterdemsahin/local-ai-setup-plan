@@ -2304,9 +2304,9 @@ one (§2 rule 7)</td>
 <tr>
 <td>🏷️ Metadata</td>
 <td><code>make_youtube_meta.py</code></td>
-<td><code>youtube.json</code>: title, description with <strong>chapters
-from <code>scenes.json</code></strong>, intro, "views are my own", CTA
-link, sources, CC credits, AI disclosure, tags</td>
+<td><code>youtube.json</code>: title + the description below (§18.1) +
+tags. Re-run and <code>update &lt;id&gt; --go</code> after every change
+to scenes or versions</td>
 </tr>
 <tr>
 <td>🔐 One-time auth (<strong>creator</strong> clicks consent)</td>
@@ -2372,6 +2372,63 @@ started, pinned comment posted</td>
 </tr>
 </tbody>
 </table>
+<h3
+id="m-181-memo-the-description-required-blocks-in-this-order-creators-rule-2026-11-30">18.1
+📝 The description: required blocks, in this order (creator's rule,
+2026-11-30)</h3>
+<p>Every upload's description carries all of these;
+<code>make_youtube_meta.py</code> builds them, and
+<code>/sanity.html</code> should find each heading.</p>
+<ol type="1">
+<li><strong>Hook paragraph</strong> (2–3 sentences: the question, the
+answer in one line, what's in it for the viewer) + the <strong>core
+message</strong> line.</li>
+<li><strong>👋 Intro</strong>: name, UK base, employers, mission, "Views
+are my own."</li>
+<li><strong>🧑‍✈️ Links</strong>: 👉 Delivery Pilot on Skool (free for
+students) first, then the video's own pages.</li>
+<li><strong>💬 The comment question</strong> (same as the recap
+scene).</li>
+<li><strong>⏱️ Chapters</strong> from <code>scenes.json</code> (first at
+0:00, each ≥ 10 s; a new scene gets its own chapter).</li>
+<li><strong>📚 Sources</strong> headed <em>"(figures as published by the
+source, <month year>)"</em>: the source video first, then its workings
+page, then one bullet per primary source as
+<code>• &lt;publisher&gt;: &lt;what&gt; (&lt;the figure used&gt;): &lt;url&gt;</code>,
+then one plain line on the creator's own figures and what they leave
+out.</li>
+<li><strong>🎬 Credit</strong>: "commentary on and a condensed,
+re-voiced analysis of “<title>” by <channel> (<url>). No footage or
+audio from the original is used."</li>
+<li><strong>🖼️ Image credits</strong> <em>(modified: restyled with
+FLUX.2-klein)</em>: author + licence for every Commons/CC image, "via
+Wikimedia Commons"; say which photos are the creator's own.</li>
+<li><strong>🤖 Made with AI</strong>: every AI-generated element by tool
+(voice, music, motion, stills, Canva illustrations) and what is built by
+hand (charts and animations in HyperFrames).</li>
+<li><strong>🔁 Version</strong>:
+<code>🔁 Version: draft-vN, the Nth iteration (&lt;date&gt;, &lt;runtime&gt;). What changed in every version: &lt;site&gt;/script.html</code>,
+read from <code>versions.json</code> <code>current</code>, so the public
+description always says which iteration viewers are watching.</li>
+</ol>
+<p>Example (local-ai-vs-claude, draft-v10):</p>
+<pre class="text"><code>📚 Sources (figures as published by the source, November 2026)
+• Source video: How Close Is Local AI To Claude? by Locally: https://www.youtube.com/watch?v=MXze8s-7C7M
+• Locally: sources and workings: https://locallyexplains.site/how-far-behind-claude-is-local-ai/
+• Artificial Analysis Intelligence Index leaderboard: https://artificialanalysis.ai/leaderboards/models
+• Qwen3.6-35B-A3B model card (SWE-bench Verified 73.4): https://huggingface.co/Qwen/Qwen3.6-35B-A3B
+• Anthropic: Claude 4 (Sonnet 4, SWE-bench Verified 72.7%): https://www.anthropic.com/news/claude-4
+• Kimi K3 model card (2.8T parameters): https://huggingface.co/moonshotai/Kimi-K3
+• MacRumors: Mac Studio M5 Ultra 512GB: https://macrumors.com/2026/10/28/mac-studio-m5-ultra-512gb-ram/
+My DeepInfra figures are my current bot usage (mostly DeepSeek V4.1 Flash 1017); Claude and Gemini plans are not included.
+
+🎬 Credit: commentary on and a condensed, re-voiced analysis of “How Close Is Local AI To Claude?” by Locally (https://www.youtube.com/watch?v=MXze8s-7C7M). No footage or audio from the original is used.
+
+🖼️ Image credits (modified: restyled with FLUX.2-klein): GPU photo by PantheraLeo1359531, CC BY 4.0; Mac Studio by KKPCW, CC BY-SA 4.0; mini PC by Nemo bis, CC BY-SA 3.0, all via Wikimedia Commons. The rig photo is my own.
+
+🤖 Made with AI: narration voice (ElevenLabs), background music (CassetteAI), the hook and rig motion (Nano Banana 2 + Kling) and concept illustrations (Canva AI) are AI-generated. Charts and animations are built in HyperFrames.
+
+🔁 Version: draft-v10, the 10th iteration (30 Nov 2026, 4:58). What changed in every version: https://rifaterdemsahin.github.io/local-ai-setup-plan/video/script.html</code></pre>
 <p><strong>Studio browser rules:</strong> read-only by default.
 Expanding a section can make Studio mark the form changed: never press
 Save for that; press <strong>Undo changes</strong>. "Start a new
@@ -2657,6 +2714,10 @@ containing the composition attribute counts as a second root.
 <li><strong>Release slots:</strong> the creator's rule is now <em>latest
 public or scheduled video + 2 days</em>, always appended (§18).</li>
 </ul></li>
+<li><strong>Description blocks are a rule</strong> (§18.1), and the
+description now names its iteration (🔁 Version line from
+<code>versions.json</code>), updated on the scheduled video without
+touching <code>publishAt</code>.</li>
 <li><strong>draft-v10 → release:</strong> the creator watched it on TV
 and approved it; scheduled for <strong>Fri 5 Dec 2026 19:00 UK</strong>
 (Tony Robbins video 3 Dec 19:00 + 2 days) with the new

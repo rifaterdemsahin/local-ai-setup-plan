@@ -608,7 +608,7 @@ Also published (linked from the pages, not the menu): `/renders/draft-vN.mp4` (a
 | 💬 Captions (free) | `make_captions.py` | `captions/en.srt` |
 | 🖼️ Thumbnail (free) | `thumbnail.html` (1280×720, headline over a keyframe already paid for) → headless Chrome `--screenshot=renders/thumb.png` | no new spend; no faces of real people |
 | 📅 Release slot (read-only) | `publish_youtube.py recent` | **latest public or scheduled `publishAt` + 2 days**, UK evening (19:00–23:00); always append after the last one (§2 rule 7) |
-| 🏷️ Metadata | `make_youtube_meta.py` | `youtube.json`: title, description with **chapters from `scenes.json`**, intro, "views are my own", CTA link, sources, CC credits, AI disclosure, tags |
+| 🏷️ Metadata | `make_youtube_meta.py` | `youtube.json`: title + the description below (§18.1) + tags. Re-run and `update <id> --go` after every change to scenes or versions |
 | 🔐 One-time auth (**creator** clicks consent) | `uv run --with google-auth-oauthlib python3 scripts/youtube_auth.py` | stored as `youtube-token-<channel>` **only if the channel title matches** |
 | ✔️ Check / dry run | `publish_youtube.py check` · `publish_youtube.py upload` | channel mismatch = exit 1; dry run prints what would be sent |
 | 📅 Schedule an uploaded video (creator's say-so) | `publish_youtube.py update <id> --go --publish-at 2026-12-05T19:00:00Z` | private videos only; YouTube flips it public at that time |
@@ -618,6 +618,43 @@ Also published (linked from the pages, not the menu): `/renders/draft-vN.mp4` (a
 | 🅰️🅱️ A/B kit (free) | `thumbnail.html?v=A|B|C` → `renders/ab/thumb-{A,B,C}.jpg` + 3 titles in `perf/ab.json`, shown on `/pipeline.html#ab` | Test & Compare is started **in Studio** |
 | 🅰️🅱️ A/B check | read-only look at Studio → `perf/ab_check.json` → `check_ab.py` | writes `perf/pipeline_status.json`; "Ineligible: not public" is normal for a scheduled video |
 | 🌍 Go public (**creator**) | Studio | after sources and links are final, synthetic content ticked, A/B started, pinned comment posted |
+
+### 18.1 📝 The description: required blocks, in this order (creator's rule, 2026-11-30)
+
+Every upload's description carries all of these; `make_youtube_meta.py` builds them, and `/sanity.html` should find each heading.
+
+1. **Hook paragraph** (2–3 sentences: the question, the answer in one line, what's in it for the viewer) + the **core message** line.
+2. **👋 Intro**: name, UK base, employers, mission, "Views are my own."
+3. **🧑‍✈️ Links**: 👉 Delivery Pilot on Skool (free for students) first, then the video's own pages.
+4. **💬 The comment question** (same as the recap scene).
+5. **⏱️ Chapters** from `scenes.json` (first at 0:00, each ≥ 10 s; a new scene gets its own chapter).
+6. **📚 Sources** headed *"(figures as published by the source, <month year>)"*: the source video first, then its workings page, then one bullet per primary source as `• <publisher>: <what> (<the figure used>): <url>`, then one plain line on the creator's own figures and what they leave out.
+7. **🎬 Credit**: "commentary on and a condensed, re-voiced analysis of “<title>” by <channel> (<url>). No footage or audio from the original is used."
+8. **🖼️ Image credits** *(modified: restyled with FLUX.2-klein)*: author + licence for every Commons/CC image, "via Wikimedia Commons"; say which photos are the creator's own.
+9. **🤖 Made with AI**: every AI-generated element by tool (voice, music, motion, stills, Canva illustrations) and what is built by hand (charts and animations in HyperFrames).
+10. **🔁 Version**: `🔁 Version: draft-vN, the Nth iteration (<date>, <runtime>). What changed in every version: <site>/script.html`, read from `versions.json` `current`, so the public description always says which iteration viewers are watching.
+
+Example (local-ai-vs-claude, draft-v10):
+
+```text
+📚 Sources (figures as published by the source, November 2026)
+• Source video: How Close Is Local AI To Claude? by Locally: https://www.youtube.com/watch?v=MXze8s-7C7M
+• Locally: sources and workings: https://locallyexplains.site/how-far-behind-claude-is-local-ai/
+• Artificial Analysis Intelligence Index leaderboard: https://artificialanalysis.ai/leaderboards/models
+• Qwen3.6-35B-A3B model card (SWE-bench Verified 73.4): https://huggingface.co/Qwen/Qwen3.6-35B-A3B
+• Anthropic: Claude 4 (Sonnet 4, SWE-bench Verified 72.7%): https://www.anthropic.com/news/claude-4
+• Kimi K3 model card (2.8T parameters): https://huggingface.co/moonshotai/Kimi-K3
+• MacRumors: Mac Studio M5 Ultra 512GB: https://macrumors.com/2026/10/28/mac-studio-m5-ultra-512gb-ram/
+My DeepInfra figures are my current bot usage (mostly DeepSeek V4.1 Flash 1017); Claude and Gemini plans are not included.
+
+🎬 Credit: commentary on and a condensed, re-voiced analysis of “How Close Is Local AI To Claude?” by Locally (https://www.youtube.com/watch?v=MXze8s-7C7M). No footage or audio from the original is used.
+
+🖼️ Image credits (modified: restyled with FLUX.2-klein): GPU photo by PantheraLeo1359531, CC BY 4.0; Mac Studio by KKPCW, CC BY-SA 4.0; mini PC by Nemo bis, CC BY-SA 3.0, all via Wikimedia Commons. The rig photo is my own.
+
+🤖 Made with AI: narration voice (ElevenLabs), background music (CassetteAI), the hook and rig motion (Nano Banana 2 + Kling) and concept illustrations (Canva AI) are AI-generated. Charts and animations are built in HyperFrames.
+
+🔁 Version: draft-v10, the 10th iteration (30 Nov 2026, 4:58). What changed in every version: https://rifaterdemsahin.github.io/local-ai-setup-plan/video/script.html
+```
 
 **Studio browser rules:** read-only by default. Expanding a section can make Studio mark the form changed: never press Save for that; press **Undo changes**. "Start a new experiment? This deletes your current experiment" is destructive: **Cancel** and ask the creator. When the agent sets up the A/B test (creator's go-ahead): Details → *A/B testing* → Continue → **Title and thumbnail** → slot 1 = current → type titles 2 and 3 → attach `thumb-B.jpg` / `thumb-C.jpg` to the hidden file inputs (never click them) → **Set test** → **Save** → reload and verify → `check_ab.py` reports no issues.
 
@@ -719,4 +756,5 @@ Lessons from videos built on this kit. Each entry says whether the generator alr
   - **Class-name collision again:** the new `.pbtn` playback buttons matched the stage modal's copy-prompt buttons. Prefix new UI classes (`.jklbtn`).
   - **`spec.html` broke `hyperframes check`:** any `.html` containing the composition attribute counts as a second root. `make_spec.py` escapes the hyphen (`data&#45;composition&#45;id`).
   - **Release slots:** the creator's rule is now *latest public or scheduled video + 2 days*, always appended (§18).
+- **Description blocks are a rule** (§18.1), and the description now names its iteration (🔁 Version line from `versions.json`), updated on the scheduled video without touching `publishAt`.
 - **draft-v10 → release:** the creator watched it on TV and approved it; scheduled for **Fri 5 Dec 2026 19:00 UK** (Tony Robbins video 3 Dec 19:00 + 2 days) with the new `update --publish-at`. New 🚀 Release checklist page (`/release.html`). The API lists two English caption tracks after replacing uploads: the creator keeps one.
