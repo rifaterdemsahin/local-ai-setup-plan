@@ -1,6 +1,6 @@
 {
- "current": "draft-v6",
- "stage": 1,
+ "current": "draft-v7",
+ "stage": 3,
  "stages": [
   {
    "n": 1,
@@ -52,6 +52,22 @@
   }
  ],
  "versions": [
+  {
+   "id": "draft-v7",
+   "date": "2026-11-30",
+   "runtime": "4:52",
+   "mp4": "renders/draft-v7.mp4",
+   "scenes": "renders/draft-v7.scenes.json",
+   "vo": "renders/draft-v7.vo.json",
+   "changes": [
+    "Stage 3 paid build ($1.24 of the $3 cap): ElevenLabs George voice on all 16 scenes with exact word timings (cues now land on the spoken word)",
+    "One CassetteAI music bed under the voice, looped to the edit",
+    "s01 hook: nano-banana-2 still (used GPU on a dark desk) → 5 s Kling push-in with the fans starting, extended free to the scene",
+    "s11: Kling motion from the creator's own rig photo (replaces the Ken Burns zoom)",
+    "s15 CTA: cockpit-at-dusk clip reused from november-2026-last-video (free)",
+    "captions/en.srt from the ElevenLabs word timings"
+   ]
+  },
   {
    "id": "draft-v6",
    "date": "2026-11-30",

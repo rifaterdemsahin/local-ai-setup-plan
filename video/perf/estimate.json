@@ -1,0 +1,31 @@
+{
+ "cap": 3.0,
+ "prices_checked": "2026-11-30",
+ "steps": [
+  [
+   "ElevenLabs voice (16 scenes, 4037 chars \u00d7 $0.10/1k)",
+   0.4
+  ],
+  [
+   "CassetteAI music, one 180 s track (3 min \u00d7 $0.02)",
+   0.06
+  ],
+  [
+   "nano-banana-2 still: s01 hook (1 \u00d7 $0.08)",
+   0.08
+  ],
+  [
+   "Kling v2.5 turbo pro: s01 + s11, 2 \u00d7 5 s \u00d7 $0.07",
+   0.7
+  ],
+  [
+   "s15 CTA cockpit clip: reused from november-2026-last-video",
+   0.0
+  ],
+  [
+   "Extend clips to scene length (free), captions (free)",
+   0.0
+  ]
+ ],
+ "total": 1.24
+}

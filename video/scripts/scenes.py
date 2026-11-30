@@ -14,19 +14,20 @@ def rule_banner(n, title):
 S = []
 
 # 01 ── HOOK (dark) ────────────────────────────────────────────────────────────
-S.append(dict(id="s01", dark=True, rule=0, kick="LOCAL AI vs CLAUDE · NOV 2026", html="""
+S.append(dict(id="s01", dark=True, rule=0, kick="LOCAL AI vs CLAUDE · NOV 2026", media={"kind": "bg"}, html="""
+<div class="bgshade" style="background:linear-gradient(180deg,rgba(10,16,32,.9) 0%,rgba(10,16,32,.62) 42%,rgba(10,16,32,.78) 100%)"></div>
 <div class="h">Local AI is <strong>18 months</strong> behind Claude on coding.</div>
-<div class="card q1" style="left:96px;top:360px;width:820px;height:470px;border-color:#0BB5A4;background:rgba(255,255,255,.05)">
+<div class="card q1" style="left:96px;top:360px;width:820px;height:470px;border-color:#0BB5A4;background:rgba(10,16,32,.9);box-shadow:0 24px 60px rgba(0,0,0,.55)">
   <div class="mono tl" style="font-size:28px">🎮 USED RTX 3090 · 24GB</div>
   <div class="num tl c1" style="font-size:150px;margin-top:24px;line-height:1">18</div>
   <p style="font-size:32px;margin-top:20px;color:#EAF2F5">months behind: codes like Claude did in May 2025.</p>
 </div>
-<div class="card q2" style="left:1004px;top:360px;width:820px;height:470px;border-color:#E5470E;background:rgba(255,255,255,.05)">
+<div class="card q2" style="left:1004px;top:360px;width:820px;height:470px;border-color:#E5470E;background:rgba(10,16,32,.9);box-shadow:0 24px 60px rgba(0,0,0,.55)">
   <div class="mono" style="font-size:28px;color:#E5470E">🍎 MAC STUDIO · 512GB</div>
   <div class="num c2" style="font-size:150px;margin-top:24px;line-height:1;color:#E5470E">$22,299</div>
   <p style="font-size:32px;margin-top:20px;color:#EAF2F5">still scores below Claude's cheapest model.</p>
 </div>
-<div class="chip bots" style="left:96px;top:880px">🤖 Live R&amp;D: which of my 300 bots can move off Claude onto my own rig?</div>
+<div class="chip bots" style="left:96px;top:880px;background:rgba(10,16,32,.9);color:#EAF2F5;border-color:rgba(234,242,245,.5)">🤖 Live R&amp;D: which of my 300 bots can move off Claude onto my own rig?</div>
 """, anims=[(".q1", "rise", "w:used", None), (".c1", "count", "w:eighteen", [18, "", "", 0]),
             (".q2", "rise", "w:twenty", None), (".c2", "count", "w:mac", [22299, "$", "", 0]), (".bots", "rise", "w:decide", None)]))
 
@@ -252,7 +253,8 @@ S.append(dict(id="s14", dark=False, rule=5, kick="RECAP", html="""
             (".r4", "rise", "w:small", None), (".q", "fade", "w:home", .8)]))
 
 # 15 ── CTA (dark, centred) ──────────────────────────────────────────────────
-S.append(dict(id="s15", dark=True, rule=0, kick="", html="""
+S.append(dict(id="s15", dark=True, rule=0, kick="", media={"kind": "bg"}, html="""
+<div class="bgshade light"></div>
 <div class="cta c-cta">
   <div class="cta-kicker mono">🎓 DELIVERY PILOT ON SKOOL</div>
   <div class="cta-title">Build &amp; fix AI</div>

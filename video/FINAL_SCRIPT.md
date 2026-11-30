@@ -1,6 +1,6 @@
 # 🎙️ FINAL SCRIPT: How Close Is Local AI to Claude? + My Local AI Plan
 
-**Version:** draft-v6 · **Runtime:** 04:54.5 · **Scenes:** 16 · **Narration:** 731 words · **Voice:** kokoro · bm_george
+**Version:** draft-v7 · **Runtime:** 04:51.9 · **Scenes:** 16 · **Narration:** 731 words · **Voice:** elevenlabs · George
 
 **Based on:** “How Close Is Local AI To Claude?” by Locally (https://youtu.be/MXze8s-7C7M), condensed to ≤ 5 min plus the creator's own local AI plan. Style and process: [MASTER_SPEC.md](MASTER_SPEC.md) · sources: [SPEC.md](SPEC.md).
 
@@ -47,7 +47,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 ## Shooting script (scene by scene)
 
 ### 01 · Hook: 18 months behind
-`00:00.0 → 00:18.0` · 17.6 s voice · 50 words · dark scene
+`00:00.0 → 00:16.1` · 15.7 s voice · 50 words · dark scene
 
 **On screen:** LOCAL AI vs CLAUDE · NOV 2026 · *Local AI is 18 months behind Claude on coding.*
 
@@ -56,7 +56,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** A used graphics card now runs a coding model that matches Claude from eighteen months ago. But a twenty two thousand dollar Mac still scores below Claude's cheapest model. I am running these numbers to decide which of my three hundred bots can move off Claude onto my own rig.
 
 ### 02 · Reframe: three gaps, one plan
-`00:19.0 → 00:33.1` · 13.7 s voice · 43 words · dark scene
+`00:17.1 → 00:31.3` · 13.8 s voice · 43 words · dark scene
 
 **On screen:** THE HONEST ANSWER · *Not one number. Three gaps.*
 
@@ -65,7 +65,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** The honest answer is three gaps: coding, reasoning and speed. AI is raising the bar for all of us, so we need to build with it and learn to fix it. Four parts: the gap, the speed, the budget, and my own plan.
 
 ### 03 · Quick intro
-`00:34.1 → 00:48.6` · 14.1 s voice · 35 words · light scene
+`00:32.3 → 00:47.0` · 14.3 s voice · 35 words · light scene
 
 **On screen:** QUICK INTRO · *Hi, I'm Rifat 👋*
 
@@ -74,7 +74,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** Quick intro. I am Rifat Erdem Şahin, based in the UK. I have worked with IBM, Microsoft, Goldman Sachs, Accenture and Capgemini, and I help people build and fix agentic systems. Views are my own.
 
 ### 04 · The Claude scoreboard
-`00:49.6 → 01:08.0` · 18.0 s voice · 39 words · light scene
+`00:48.0 → 01:05.8` · 17.4 s voice · 39 words · light scene
 
 **On screen:** ARTIFICIAL ANALYSIS INTELLIGENCE INDEX v5 · *The scoreboard: Opus 59, Haiku 36. 📊*
 
@@ -83,7 +83,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** First, the scoreboard. On the independent Artificial Analysis Intelligence Index, Claude Opus five point five scores fifty nine, and Haiku, the cheapest, scores thirty six. Coding is measured by the month Claude first reached each local model's SWE-bench score.
 
 ### 05 · Gap: the cheap cards
-`01:09.0 → 01:24.9` · 15.5 s voice · 37 words · light scene
+`01:06.8 → 01:22.3` · 15.1 s voice · 37 words · light scene
 
 **On screen:** ENTRY CARDS · US STREET PRICES, NOV 2026 · *PART 1The gap 📏*
 
@@ -92,7 +92,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** Part one: the gap. A twelve gigabyte RTX thirty sixty, about four hundred and sixty dollars, handles free chat and small scripts. A sixteen gigabyte card at eight hundred dollars codes about twenty one months behind Claude.
 
 ### 06 · Gap: the used RTX 3090
-`01:25.9 → 01:44.3` · 18.0 s voice · 47 words · light scene
+`01:23.3 → 01:41.6` · 18.0 s voice · 47 words · light scene
 
 **On screen:** SWE-BENCH VERIFIED · *A used 3090 just passes Claude Sonnet 4.*
 
@@ -101,7 +101,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** The sweet spot is a used RTX thirty ninety with twenty four gigabytes. Running Qwen three point six, it scores seventy three point four on SWE-bench, just past Claude Sonnet four from May twenty twenty five. But on reasoning, it reaches only about a third of Opus.
 
 ### 07 · Speed: local already wins
-`01:45.3 → 02:01.4` · 15.7 s voice · 43 words · dark scene
+`01:42.6 → 01:59.1` · 16.0 s voice · 43 words · dark scene
 
 **On screen:** TOKENS PER SECOND · *RTX 5090 · local*
 
@@ -110,7 +110,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** Part two: speed, where local already wins. The used thirty ninety writes about one hundred and two tokens a second, close to Opus at one hundred and ten. An RTX fifty ninety hits two hundred and seventy one, faster than any Claude model.
 
 ### 08 · Pattern interrupt: fast, not smart, so go hybrid
-`02:02.4 → 02:17.7` · 14.9 s voice · 43 words · dark scene
+`02:00.0 → 02:15.8` · 15.4 s voice · 43 words · dark scene
 
 **On screen:** TOO MANY NUMBERS? · *Remember one thing.*
 
@@ -119,7 +119,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** Too many numbers? Remember one thing. Local AI is already fast, but not yet as smart. So can a hybrid make it smarter? That is my bet: Jev, my routing layer, sends the hard thinking to Claude and keeps the everyday work local.
 
 ### 09 · Budget: 128GB vs 512GB
-`02:18.7 → 02:40.4` · 21.3 s voice · 56 words · light scene
+`02:16.8 → 02:38.6` · 21.4 s voice · 56 words · light scene
 
 **On screen:** % OF OPUS 5.5 ON THE INDEX · *PART 3The budget 💷*
 
@@ -128,7 +128,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** Part three: the budget. A one hundred and twenty eight gigabyte mini PC, about three and a half thousand dollars, reaches forty nine percent of Opus. A twenty two thousand dollar Mac Studio with five hundred and twelve gigabytes scores thirty three, below Haiku. The open model closest to Claude needs about one point four terabytes.
 
 ### 10 · Who should buy what
-`02:41.4 → 03:01.3` · 19.5 s voice · 51 words · light scene
+`02:39.6 → 02:58.7` · 18.7 s voice · 51 words · light scene
 
 **On screen:** THE BUYER'S GUIDE · *Who should buy what? 🛒*
 
@@ -137,7 +137,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** So who buys what? A twelve gigabyte card for free chat. A used thirty ninety for daily coding. A dedicated one hundred and twenty eight gigabyte AI box, like an EVO-X2 or an NVIDIA Spark, for half of Claude's smarts. And a Claude plan for long agent jobs across a codebase.
 
 ### 11 · My plan: the rig is already running
-`03:02.3 → 03:22.9` · 20.2 s voice · 61 words · dark scene
+`02:59.7 → 03:21.0` · 20.9 s voice · 61 words · dark scene
 
 **On screen:** ALREADY RUNNING · *PART 4My local AI plan 🖥️*
 
@@ -146,7 +146,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** Part four: my plan. I already pay four hundred and fifty pounds a month for a storage unit, with free electricity for now. They could ask me to leave if the bill climbs, but I could do worse at that price. The rig runs there: a Threadripper Pro thirty nine ninety five WX, starting with one Radeon sixty nine hundred XT.
 
 ### 12 · Running 24/7: the operation
-`03:23.9 → 03:37.4` · 13.1 s voice · 37 words · light scene
+`03:22.0 → 03:34.1` · 11.7 s voice · 37 words · light scene
 
 **On screen:** 24/7 OPERATIONS · *Agents are here to stay: run it like ops.*
 
@@ -155,7 +155,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** This machine runs around the clock, and I am building it for the long run, because agents are here to stay. So the real job is operations: heat, internet and workload are what I monitor, every day.
 
 ### 13 · My unknowns
-`03:38.4 → 04:00.6` · 21.9 s voice · 61 words · light scene
+`03:35.1 → 03:57.8` · 22.2 s voice · 61 words · light scene
 
 **On screen:** FOUR UNKNOWNS · *What I don't know yet. ❓*
 
@@ -164,7 +164,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** Four unknowns. Volume: three point three billion tokens on DeepInfra, mostly DeepSeek, for thirty five dollars, so the rig only breaks even near fifty six billion a month. Real AMD speed. How many models can run at once in one hundred and twelve gigabytes, and does that make sense? And will clients pay for bots enough to cover storage and hardware?
 
 ### 14 · What needs to happen: go hybrid
-`04:01.6 → 04:17.2` · 15.2 s voice · 41 words · light scene
+`03:58.8 → 04:13.7` · 14.6 s voice · 41 words · light scene
 
 **On screen:** WHAT NEEDS TO HAPPEN · *Jev routes, then I climb one card at a time.*
 
@@ -173,7 +173,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** So here is what needs to happen. Jev routes each of my three hundred bots, cloud or local. Cards come one step at a time: one, three, five, then seven, each unlocked by two signed clients, or bots doing meaningful work.
 
 ### 15 · Recap + question
-`04:18.2 → 04:39.3` · 20.6 s voice · 57 words · light scene
+`04:14.7 → 04:37.4` · 22.3 s voice · 57 words · light scene
 
 **On screen:** RECAP · *Four things to remember 🧭*
 
@@ -182,7 +182,7 @@ If you want to build and fix AI systems with us, join Delivery Pilot on Skool, f
 **Narrator:** Recap. Local AI is about eighteen months behind on coding, and already wins on speed. Smarts cost memory. Running AI reliably on premise is hard, so no big bang: small build ups, adapting as models and cards change. Build with it, and learn to fix it. Would you run AI at home? Tell me in the comments.
 
 ### 16 · CTA: Delivery Pilot on Skool
-`04:40.3 → 04:50.5` · 9.8 s voice · 30 words · dark scene
+`04:38.4 → 04:47.9` · 9.1 s voice · 30 words · dark scene
 
 **On screen:**  · **
 

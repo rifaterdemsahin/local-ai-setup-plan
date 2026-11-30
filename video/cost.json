@@ -1,10 +1,10 @@
 {
  "title": "How Close Is Local AI to Claude? + My Local AI Plan",
- "version": "draft-v6",
- "cap": null,
- "total": 0,
- "calls": 0,
- "per_minute": 0.0,
+ "version": "draft-v7",
+ "cap": 3.0,
+ "total": 1.24,
+ "calls": 20,
+ "per_minute": 0.255,
  "origin": {
   "repo": "rifaterdemsahin/local-ai-vs-claude",
   "repo_created": "2026-11-29T23:04:00",
@@ -15,9 +15,46 @@
   "research_url": "https://www.youtube.com/watch?v=MXze8s-7C7M",
   "note": "No GitHub repo yet; clock zero = the creator's brief in chat (local folder created 23:12 UTC)."
  },
- "elapsed_from_repo_min": 181.0,
- "runtime_s": 294.49,
- "by_category": [],
+ "elapsed_from_repo_min": 226.0,
+ "runtime_s": 291.95,
+ "by_category": [
+  {
+   "step": "Video",
+   "name": "Kling 2.5 turbo pro video",
+   "calls": 2,
+   "units": 10.0,
+   "unit": "second",
+   "unit_price": 0.07,
+   "cost": 0.7
+  },
+  {
+   "step": "Voice",
+   "name": "ElevenLabs voice",
+   "calls": 16,
+   "units": 4.037,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.4036999999999999
+  },
+  {
+   "step": "Stills",
+   "name": "Nano Banana 2 stills",
+   "calls": 1,
+   "units": 1.0,
+   "unit": "image",
+   "unit_price": 0.08,
+   "cost": 0.08
+  },
+  {
+   "step": "Music",
+   "name": "CassetteAI music",
+   "calls": 1,
+   "units": 3.0,
+   "unit": "minute",
+   "unit_price": 0.02,
+   "cost": 0.06
+  }
+ ],
  "stages": [
   {
    "n": 0,
@@ -42,7 +79,7 @@
    ],
    "agent_min": 143.0,
    "machine_min": 48.4,
-   "usd": 0,
+   "usd": 0.35,
    "done": true,
    "unknown": false,
    "elapsed_min": 181.0,
@@ -51,26 +88,30 @@
   {
    "n": 2,
    "stage": "Spend gate",
-   "rounds": [],
-   "agent_min": 0.0,
+   "rounds": [
+    "gate"
+   ],
+   "agent_min": 4.0,
    "machine_min": 0.0,
    "usd": 0,
-   "done": false,
+   "done": true,
    "unknown": false,
-   "elapsed_min": null,
-   "what": ""
+   "elapsed_min": 200.0,
+   "what": "fal key from Key Vault (fal-key-liquidation) into a session-only env file; live prices checked; estimate $1.24 of a $3 cap"
   },
   {
    "n": 3,
    "stage": "Paid build",
-   "rounds": [],
-   "agent_min": 0.0,
-   "machine_min": 0.0,
+   "rounds": [
+    "draft-v7"
+   ],
+   "agent_min": 26.0,
+   "machine_min": 12.6,
    "usd": 0,
-   "done": false,
+   "done": true,
    "unknown": false,
-   "elapsed_min": null,
-   "what": ""
+   "elapsed_min": 226.0,
+   "what": "ElevenLabs voice \u00d716, CassetteAI music \u00d71, nano-banana-2 still \u00d71 (s01), Kling 5 s \u00d72 (s01, s11), s15 reuse, captions, render draft-v7"
   },
   {
    "n": 4,
@@ -109,7 +150,7 @@
    "what": ""
   }
  ],
- "agent_minutes": 143.0,
+ "agent_minutes": 173.0,
  "review_wait_minutes": 0,
  "previous": {
   "Video": 0.7,
@@ -119,6 +160,227 @@
  },
  "previous_total": 1.39,
  "savings": [],
- "log": [],
+ "log": [
+  {
+   "at": "2026-11-30T01:35:26",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.276,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0276,
+   "seconds": 4.2
+  },
+  {
+   "at": "2026-11-30T01:35:32",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.208,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0208,
+   "seconds": 4.2
+  },
+  {
+   "at": "2026-11-30T01:35:36",
+   "endpoint": "fal-ai/nano-banana-2",
+   "name": "Nano Banana 2 stills",
+   "step": "Stills",
+   "units": 1.0,
+   "unit": "image",
+   "unit_price": 0.08,
+   "cost": 0.08,
+   "seconds": 14.4
+  },
+  {
+   "at": "2026-11-30T01:35:38",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.195,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0195,
+   "seconds": 4.2
+  },
+  {
+   "at": "2026-11-30T01:35:44",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.261,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0261,
+   "seconds": 4.2
+  },
+  {
+   "at": "2026-11-30T01:35:50",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.223,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0223,
+   "seconds": 4.2
+  },
+  {
+   "at": "2026-11-30T01:35:56",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.264,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0264,
+   "seconds": 4.3
+  },
+  {
+   "at": "2026-11-30T01:36:02",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.237,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0237,
+   "seconds": 4.4
+  },
+  {
+   "at": "2026-11-30T01:36:07",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.226,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0226,
+   "seconds": 4.1
+  },
+  {
+   "at": "2026-11-30T01:36:14",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.333,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0333,
+   "seconds": 4.2
+  },
+  {
+   "at": "2026-11-30T01:36:20",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.273,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0273,
+   "seconds": 4.2
+  },
+  {
+   "at": "2026-11-30T01:36:26",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.32,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.032,
+   "seconds": 4.2
+  },
+  {
+   "at": "2026-11-30T01:36:32",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.197,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0197,
+   "seconds": 4.1
+  },
+  {
+   "at": "2026-11-30T01:36:38",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.35,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.035,
+   "seconds": 4.2
+  },
+  {
+   "at": "2026-11-30T01:36:44",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.219,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0219,
+   "seconds": 4.2
+  },
+  {
+   "at": "2026-11-30T01:36:50",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.302,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0302,
+   "seconds": 4.2
+  },
+  {
+   "at": "2026-11-30T01:36:57",
+   "endpoint": "fal-ai/elevenlabs/tts/multilingual-v2",
+   "name": "ElevenLabs voice",
+   "step": "Voice",
+   "units": 0.153,
+   "unit": "1k characters",
+   "unit_price": 0.1,
+   "cost": 0.0153,
+   "seconds": 5.3
+  },
+  {
+   "at": "2026-11-30T01:37:38",
+   "endpoint": "cassetteai/music-generator",
+   "name": "CassetteAI music",
+   "step": "Music",
+   "units": 3.0,
+   "unit": "minute",
+   "unit_price": 0.02,
+   "cost": 0.06,
+   "seconds": 24.9
+  },
+  {
+   "at": "2026-11-30T01:38:13",
+   "endpoint": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+   "name": "Kling 2.5 turbo pro video",
+   "step": "Video",
+   "units": 5.0,
+   "unit": "second",
+   "unit_price": 0.07,
+   "cost": 0.35,
+   "seconds": 144.4
+  },
+  {
+   "at": "2026-11-30T01:41:33",
+   "endpoint": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+   "name": "Kling 2.5 turbo pro video",
+   "step": "Video",
+   "units": 5.0,
+   "unit": "second",
+   "unit_price": 0.07,
+   "cost": 0.35,
+   "seconds": 195.0
+  }
+ ],
  "generated": "2026-11-30"
 }
