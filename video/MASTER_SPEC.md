@@ -49,6 +49,7 @@ The previous video (november-2026-last-video) cost ≈ $3.45 in fal.ai, mostly K
 
 The creator picks **what to make from what audiences already responded to**, not from guesses:
 
+0. **🚦 Outlier gate (first-principles check, before anything else):** a video is only reverse-engineered if its **views are at least 20× the channel's subscribers**. A 20×+ outlier proves the *idea* travelled beyond the channel's own audience, so the topic and hook are what earned it, not the channel's reach. Example: [How Close Is Local AI To Claude?](https://www.youtube.com/watch?v=MXze8s-7C7M) had **115,353 views on a 5,540-subscriber channel = 20.8× ✅**. Run `python3 -I scripts/check_outlier.py <url>` (public metadata via yt-dlp, no key, no download); it prints the factor, writes `perf/source.json` and **exits 1 below 20×**. Below the gate: **stop**, tell the creator the factor, and pick another video. Never create the repo, download or transcribe first. Override only on the creator's explicit say-so, logged in `SPEC.md §1` with the reason. `/sanity.html` shows the gate as its first check (FAIL if `perf/source.json` is missing or under the gate).
 1. **Scout:** the [youtube-research](https://github.com/rifaterdemsahin/youtube-research) project (YouTube Data API v3 collector + dashboard) finds videos in the creator's field whose **views outpaced the channel's subscribers** (the *outlier factor*) and explains the narrative drivers behind them. Example: [Future of Work & AI: Outlier Scout](https://rifaterdemsahin.github.io/youtube-research/future-of-work.html), top 10 at 58×–494×.
 2. **Watch and choose:** the creator watches the top outliers and picks one that fits the channel and can be reverse-engineered honestly (claims checkable, rights workable as commentary).
 3. **Brief:** create the repo and put the source URL and goal in the README (this is the clock's zero, §0b).
@@ -101,7 +102,7 @@ When the creator pastes a YouTube Studio **Ask Studio** review (paste the `.foun
 
 ### Ways of working
 
-0. **Start from research** (stage 0): pick a high-response outlier in the field with the youtube-research Outlier Scout; your core message and learning points are added in the reviews.
+0. **Pass the outlier gate first** (views ≥ 20× subscribers, `check_outlier.py`), then **start from research** (stage 0): pick a high-response outlier in the field with the youtube-research Outlier Scout; your core message and learning points are added in the reviews.
 1. **One repo per video, one Fly app per video**, built from this kit; `SPEC.md` holds only what is specific to the video, this file holds the rest.
 2. **Every change is committed, pushed and deployed**, both phases. No local-only states. Commit messages end with the co-author line.
 3. **Review loop:** the creator watches on the review site (`/`), leaves timecoded notes, then uses **📋 Copy prompt** on the stage in 🗺️ Stages (or 📋 Copy for Claude) and pastes it in the chat. Each round becomes `draft-vN+1` in the version picker; notes are logged in `FEEDBACK.md`.
@@ -150,6 +151,7 @@ URL → download → transcribe → script → Kokoro VO → compose       ┃  
 
 | # | Step | Command / file | Output |
 |---|---|---|---|
+| 0 | **Outlier gate (stop if it fails)** | `python3 -I scripts/check_outlier.py "<URL>"` (exit 1 below 20×) | `perf/source.json` (views, subs, factor, pass) |
 | 1 | Download audio | `yt-dlp -x --audio-format mp3 -o "%(id)s.%(ext)s" "<URL>"` (inside `transcripts/`) | `transcripts/<id>.mp3` (**git-ignored**) |
 | 2 | Transcribe | `whisper <id>.mp3 --language <tr\|..> --model small --output_format all --output_dir .` | `transcripts/<id>.{txt,srt,vtt,json,tsv}` |
 | 3 | Script | Write `scripts/vo.json` (§4); visual notes in `visual` | 1 English line per scene |
@@ -587,6 +589,7 @@ neon, glow, lens flares, particles · purple/blue gradients, glass cards · ever
 ## 12. New video checklist
 
 **Phase 1 · free**
+- [ ] **🚦 Outlier gate passed: views ≥ 20× subscribers** (`python3 -I scripts/check_outlier.py <url>` → exit 0, `perf/source.json`). Below 20×: stop and pick another video. This comes before the repo, the download and everything else.
 - [ ] New repo; copy `MASTER_SPEC.md`, `scripts/`, `player.template.html`, `review.html` + `versions.json` (from transformers, §10 step 0), `performance.html`, `thumbnails.html`, `nginx.conf`, `Dockerfile`, `.dockerignore`, `.gitignore`, `package.json`, `hyperframes.json`, `CLAUDE.md`; set the `fly.toml` app name
 - [ ] **Clean carried-over state immediately:** remove any scene-specific CSS at the bottom of `scripts/composition.css` (e.g. `#s02.scene,#s15.scene{background-color:transparent}`); reset `perf/cost_config.json` with `"cap": null` and `previous` set to the last video's breakdown; initialize `perf/stages.json` with `origin.repo` and `origin.repo_created` (`gh api repos/<owner>/<repo> --jq .created_at`)
 - [ ] Download and transcribe the source (§1.1 steps 1–2)
@@ -681,4 +684,4 @@ Lessons from later videos built on this kit. Each entry says whether this repo's
 - **No GitHub repo yet:** the creator's brief was the clock's zero (`origin.repo_created`). Creating a *public* repo was held for the creator's explicit choice (public vs private), since it publishes the photo, plan figures and transcript.
 - **Sanity page (`/sanity.html`, draft-v3):** added after the creator asked for a claims-style page. On its first run it caught three real issues: two reveals cued in the last 10 % of a line, a scene one word over the limit, and root-absolute links on six pages that would break on GitHub Pages. Recommendations are a standing agent deliverable per round (`perf/recommendations.json`).
 - **Hosting inside another repo:** the creator asked to push the video into the plan repo (`rifaterdemsahin/local-ai-setup-plan`). It goes in with `git subtree` under `video/`, which keeps the history, and is served by that repo's GitHub Pages at `/local-ai-setup-plan/video/`. Hence the relative-links rule.
-
+- **Outlier gate made a hard first step (creator's rule, 2026-11-30):** views ≥ 20× subscribers before any reverse-engineering. This source passed narrowly (20.4× at download, 20.8× a day later), which shows why the factor is re-checked and logged with a date: a borderline video can cross the line in either direction.

@@ -39,6 +39,17 @@ if voiced and voiced.get("vo"):
         voiced_vo = {s["id"]: s for s in json.load(open(p))}
 proposal = vers.get("current") and voiced and vers["current"] != voiced["id"]
 
+# ── 0 · Source gate (MASTER_SPEC §0b stage 0): views ≥ 20× subscribers, checked before anything else
+src_g = load("perf/source.json", None)
+if src_g:
+    f = src_g.get("outlier_factor")
+    add("Source", f"Outlier gate: views ≥ {src_g.get('min_factor', 20):g}× subscribers", "pass" if src_g.get("pass") else "fail",
+        f"{src_g.get('views', 0):,} views ÷ {src_g.get('subscribers', 0):,} subs = {f}× · checked {src_g.get('checked_at', '?')}",
+        "Stop: pick a video that outperformed its channel (youtube-research Outlier Scout).")
+else:
+    add("Source", "Outlier gate: views ≥ 20× subscribers", "fail", "not checked: no perf/source.json",
+        "python3 -I scripts/check_outlier.py <url> before starting.")
+
 # ── 1 · Script rules (MASTER_SPEC §4)
 n = len(vo)
 lo, hi = SC["scenes"]
