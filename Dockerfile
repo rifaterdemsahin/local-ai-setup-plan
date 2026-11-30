@@ -5,6 +5,7 @@ COPY scripts/vo.json /usr/share/nginx/html/scripts/
 COPY assets/vo-*.wav assets/me.jpg assets/vo.durations.json /usr/share/nginx/html/assets/
 COPY assets/media/s11.mp4 assets/media/s11.last.jpg /usr/share/nginx/html/assets/media/
 COPY assets/broll/*.png /usr/share/nginx/html/assets/broll/
+COPY assets/broll/canva/ /usr/share/nginx/html/assets/broll/canva/
 COPY docs/ /usr/share/nginx/html/docs/
 COPY transcripts/MXze8s-7C7M.txt transcripts/MXze8s-7C7M.srt /usr/share/nginx/html/transcripts/
 COPY renders/ /usr/share/nginx/html/renders/

@@ -26,8 +26,26 @@ def thumbs(s):
             out.append(f'<img src="{E(f)}" alt="">')
     return "".join(out)
 
-gallery = "".join(f'<div class="card g"><div class="gt">{thumbs(s)}</div><b>{E(s["scene"].upper())} · {E(s["shot"])}</b><small>{E(s["site"])}</small><small class="w">⚖️ {E(s["watch"])}</small></div>'
-                  for s in shots if s["status"] == "done")
+def gcard(s):
+    extra = ""
+    if s.get("canva_design"):
+        extra += f'<small>🎨 <a href="{E(s["canva_design"])}" target="_blank" rel="noopener" style="color:#7aa2ff">Open the editable design in Canva ↗</a> · media {E(s.get("canva_media", ""))}</small>'
+    if s.get("placement"):
+        extra += f'<small>📍 {E(s["placement"])}</small>'
+    if s.get("file") and not s["file"].endswith(".mp4") and "·" not in s["file"]:
+        extra += f'<small><a href="{E(s["file"])}" download style="color:var(--teal)">⬇️ Download PNG (1920×1080)</a></small>' if "canva" in s["file"] else ""
+    return f'<div class="card g"><div class="gt">{thumbs(s)}</div><b>{E(s["scene"].upper())} · {E(s["shot"])}</b><small>{E(s["site"])}</small>{extra}<small class="w">⚖️ {E(s["watch"])}</small></div>'
+canva_done = [s for s in shots if s["status"] == "done" and s["source"] == "canva"]
+gallery = "".join(gcard(s) for s in shots if s["status"] == "done" and s["source"] != "canva")
+canva_gallery = "".join(gcard(s) for s in canva_done)
+T = D.get("canva_trial")
+trial = ""
+if T:
+    trial = (f'<div class="card trial"><h2>💳 Canva trial: would this make Canva worth buying?</h2>'
+             f'<p class="lead">{E(T["date"])} · {E(T["account"])} · {len(canva_done)} assets created</p><table class="tr">'
+             + "".join(f'<tr><td class="ic">{E(a)}</td><td><b>{E(b)}</b><small>{E(d)}</small></td></tr>' for a, b, d in T["results"])
+             + f'</table><p style="margin-top:12px;font-size:14px"><b>🆚 vs the free path:</b> {E(T["vs_free"])}</p>'
+             f'<div class="verdict">🏁 <b>Verdict:</b> {E(T["verdict"])}</div><p class="lead" style="margin-top:10px">➡️ {E(T["next"])}</p></div>')
 rows = "".join(f'<tr><td class="mono">{E(s["scene"].upper())}</td><td><b>{E(s["shot"])}</b><small>🔎 {E(s["keywords"])}</small></td>'
                f'<td class="mono">{E(s["orient"])}<br>{E(s["dur"])}</td>'
                f'<td><span class="src" style="border-color:{SRC.get(s["source"], ("", "#8fa3b0"))[1]};color:{SRC.get(s["source"], ("", "#8fa3b0"))[1]}">{SRC.get(s["source"], (s["source"],))[0]}</span><small>{E(s["site"])}</small><small>💡 {E(s["why"])}</small></td>'
@@ -54,7 +72,8 @@ ol.pr{{margin-left:20px;font-size:14px}} ol.pr li{{margin:4px 0}}
 table{{width:100%;border-collapse:collapse;font-size:13px}} th,td{{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}}
 th{{font:600 11px 'JetBrains Mono',monospace;color:var(--muted)}} td.mono{{font:600 12px 'JetBrains Mono',monospace;color:var(--muted);white-space:nowrap}} td.st{{white-space:nowrap;font-size:12px}}
 .src{{font:700 11px 'JetBrains Mono',monospace;border:1px solid;border-radius:999px;padding:2px 8px;white-space:nowrap}}
-.warn{{border-color:#7aa2ff}}
+.warn{{border-color:#7aa2ff}} .trial{{border:2px solid #7aa2ff;background:rgba(122,162,255,.05)}} .canva{{border-color:#7aa2ff}}
+table.tr td{{border-bottom:1px solid var(--line)}} td.ic{{width:34px;font-size:18px}} .verdict{{margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(11,181,164,.1);border:1px solid var(--teal);font-size:15px}}
 </style></head><body>
 <header><div class="brand">🎞️ B-roll · {E(CFG.get("title", root.name))}</div>
 <div class="links"><a href="review.html">📝 Review</a><a href="player.html">▶️ Player</a><a href="script.html">🎙️ Script</a><a href="ai-studio-feedback.html">🎬 AI Studio</a><a class="on" href="broll.html">🎞️ B-roll</a><a href="prerequisites.html">✅ Prereqs</a><a href="pipeline.html">🛤️ Pipeline</a><a href="claims.html">🔎 Claims</a><a href="sanity.html">🩺 Sanity</a><a href="cost.html">💸 Cost</a></div></header>
@@ -64,13 +83,15 @@ th{{font:600 11px 'JetBrains Mono',monospace;color:var(--muted)}} td.mono{{font:
 <div class="tiles">
  <div class="card tile"><div class="k">SHOTS</div><div class="v">{len(shots)}</div></div>
  <div class="card tile"><div class="k">✅ CREATED</div><div class="v">{cnt["done"]}</div></div>
- <div class="card tile"><div class="k">🔐 CANVA</div><div class="v">{cnt["pending-canva"]}</div></div>
+ <div class="card tile"><div class="k">🎨 FROM CANVA</div><div class="v">{len(canva_done)}</div></div>
  <div class="card tile"><div class="k">○ TO FETCH</div><div class="v">{cnt["todo"]}</div></div>
  <div class="card tile"><div class="k">🙋 NEEDS YOU</div><div class="v">{cnt["needs-you"]}</div></div>
 </div>
-<div class="card warn"><h2>🔐 Canva shots are waiting for sign-in</h2><p class="lead">The Canva connector isn't signed in yet. In Claude Code, run <b>/mcp</b> → <b>claude.ai Canva</b> → sign in with info@pexabo.com. The {cnt["pending-canva"]} Canva shots are then designed and exported as finished MP4/PNG overlays and appear in the gallery below.</p></div>
+{trial}
+{('<div class="card canva"><h2>🎨 Created with Canva (' + str(len(canva_done)) + ')</h2><div class="gal">' + canva_gallery + '</div></div>') if canva_done else ''}
+{'<div class="card warn"><h2>🔐 Canva shots are waiting for sign-in</h2><p class="lead">Run <b>/mcp</b> → <b>claude.ai Canva</b> → sign in with info@pexabo.com (see ✅ Prereqs).</p></div>' if cnt["pending-canva"] else ''}
 <div class="card"><h2>🧭 Sourcing order</h2><ol class="pr">{"".join(f"<li>{E(p)}</li>" for p in D.get("principles", []))}</ol></div>
-<div class="card"><h2>✅ Created B-roll ({cnt["done"]})</h2><div class="gal">{gallery or '<p class="lead">Nothing yet.</p>'}</div></div>
+<div class="card"><h2>✅ Other B-roll created ({cnt["done"] - len(canva_done)})</h2><div class="gal">{gallery or '<p class="lead">Nothing yet.</p>'}</div></div>
 <div class="card"><h2>🎬 Scene-by-scene shot list</h2><table><thead><tr><th>SCENE</th><th>SHOT · KEYWORDS</th><th>FORMAT</th><th>SOURCE · WHY</th><th>LICENSING / WORKFLOW</th><th>STATUS</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="lead" style="font-size:12px">Generated by scripts/make_broll.py from perf/broll.json. Credits for CC images go in the YouTube description (see SPEC.md §5).</p>
 </main></body></html>"""
